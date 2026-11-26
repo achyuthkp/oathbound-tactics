@@ -9,7 +9,10 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRef } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { CHARACTERS, buildFor, lookById, lookFor } from '../src/game/data/characters';
+import { CHARACTERS, ELEMENTS, buildFor, lookById, lookFor, type Element } from '../src/game/data/characters';
+import { TERRAIN } from '../src/game/data/terrain';
+import { TileArt } from '../src/components/tiles';
+import type { TerrainId } from '../src/game/types';
 import { CLASSES } from '../src/game/data/classes';
 import { ALLY_IDS, ARCHETYPES, LATER_IDS, NPC_IDS, PROFILES } from '../src/game/data/profiles';
 import { Portrait, type Mood } from '../src/components/art';
@@ -30,6 +33,7 @@ function standalone(markup: string, extraCss = '') {
 const write = (path: string, svg: string) => { writeFileSync(path, standalone(svg)); };
 mkdirSync('art/portraits', { recursive: true });
 mkdirSync('art/models', { recursive: true });
+mkdirSync('art/tiles', { recursive: true });
 
 const moods: Mood[] = ['neutral', 'happy', 'angry', 'sad', 'surprised'];
 let count = 0;
@@ -47,6 +51,18 @@ for (const id of [...ALLY_IDS, ...LATER_IDS, ...NPC_IDS, ...Object.keys(ARCHETYP
     count++;
   }
 }
+// dragon forms, one set per element: models/dragon-<element>-<pose> (any dragonkin of that element)
+for (const el of Object.keys(ELEMENTS) as Element[]) {
+  const u = { id: 'manakete', classId: 'manakete', dragon: 1 };
+  for (const pose of ['idle', 'walk', 'breath', 'hit', 'dodge', 'die', 'victory', 'wounded', 'rest'] as Pose[]) {
+    write(`art/models/dragon-${el}-${pose}.svg`, renderToStaticMarkup(<Figure look={lookFor(u)} build={buildFor(u, { element: el })} weapon="breath" pose={pose} size={480} />));
+    count++;
+  }
+}
+// terrain tiles: tiles/<terrain>, plus the house and chest states
+const tile = (name: string, t: TerrainId, mask = 0) => { write(`art/tiles/${name}.svg`, renderToStaticMarkup(<TileArt t={t} x={3} y={5} mask={mask} />).replace('<svg ', '<svg width="480" height="480" ')); count++; };
+for (const t of Object.keys(TERRAIN) as TerrainId[]) tile(t, t);
+tile('house-visited', 'house', 1); tile('house-burned', 'house', 2); tile('chest-open', 'chest', 1);
 writeFileSync('art/world-map.svg', standalone(renderToStaticMarkup(<MapArt cleared={[]} routeD={ROUTES[0].d} routeRef={createRef()} />), FONTS));
 count++;
 console.log(`Exported ${count} SVG files to ./art`);

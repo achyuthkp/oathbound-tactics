@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 48 48" shape-rendering="crispEdges"><style><![CDATA[/* ===== Pixel sprites =====
+   Each pose is a set of frames (<g class="fr">) shown one at a time. figure.tsx gives every
+   frame an inline `animation` with its own delay, so these keyframes only flip visibility.
+   Whole-body reactions move in whole sprite pixels (5 artboard units) with step timing. */
+.figure, .bust { display: block; overflow: visible; shape-rendering: crispEdges; }
+.figure.left { transform: scaleX(-1); }
+.figure .fr { visibility: hidden; }
+@keyframes fl2 { 0% { visibility: visible; } 50% { visibility: hidden; } }
+@keyframes fl4 { 0% { visibility: visible; } 25% { visibility: hidden; } }
+@keyframes frShow { from, to { visibility: visible; } }
+
+.figure.pose-hit .fig-root { animation: recoil .45s step-end; }
+.figure.pose-die .fig-root { animation: recoil .3s step-end; }
+@keyframes recoil { 0% { transform: translateX(-15px); } 35% { transform: translateX(-5px); } 70% { transform: none; } }
+
+/* ===== Pixel portraits: blink and lip-sync overlays ===== */
+.bust .ov { visibility: hidden; }
+.bust .blinkf { animation: blinkf 5s step-end infinite; animation-delay: var(--blink-delay, 0s); }
+.bust.talking .m1 { animation: m1 .42s step-end infinite; }
+.bust.talking .m2 { animation: m2 .42s step-end infinite; }
+.bust.still .ov { animation: none; }
+@keyframes blinkf { 0% { visibility: hidden; } 95% { visibility: visible; } 98% { visibility: hidden; } }
+@keyframes m1 { 0% { visibility: hidden; } 25% { visibility: visible; } }
+@keyframes m2 { 0% { visibility: hidden; } 50% { visibility: visible; } 75% { visibility: hidden; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .figure .fr, .figure .fig-root, .bust .ov { animation: none !important; }
+  .figure .fr.rest { visibility: visible; }
+}
+]]></style><path fill="#79a352" d="M0 0h48v3h-48zM0 3h48v3h-48zM0 6h48v3h-48zM0 9h3v3h-3zM9 9h15v3h-15zM27 9h21v3h-21zM0 12h3v3h-3zM6 12h3v3h-3zM12 12h9v3h-9zM24 12h24v3h-24zM0 15h48v3h-48zM0 18h48v3h-48zM0 21h33v3h-33zM36 21h12v3h-12zM0 24h30v3h-30zM33 24h15v3h-15zM0 27h48v3h-48zM0 30h48v3h-48zM0 33h15v3h-15zM18 33h30v3h-30zM0 36h12v3h-12zM15 36h33v3h-33zM0 39h15v3h-15zM18 39h24v3h-24zM45 39h3v3h-3zM0 42h12v3h-12zM15 42h15v3h-15zM33 42h15v3h-15zM0 45h48v3h-48z"></path><path fill="#93bf62" d="M3 9h3v3h-3zM9 12h3v3h-3zM42 39h3v3h-3zM30 42h3v3h-3z"></path><path fill="#55863c" d="M6 9h3v3h-3zM24 9h3v3h-3zM3 12h3v3h-3zM21 12h3v3h-3zM33 21h3v3h-3zM30 24h3v3h-3zM15 33h3v3h-3zM12 36h3v3h-3zM15 39h3v3h-3zM12 42h3v3h-3z"></path></svg>

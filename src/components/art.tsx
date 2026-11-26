@@ -1,6 +1,7 @@
 import type { HairStyle, Look } from '../game/data/characters';
 import type { WeaponType } from '../game/types';
 import { Canvas, INK, Px, mix, shade, tint, type PxPath } from './pixel';
+import { overrideFor } from '../overrides';
 
 /* ---------- Weapon icons ---------- */
 
@@ -279,6 +280,15 @@ function bustFor(look: Look, mood: Mood): PxPath[][] {
 export function Portrait({ look, size = 120, className, mood = 'neutral', talking = false, still = false }: {
   look: Look; size?: number; className?: string; mood?: Mood; talking?: boolean; still?: boolean;
 }) {
+  const a = look.art && `portraits/${look.art}`;
+  const img = a && overrideFor(talking && a + '-talking', a + '-' + mood, a + '-neutral', a);
+  if (img) {
+    return (
+      <svg className={`bust still ${className ?? ''}`} viewBox="0 0 200 240" width={size} height={size * 1.2} aria-hidden="true">
+        <image href={img} width="200" height="240" preserveAspectRatio="xMidYMid slice" />
+      </svg>
+    );
+  }
   const [base, shut, half, open] = bustFor(look, mood);
   const delay = -((hashOf(look.skin + look.hair + look.cloth) % 5000) / 1000);
   return (

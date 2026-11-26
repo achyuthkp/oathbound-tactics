@@ -4,6 +4,7 @@ import { buildFor, lookFor } from '../game/data/characters';
 import { CLASSES } from '../game/data/classes';
 import type { Unit } from '../game/types';
 import { Figure } from './figure';
+import { overrideFor } from '../overrides';
 
 const W = 1280;
 const H = 720;
@@ -56,6 +57,7 @@ export const MapArt = memo(function MapArt({ cleared, routeD, routeRef }: { clea
   }
   for (let i = 0; i < 14; i++) trees.push([140 + (i % 7) * 30, 470 + Math.floor(i / 7) * 34 + (i % 2) * 8, 0.85]);
   for (let i = 0; i < 10; i++) trees.push([380 + (i % 5) * 26, 600 + Math.floor(i / 5) * 28, 0.8]);
+  const bg = overrideFor('world-map');
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="wm-svg" aria-hidden="true">
       <defs>
@@ -67,6 +69,7 @@ export const MapArt = memo(function MapArt({ cleared, routeD, routeRef }: { clea
           <line x1="0" y1="0" x2="0" y2="8" stroke={INK} strokeWidth="1" opacity=".35" />
         </pattern>
       </defs>
+      {bg ? <image href={bg} width={W} height={H} preserveAspectRatio="xMidYMid slice" /> : <>
       <rect width={W} height={H} fill="#e8d9b4" />
       {/* sea */}
       <path d="M1130 0 Q1100 120 1160 220 Q1200 300 1150 400 Q1110 470 1180 560 Q1220 640 1170 720 L1280 720 L1280 0 Z" fill="#a9c3c8" stroke={INK} strokeWidth="2" />
@@ -84,8 +87,10 @@ export const MapArt = memo(function MapArt({ cleared, routeD, routeRef }: { clea
       {trees.map(([x, y, s], i) => <Tree key={i} x={x} y={y} s={s} />)}
       {/* roads */}
       {ROUTES.map((r, i) => <path key={i} d={r.d} stroke="#9a7a4a" strokeWidth="3" strokeDasharray="8 7" fill="none" opacity=".55" />)}
+      </>}
       <path ref={routeRef} d={routeD} stroke="#b8373f" strokeWidth="4" strokeDasharray="10 8" fill="none" className="wm-route" />
       {/* places */}
+      {!bg && <>
       <g transform={`translate(${PLACES.ashfield.x} ${PLACES.ashfield.y})`}>
         {[[-18, 4], [2, -6], [18, 6]].map(([x, y], i) => (
           <g key={i} transform={`translate(${x} ${y})`}><rect x="-8" y="-6" width="16" height="12" fill="#d8c4a0" stroke={INK} strokeWidth="1.2" /><path d="M-10 -6 L0 -15 L10 -6 Z" fill="#a8463a" stroke={INK} strokeWidth="1.2" /></g>
@@ -107,6 +112,7 @@ export const MapArt = memo(function MapArt({ cleared, routeD, routeRef }: { clea
         <g className="wm-smoke"><circle cx="-8" cy="-58" r="10" fill="#6a6260" opacity=".45" /><circle cx="6" cy="-74" r="14" fill="#6a6260" opacity=".35" /><circle cx="-4" cy="-94" r="18" fill="#6a6260" opacity=".25" /></g>
         <path className="wm-flame" d="M-20 -14 Q-14 -32 -8 -14 Z M14 -14 Q20 -30 26 -14 Z" fill="#e0662a" />
       </g>
+      </>}
       {(Object.keys(PLACES) as PlaceId[]).map(id => (
         <g key={id}>
           {cleared.includes(id) && <path d={`M${PLACES[id].x + 18} ${PLACES[id].y - 30} v-24 l14 5 l-14 5`} fill="#3d6fd1" stroke={INK} strokeWidth="1.2" />}
@@ -114,6 +120,7 @@ export const MapArt = memo(function MapArt({ cleared, routeD, routeRef }: { clea
         </g>
       ))}
       {/* cartouche & compass */}
+      {!bg && <>
       <g transform="translate(36 34)">
         <rect width="300" height="68" rx="6" fill="#efe3c4" stroke={INK} strokeWidth="2" />
         <rect x="6" y="6" width="288" height="56" rx="4" fill="none" stroke={INK} strokeWidth=".8" />
@@ -125,6 +132,7 @@ export const MapArt = memo(function MapArt({ cleared, routeD, routeRef }: { clea
         <path d="M0 -30 L6 0 L0 30 L-6 0 Z" fill={INK} /><path d="M-30 0 L0 -6 L30 0 L0 6 Z" fill="#8a7a5a" stroke={INK} strokeWidth=".8" />
         <text y="-38" className="wm-compass">N</text>
       </g>
+      </>}
       <rect width={W} height={H} fill="url(#wm-vig)" pointerEvents="none" />
     </svg>
   );

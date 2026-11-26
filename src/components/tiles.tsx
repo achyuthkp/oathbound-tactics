@@ -1,6 +1,7 @@
 import { memo } from 'react';
 import type { TerrainId } from '../game/types';
 import { Canvas, Px, type PxPath } from './pixel';
+import { overrideFor } from '../overrides';
 
 /**
  * Pixel-art terrain tiles: 16×16 pixels on the 48-unit tile (3 units per pixel). Each terrain has
@@ -360,6 +361,10 @@ const cache = new Map<string, PxPath[][]>();
 export const TileArt = memo(function TileArt({ t, x, y, mask = 0 }: { t: TerrainId; x: number; y: number; mask?: number }) {
   const v = (((x * 73856093) ^ (y * 19349663)) >>> 0) % 4;
   const odd = (x + y) % 2 === 1;
+  // a house's or chest's state picks its own image; water's shore mask does not
+  const state = t === 'house' ? ['', '-visited', '-burned'][mask] : t === 'chest' && mask ? '-open' : '';
+  const img = overrideFor(state && `tiles/${t}${state}`, `tiles/${t}-${v + 1}`, `tiles/${t}`);
+  if (img) return <svg viewBox="0 0 48 48"><image href={img} width="48" height="48" preserveAspectRatio="xMidYMid slice" /></svg>;
   const key = `${t}-${v}-${mask}-${odd}`;
   let layers = cache.get(key);
   if (!layers) { layers = drawTile(t, v, mask, odd).map(c => c.paths(3)); cache.set(key, layers); }

@@ -1,11 +1,14 @@
 # Oathbound art kit
 
+**To replace any of this art** (for example with images from an image generator), save an image
+under the same name in `art-overrides/`. See `art-overrides/README.md`.
+
 Every character illustration in the game, rendered to standalone SVG by `npm run export-art`.
 The art is pixel art drawn as SVG rectangles (`shape-rendering: crispEdges`), so it scales to
 any size without blurring. Each file embeds its animation CSS, so opening one in a browser
 plays its loop. Re-run the script after changing any art code.
 
-## portraits/  (72 files)
+## portraits/
 
 `<character>-<mood>.svg` for the 8 companions and 4 named villains. Moods: `neutral`,
 `happy`, `angry`, `sad`, `surprised`, plus `talking` (lip-sync loop). 40×48 pixels on a
@@ -15,7 +18,7 @@ Drawn back to front in `drawBust` (`src/components/art.tsx`): back hair / ponyta
 shoulders and costume, head, eyes, front hair or helm, brows, mouth. Three overlay groups hold
 only the pixels that change: `blinkf` (eyes shut), `m1` and `m2` (mouth half open, open).
 
-## models/  (260 files)
+## models/
 
 `<id>-<pose>.svg` for every named character and the 8 generic enemy types. Poses: `idle`,
 `walk`, `talk`, the class attack (`slash`, `thrust`, `chop`, `shoot` or `cast`), `hit`, `dodge`,
@@ -28,6 +31,14 @@ artboard. `drawFrame` in `src/components/figure.tsx` builds a frame from: mount,
 cape or quiver, back arm, legs, torso and outfit, head (`FACE` plus a `HAIR` template), weapon,
 front arm. Head, hair, the horse body and head, and the three wing-beat shapes are ASCII templates in that
 file; edit them to redraw a part. Mount leg poses are the `GAITS` table.
+
+## models/dragon-<element>-<pose>.svg
+
+Every dragon form, one set per element (`fire`, `water`, `earth`, `wind`, `light`, `dark`).
+
+## tiles/
+
+Every terrain tile, plus `house-visited`, `house-burned` and `chest-open`.
 
 ## world-map.svg
 

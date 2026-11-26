@@ -27,6 +27,8 @@ export const elementOf = (weapons: { defId: string }[] = []): Element | undefine
 export type HairStyle = 'short' | 'long' | 'tied' | 'spiky' | 'hood' | 'helm' | 'rugged' | 'slick' | 'bun' | 'bandana';
 
 export interface Look {
+  /** Art name for drop-in replacements (src/overrides.ts): the character id, or the class for generic enemies. */
+  art?: string;
   skin: string;
   hair: string;
   style: HairStyle;
@@ -163,6 +165,9 @@ export const ENEMY_LOOKS: Record<string, Look> = {
 };
 
 export const GENERIC_LOOK: Look = { skin: '#d8b08c', hair: '#3a2e2a', style: 'helm', cloth: '#5a2a30', accent: '#a33' };
+
+for (const [id, c] of Object.entries(CHARACTERS)) c.look.art = id;
+for (const [cls, l] of Object.entries(ENEMY_LOOKS)) l.art = cls;
 
 export function lookFor(u: Pick<Unit, 'id' | 'classId' | 'lookId'>): Look {
   return CHARACTERS[u.lookId ?? u.id]?.look ?? ENEMY_LOOKS[u.classId] ?? GENERIC_LOOK;

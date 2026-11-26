@@ -4,6 +4,7 @@ import { ELEMENTS, type Element } from '../game/data/characters';
 import { WEAPONS } from '../game/data/weapons';
 import type { WeaponType } from '../game/types';
 import { Canvas, Px, mix, shade, tint, type PxPath } from './pixel';
+import { overrideFor } from '../overrides';
 
 /**
  * Pixel-art character sprites. Every sprite is composed on a 32×34 pixel grid (5 artboard
@@ -1154,6 +1155,19 @@ interface FigureProps {
 
 export const Figure = memo(function Figure({ look, build, weapon, weaponId, pose = 'idle', facing = 'right', size = 160, className }: FigureProps) {
   const mounted = !!build.mount || build.form === 'dragon';
+  const a = look.art && `models/${look.art}`;
+  const el = build.element ?? 'fire';
+  const img = build.form === 'dragon'
+    ? overrideFor(a && `${a}-dragon-${pose}`, a && `${a}-dragon-idle`, `models/dragon-${el}-${pose}`, `models/dragon-${el}-idle`)
+    : overrideFor(a && `${a}-${pose}`, a && `${a}-idle`);
+  if (img) {
+    return (
+      <svg viewBox="0 0 160 170" width={size} height={(size * 170) / 160} className={`figure pose-${pose} ${facing} ${className ?? ''}`} aria-hidden="true">
+        <rect className="fig-shadow" x={mounted ? 25 : 50} y="160" width={mounted ? 115 : 60} height="5" fill="rgba(0,0,0,.35)" />
+        <g className="fig-root"><image href={img} width="160" height="170" preserveAspectRatio="xMidYMax meet" /></g>
+      </svg>
+    );
+  }
   const sprite = spriteFor(look, build, WEAPONS[weaponId ?? '']?.type ?? weapon, pose, weaponId);
   return (
     <svg

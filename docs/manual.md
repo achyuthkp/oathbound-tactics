@@ -504,6 +504,14 @@ group, character, class, pose or expression, weapon and mount (terrain tiles are
 
 The `#gallery` model sheet shows every character type in every pose at once.
 
+### Replacing the art
+
+Every portrait, battle sprite, dragon form, terrain tile and the world map can be replaced with
+an image file, for example one made with an image generator: save it in `art-overrides/` under
+the same name as its reference in `art/` (`art-overrides/portraits/kael-happy.png` replaces
+`art/portraits/kael-happy.svg`). Anything not replaced keeps the drawn art. Naming, framing and
+fallbacks are in `art-overrides/README.md`.
+
 ## Further reading
 
 - [Contributor guide](contributing.md) — setup, scripts, architecture, release and art pipelines
