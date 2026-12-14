@@ -191,6 +191,16 @@ export const PROFILES: Record<string, Profile> = {
     quote: 'Keep the wyverns high until the wind has done its work.',
     design: 'Hesk\'s silhouette in the air, but leaner and darker: the Legion\'s answer to Ilse.',
   },
+  veska: {
+    id: 'veska', name: 'Binder Veska', title: 'Binder of Ashmark', age: '47', classId: 'mage', height: '169 cm', side: 'enemy',
+    origin: 'A court scholar who studied the seal under Caer Valen for twenty years, and was the first to understand what Malrec had stolen from it.',
+    personality: 'Tidy, incurious about suffering, proud of her record. Calls the bound dragonkin "the stock".',
+    appearance: 'White hair slicked back, black Legion robes with a violet stole, and the binding horn on a chain at her hip.',
+    combat: 'Holds the north rampart in Chapter 12 with thunder magic that reaches two tiles. On turn 6 her horn wakes every dragonkin still bound.',
+    likes: 'Order, ledgers of names, silence in the pens.', dislikes: 'Anything that wakes on its own.',
+    quote: 'Wake the lot and point them at it.',
+    design: 'A thin dark figure high on the map: the keeper of the horn, not a fighter.',
+  },
   brakk: {
     id: 'brakk', name: 'Castellan Brakk', title: 'Castellan of Emberhold', age: '56', classId: 'knight', height: '183 cm', side: 'enemy',
     origin: 'Thirty years a quartermaster, given Emberhold and the Legion\'s pay chests because he has never once lost a coin of either.',
@@ -325,6 +335,6 @@ for (const [key, ch] of Object.entries(CHILDREN)) {
 }
 
 export const ALLY_IDS = ['kael', 'lyra', 'brann', 'seren', 'mira', 'tomas', 'rei', 'ilse', 'osric', 'pip', 'sable', 'nerys', 'garrow', 'aurelie', 'kestrel'];
-export const NPC_IDS = ['gorran', 'varn', 'morwen', 'malrec', 'hesk', 'druss', 'sarne', 'kyre', 'brakk'];
+export const NPC_IDS = ['gorran', 'varn', 'morwen', 'malrec', 'hesk', 'druss', 'sarne', 'kyre', 'brakk', 'veska'];
 /** Companions drawn and playable (sprite browser, challenge mode) but not yet met in the story; kept out of the title-screen codex to avoid spoilers. */
 export const LATER_IDS = ['vesper'];

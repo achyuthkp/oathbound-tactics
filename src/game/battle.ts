@@ -14,6 +14,8 @@ export const MAX_UNITS_PER_SIDE = 10;
 
 /** Attacking one guard wakes other guards this close to it. */
 const GUARD_WAKE_RADIUS = 4;
+/** How near the chapter's `wakes` unit must stand, as the player's turn begins, to turn a sleeping dragonkin to the player's side. */
+export const WAKE_LIGHT = 3;
 
 export interface LevelUpEvent { unitId: string; name: string; level: number; gains: Partial<Stats>; }
 export interface BattleEvents {
@@ -560,10 +562,19 @@ export function endEnemyPhase(state: BattleState): { state: BattleState; heals: 
     spawned.push(u.id);
   }
   if (spawned.length) log(s, `Enemy reinforcements have arrived! (${spawned.length})`);
+  // the chapter's light-bearer frees the sleeping dragonkin near her before any alarm can claim them
+  const light = ch.wakes ? s.units.find(u => u.id === ch.wakes && u.team === 'player' && u.hp > 0) : undefined;
+  if (light) {
+    for (const u of s.units) {
+      if (u.team !== 'enemy' || u.ai !== 'asleep' || !CLASSES[u.classId].shifts || manhattan(u, light) > WAKE_LIGHT) continue;
+      u.team = 'ally'; u.ai = 'aggressive'; u.name = 'Freed Dragonkin'; u.done = false;
+      log(s, `${light.name}'s light reaches a bound dragonkin. It wakes, and stands with you.`);
+    }
+  }
   // a wave coming due raises the alarm, even if it has to wait for room: sleepers wake and stand guard
   if ((ch.reinforcements ?? []).some(r => r.turn === s.turn) && s.units.some(u => u.team === 'enemy' && u.ai === 'asleep')) {
     for (const u of s.units) if (u.team === 'enemy' && u.ai === 'asleep') u.ai = 'guard';
-    log(s, 'The alarm sounds. The garrison is awake.');
+    log(s, 'The alarm sounds. Every sleeper wakes.');
   }
   return { state: s, heals, spawned };
 }

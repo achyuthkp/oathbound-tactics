@@ -571,6 +571,22 @@ for (const [k, t] of Object.entries(SUPPORT_CLASS)) {
   if (defaultLineup(CHAPTERS[ci], roster).length !== 3) fail('line-up: a gap should be filled from the reserve');
 }
 
+// ---- Ashmark: Aurelie's light turns sleeping dragonkin near her into allies as the player's turn begins
+{
+  const ci = CHAPTERS.findIndex(c => c.wakes === 'aurelie');
+  if (ci < 0) fail('ashmark: no chapter wakes dragonkin');
+  else {
+    const s0 = createBattle(ci, ['kael', 'aurelie'].map(id => ({ ...createPlayerUnit(id), level: 20 })), {});
+    const bound = s0.units.filter(u => u.team === 'enemy' && u.ai === 'asleep');
+    const au = s0.units.find(u => u.id === 'aurelie')!;
+    au.x = bound[0].x; au.y = bound[0].y + 1;
+    const next = endEnemyPhase(endPlayerPhase(s0).state).state;
+    const freed = next.units.filter(u => u.team === 'ally');
+    if (bound.length !== 6 || !freed.some(u => u.id === bound[0].id) || freed.some(u => Math.abs(u.x - au.x) + Math.abs(u.y - au.y) > 3)) fail('ashmark: only dragonkin within three tiles of Aurelie should change sides');
+    if (planEnemy(next, freed[0]).attack && next.units.find(u => u.id === planEnemy(next, freed[0]).attack!.targetId)?.team !== 'enemy') fail('ashmark: a freed dragonkin must fight the enemy');
+  }
+}
+
 // ---- Vesper: a Mage until chapter 7 finds her a stone; then a Dragon Sage choosing her dragon each time
 {
   const ci = CHAPTERS.findIndex(c => c.awaken?.id === 'vesper');

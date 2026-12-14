@@ -1,29 +1,37 @@
 # Handover
 
-Written 2026-11-26, updated 2026-12-14, for whoever picks this project up in a new session. It covers what the
-docs do not: where the work stands, what was decided and why, what is unfinished, and how the
-owner likes to work. For how the game plays see [docs/manual.md](docs/manual.md); for code
-layout, scripts and conventions see [docs/contributing.md](docs/contributing.md).
+Written 2026-11-26, last updated 2026-12-14, for whoever picks this project up next: a person, or
+any coding agent (the sessions so far were run with Claude; nothing here depends on that tool).
+It covers what the other docs do not: where the work stands, what was decided and why, what is
+unfinished, and how the owner likes to work. For how the game plays see
+[docs/manual.md](docs/manual.md); for code layout, scripts and conventions see
+[docs/contributing.md](docs/contributing.md); for the story plan and every hidden rule see
+[docs/story.md](docs/story.md).
+
+**Start here:** read "How the owner works", then "Decisions that are easy to get wrong", then
+"Unfinished work". Run `npm ci`, `npm test` (must print `data OK`) and `npm run dev` before changing anything.
 
 ## State
 
-- Repo: `https://github.com/achyuthkp/oathbound-tactics.git`, branch `main`. Everything up to
-  `eec49aa` is pushed; this file was committed after it.
+- Repo: `https://github.com/achyuthkp/oathbound-tactics.git`, branch `main`, worked on directly
+  (no feature branches in use). Check `git log origin/main..main` to see what is not pushed yet.
 - `npx tsc --noEmit`, `npm test` (the headless sim; it must print `data OK`) and
-  `npm run release` all pass.
-- Commits since the first handover, oldest first: `680d300` challenge mode and map builder;
-  `17e2f53` chapters 1-5 rewritten to the usurper story; `1dd6a25` Nerys, Garrow, Kestrel,
-  Aurelie and the hidden bond rule; `aa8a0f3` chapters 6-7, green allies, the side chapter,
-  Vesper, Preparations and Formation; `eec49aa` image files can replace any drawn art.
+  `npm run release` all pass at the time of writing.
 - The game is a single-page React 18 + TypeScript + Vite app that builds to one HTML file
-  (`dist/index.html`, copied to the committed `Oathbound.html`). Every sprite, portrait and
-  tile is pixel art rasterised to SVG paths at runtime, unless an image in `art-overrides/`
-  replaces it (see [art-overrides/README.md](art-overrides/README.md)).
+  (`dist/index.html`, copied to the committed `Oathbound.html` by `npm run release`). Every
+  sprite, portrait and tile is pixel art rasterised to SVG paths at runtime, unless an image in
+  `art-overrides/` replaces it (see [art-overrides/README.md](art-overrides/README.md)).
+- Built: chapters 1 to 12 and the side chapter. Chapters 13 to 15 are not started.
+- Work of 2026-12-14, oldest first: chapter 9 Galewatch; chapter 10 Nightfall (Aurelie captured);
+  romance S bonds given implied endings and Mira's Cleric to Healer change; fixes from a first
+  play-test of chapters 5 to 8; chapter 11 The Emberhold Job; the hidden camp scenes and the
+  children from the future; fixes from a second play-test of chapters 9 to 11; chapter 12 The
+  Pens at Ashmark. `git log` has one commit per item with a full message.
 
 ## How the owner works
 
-- **Commits:** authored as "Achyuth KP" (repo-local git config).
-  Commit and push only when asked. Work has gone straight to `main` so far. To bring a side
+- **Commits:** authored as "Achyuth KP" (repo-local git config; do not change it). The owner said
+  on 2026-12-14: commit verified work without asking, but **push only when asked**. Work has gone straight to `main` so far. To bring a side
   branch in, **rebase it onto `main` and fast-forward**, not a merge commit (owner's preference).
   `Oathbound.html` is a build output: on a conflict, rebuild it with `npm run release`.
 - **Feedback is visual and blunt.** "The hills look like bushes", "the wings look like a moth".
@@ -32,6 +40,14 @@ layout, scripts and conventions see [docs/contributing.md](docs/contributing.md)
   judgement call in the reply so it can be corrected. Recent examples are under "Decisions" below.
 - **Sprites first, story later.** The owner has said the story will be worked on later; new units
   can be drawn and given rules without scenes or map placement.
+- **Mid-task messages.** The owner often sends the next ruling while work is in flight ("add a lot
+  of innuendo", "children can bond with anyone not related"). Fold it in and carry on; do not stop to ask
+  unless the answer cannot be defaulted. Then list the defaults you chose.
+- **Report honestly.** Say what was seen on screen, what is covered only by `npm test`, and what was
+  not checked at all. The owner relies on that split.
+- **Romance content** is implied only: innuendo and fade to black, never explicit. Every romance
+  character is an adult (ages are in `src/game/data/profiles.ts`).
+- **Never push, publish or delete outside the repo without being asked.**
 - Lazy-developer ("ponytail") mode was on: smallest change that works, reuse what exists, short
   explanations, one runnable check per piece of non-trivial logic.
 
@@ -63,9 +79,14 @@ These came from the owner directly. Do not "fix" them.
 | Tomes | Fire, thunder and blizzard are separate tiers of proficiency, like the other weapon types |
 | Green allies | Chapter 6 has three Saltmere guards who fight back. Players keep them alive by healing them or trading them vulneraries. Saving all three gives gold and unlocks the side chapter; losing any one loses Vesper for good |
 | Deployment | Over 10 able units, a Preparations screen picks who marches. A chapter's own recruits are **mandatory** for that battle (Kael always is). Every story battle then has a Formation step on the start tiles |
-| Emberhold | Chapter 11 is a night heist: seize Aurelie's cell with Kael past a mostly sleeping garrison. `frees` returns her on victory. Scene lines can now depend on an S bond (`when: 'bond:a|b'`, `!` to negate). Seize chapters cannot be balanced by the bot (it does not seize), so this one is unmeasured |
+| Sleeping enemies | AI mode `asleep`: does nothing at all until a fight within 4 tiles (then aggressive) or the turn a reinforcement wave falls due (then guard), even if that wave has to wait for room. Used in chapters 11 and 12 |
+| Emberhold | Chapter 11 is a night heist: seize Aurelie's cell with Kael past a sleeping garrison. `frees` returns her on victory, levelled to the army. Scene lines can depend on an S bond (`when: 'bond:a|b'`, `!` to negate). A chapter can carry a `night` scene after `post` (chapter 11: Kael and Aurelie's rescue night, S bond only). Boss Brakk was a stat wall in play-test and was cut to Def 15. The bot cannot play seize maps, so there are no balance numbers |
+| Hidden camp spot | **Secret, like the hidden bond: never in game text or the manual.** An unmarked spot behind the merchant's wagon in the walkable camp (`SECRET` in `CampWorld.tsx`). The prompt appears only when Kael's sole company ("Walk with me") is an S-bond partner, or Ilse and Rei together. It plays that couple's innuendo scene (`NIGHT_SCENES` in `supports.ts`). Once per couple per night; several couples may go the same night. Any chapter's camp |
+| Children | **Secret.** Each couple has a hidden number, 3 to 10, rolled on the first visit. On that visit a portal brings their grown child (Elowen, Rowan, Edda, Wren: `CHILDREN` in `characters.ts`, `visitNight` in `campaign.ts`), at the army's level, with one parent's class and the other's hair colour. One child per couple; Kael gets one per S bond. A child can bond to S with anyone **not related** (not parents, not half-siblings). Their bond conversations are templates (`CHILD_TALK`) |
+| Half dragon | Aurelie's child is a half dragon. **The owner will redesign this later: do not invent mechanics or art for it.** Today it only means Elowen keeps horns in both looks |
+| Ashmark | Chapter 12: six sleeping dragonkin in four pens. `wakes: 'aurelie'` turns any within 3 tiles of her into aggressive green allies as the player's turn begins; steel within 4 tiles, or the turn-6 horn, wakes them hostile. *How they are freed was my choice; the owner had asked for a ruling on it and has not given one* |
 | Nightfall | Chapter 10 is another hold-out (seven turns, Aurelie protected). Winning still loses her: `captures` moves her to `Campaign.captive` until a later chapter recruits her again; she then returns levelled up to the army's average (owner's rule). Anyone in `protect` is forced to deploy. *The shape of the capture was my suggestion; the owner said "do chapter 10" without ruling on it* |
-| Romance | An S bond means the couple are sleeping together (owner's rule, every romance pair). It is implied only: each S conversation ends on an invitation and fades out. Never explicit |
+| Romance | An S bond means the couple are sleeping together (owner's rule, every romance pair). It is implied only: each S conversation ends on an invitation and fades out. The owner wants plenty of innuendo after the full bond; it lives in the hidden camp scenes. Never explicit |
 | Mira | At the S bond with Kael she leaves her order: Cleric becomes Healer (staves and tomes). Owner's rule. The owner also plans general promotion and perhaps class conversion later; nothing of that is built |
 | Solenne | Chapter 8 is a hold-out: survive eight turns. Aurelie joins before the battle and it is lost if she falls (`protect: ['aurelie']`), because chapter 10 needs her alive to be captured. *This rule was my choice; the owner has not confirmed it* |
 | Dragon colour | Comes from the element, unless the character has their own colours (Sable stays violet) |
@@ -87,6 +108,14 @@ Choices I made that the owner has not confirmed or rejected:
   (half price, as at houses); a key is lost, as before.
 - An enemy thief (aggressive or looting, after its chests) robs the most valuable item it can
   reach before it fights, and does not flee afterwards.
+- If Kael holds two S bonds, chapter 11's rescue night still plays only for Aurelie.
+- A child of Kael never gets the Valen Rapier or `isLord`. If Elowen takes Aurelie's class she
+  transforms like any light dragonkin (see "Half dragon").
+- Children are kept out of the codex lists, the sprite browser and the art export, to stay hidden.
+- The names Ashmark, Brakk, Veska, Elowen, Rowan, Edda and Wren are mine.
+- Enemy dragonkin transform only when they could walk into breath range (walls count). This made
+  chapters 9 and 10 harder for the bot: 25 to 19 and 24 to 19 wins out of 30.
+- A line-up gap (someone captured or fallen) is refilled from the reserve automatically.
 
 ## Unfinished work
 
@@ -99,15 +128,21 @@ Choices I made that the owner has not confirmed or rejected:
    light dragon). Fire is in the early chapters, water in chapter 6, earth in chapter 7 and wind
    in chapter 9. A unit's element is read from its breath weapon id
    (`water_breath` gives water); `npm test` checks every breath has one.
-3. **Story.** The approved 15-chapter plan is in [docs/story.md](docs/story.md); the owner's
-   premise overrides older text. Built: chapters 1-11 and the side chapter "The Drowned Archive"
-   (it shows only if all three guards lived; `nextChapter()` in `campaign.ts` skips it
-   otherwise). `STORY_FINISHED = false` shows "to be continued" after chapter 11. Next is
-   chapter 11 (the rescue at Emberhold; put Aurelie in its `recruits` to bring her back); see the lists in docs/story.md.
-   Chapters 5-11 and the side chapter were balanced by bot runs only and need a human play-test.
-   **World map:** `ROUTES` in `src/components/WorldMap.tsx` needs one entry per chapter, in
-   order (`npm test` checks this). Places after Highmoor stay hidden until the march reaches
-   them, and the archive never shows if the side chapter was missed.
+3. **Story.** The 15-chapter plan is in [docs/story.md](docs/story.md); the owner's premise
+   overrides older text. Built: chapters 1-12 and the side chapter "The Drowned Archive" (it
+   shows only if all three guards lived; `nextChapter()` in `campaign.ts` skips it otherwise).
+   `STORY_FINISHED = false` (in `chapters.ts`) shows "to be continued" after chapter 12 and
+   leaves the save at the rest area. **Next: chapter 13**, Malrec betrays the Empire: a three-way
+   battle, and the Imperial general may come over. Chapter 12's ending sets it up (Imperial
+   troops fleeing the capital). A third hostile side does not exist in the engine yet; the
+   cheapest reading is Imperial units as green allies or as a second enemy wave. Ask the owner.
+   Then chapter 14 (Caer Valen retaken, Malrec beaten as a man) and 15 (the Dark Dragon, item 1).
+   **Adding a chapter:** append to `CHAPTERS`; add its place to `PLACES` and one `ROUTES`
+   entry in `src/components/WorldMap.tsx` (`npm test` checks there is one per chapter); a named
+   boss needs `CHARACTERS`, `PROFILES` and `NPC_IDS` entries; update the chapter count on the
+   title screen and the "to be continued" text in `Screens.tsx`, the chapter table in
+   `docs/manual.md`, `docs/story.md`, and `art-overrides/README.md`. At most 10 enemies may
+   start on the field. Places after Highmoor stay hidden on the world map until reached.
 4. **Pirates / a sea move type** were mentioned as a future unit; nothing is built.
 5. **Art overrides:** the Dark Dragon and the weapon icons cannot be replaced by image files yet.
 6. **Not checked in play:** a few frames from the art fixes in `f3e1fad` were not looked at
@@ -116,6 +151,25 @@ Choices I made that the owner has not confirmed or rejected:
    enemy thief stealing on screen. Checked in play on 2026-11-26: trade then Cancel stays put,
    `Z` and `T`, loading a slot, armory Repair (cost and 30/30) and Give, durability shown as
    `uses/max`.
+
+7. **Play-testing.** Chapters 5 to 11 were played by an automated tester in a browser, not by a
+   person; chapter 12 has only been opened as far as the Formation step. The chapter 11 fixes
+   (sleeping garrison, weaker Brakk) and all of chapter 12 are covered by `npm test` rule checks
+   only. A third automated pass, on the chapter 11 fixes, was still running when this was written.
+8. **Known issues left from the play-tests** (not fixed): a key is lost when the victor's pack is
+   full (documented rule, but there is no warning); reinforcements waiting for room give no
+   on-screen hint, and a wave can be delayed forever by leaving ten enemies alive; Esc does not
+   close the pause menu; a miss is logged as "dealing 0"; flier and dragon sprites overlap the
+   neighbouring tiles; chapter 11's indoor floor is drawn as grass and chapter 10 (night) in
+   daylight; no end-turn confirmation; `T` is ignored while a phase banner shows. One report
+   that opened chests look closed could not be confirmed (the code does draw an opened chest).
+9. **Promotion and class conversion.** The owner plans a system for promoting units and perhaps
+   converting classes. Nothing is built and no rules have been given; ask before designing it.
+   Mira's Cleric to Healer change (`SUPPORT_CLASS`) is the only class change today.
+10. **The title-screen codex** shows Mira hooded as a Cleric always, since it has no save to read.
+11. **The children are thin.** Three of the four have never been seen arriving on screen; none
+    has been used in a battle; their sprites use default class builds; they have no camp chatter
+    and no ending text.
 
 ## Where things are
 
@@ -133,7 +187,11 @@ Choices I made that the owner has not confirmed or rejected:
 | Challenge maps: format, defaults, validation, storage | `src/game/challenge.ts` |
 | Map builder / challenge list | `src/components/MapBuilder.tsx`, `src/components/ChallengeScreen.tsx` |
 | Camp, armory, Give and Repair | `src/components/camp/CampScreen.tsx` |
-| Story flags, side-chapter routing, recruits and `awaken` | `src/game/campaign.ts` |
+| Story flags, side-chapter routing, recruits, captives, `linesFor` scene conditions | `src/game/campaign.ts` |
+| Hidden camp spot, followers, camp chatter | `src/components/camp/CampWorld.tsx`, `src/game/data/camp.ts` |
+| Hidden scenes, children's bonds, portal scene | `src/game/data/supports.ts` (bottom of the file) |
+| Children: looks, `createChild` | `src/game/data/characters.ts` |
+| Dev helpers: test saves and the balance bot | `scripts/dev/` |
 | Preparations screen | `PrepScreen` in `src/components/Screens.tsx` |
 | Formation, ally phase, transform menu | `src/components/battle/BattleScreen.tsx` |
 | Image overrides (lookup and naming) | `src/overrides.ts`, `art-overrides/README.md` |
@@ -164,8 +222,19 @@ group has the new kinds and the boss) and `#gallery` for the model sheet.
   `--log-override:empty-import-meta=silent`; outside Vite the override list is just empty.
 - **A trap that bit once:** appending a `//` comment inside a one-line object literal swallowed
   the fields after it, and the type-checker did not complain because they were optional.
-- **Dev server:** `.claude/launch.json` has a `dev` entry (Vite on port 5173). It does not
-  survive overnight; start it again rather than assuming it is stuck.
+- **Dev server:** `npm run dev` (Vite on port 5173).
+- **Driving the game from an automated browser:** if the tab is hidden or in the background,
+  `requestAnimationFrame` stops, so the camp walk and enemy phases freeze. For inspection only,
+  replace it in the page with a `setTimeout` shim before the screen mounts. Synthetic clicks work
+  on the camp ground (`.cw-world`, world size 1280 by 720) and on buttons.
+- **Balance bot:** `scripts/dev/bot.ts`. Bundle and run:
+  `npx esbuild scripts/dev/bot.ts --bundle --platform=node --jsx=automatic --log-level=error --outfile=node_modules/.cache/bot.cjs`
+  then `CH=12 LV=14 node node_modules/.cache/bot.cjs` (`CH` is the 0-based chapter index with
+  the side chapter at 6, so chapter 9 is 9 and chapter 12 is 12; `LV` is levels added to the
+  roster). It plays 30 battles and prints the outcomes. **Re-bundle after every data change**, or it
+  runs stale chapters. It cannot seize, so seize chapters (7, 11) never end. Last numbers, wins of
+  30: chapter 9 at LV 10: 19; chapter 10 at LV 13: 19; chapter 12 at LV 12 / 14 / 16: 5 / 14 / 18
+  (the bot ignores Aurelie's waking, so a player should do better).
 - **Seeing one-shot animations:** they finish before a screenshot. In the sprite browser, set
   every `.fr` group to `animation: none` and make only the wanted frame visible.
 - **Old saves** from before lockpicks had durability load safely (`picksOf` tolerates the old
@@ -175,8 +244,11 @@ group has the new kinds and the boss) and `#gallery` for the model sheet.
   also covers allies, the side chapter route, Vesper's stones and forms, and deployment. Bot
   auto-play is a rough balance probe, not a gate: chapter 6 won 30/30 (all guards saved 12/30),
   the side chapter 8/30, chapter 5 10/30. The bot never seizes, so chapter 7 never ends.
-- **Test saves:** a camp save at any chapter can be built with `newCampaign` / `addRecruits` /
-  `enterCamp` (bundle with esbuild, print the `SaveData` JSON) and put into
-  `localStorage['oathbound-slot-slot3']`, then loaded from the title screen.
+- **Test saves:** `scripts/dev/mksave.ts` prints a camp save before any chapter. Bundle it like
+  the bot, run `node <bundle> 12 > public/_saves.json` (argument: chapter index), then in the
+  page: `localStorage.clear()`, fetch `/_saves.json`, store its one value under
+  `localStorage['oathbound-slot-slot3']`, reload, Continue. Edit the script to add bonds
+  (`ranks: { 'kael|lyra': 4 }`), a captive Aurelie, or visit counts. **Delete `public/` afterwards**;
+  it must not be committed.
 - After a build, copy `dist/index.html` to `Oathbound.html` (or use `npm run release`), and run
   `npm run export-art` if sprites changed.

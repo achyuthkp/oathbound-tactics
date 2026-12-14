@@ -153,6 +153,8 @@ export interface Chapter {
   protect?: string[];
   /** Characters the story takes away after this chapter: they leave the roster (kept in Campaign.captive) until a later chapter recruits them again. */
   captures?: string[];
+  /** A player unit whose light wakes sleeping (`asleep`) enemy dragonkin to the player's side: see WAKE_LIGHT in battle.ts. */
+  wakes?: string;
   /** Captives this chapter's victory brings back to the roster (levelled up to the army, as with recruits). */
   frees?: string[];
   playerStarts: Pos[];

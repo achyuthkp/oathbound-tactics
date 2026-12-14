@@ -1,7 +1,7 @@
 # Player manual
 
 *Oathbound: Ashes of Aldmere* is a grid-based tactical JRPG built with React and TypeScript.
-You lead a small band through eleven chapters (and a side chapter you can miss), fight on tile maps, make camp between battles, and
+You lead a small band through twelve chapters (and a side chapter you can miss), fight on tile maps, make camp between battles, and
 build bonds that can become romances. This manual covers how to play, the battle rules, saving,
 and the optional screens. For development, see [contributing.md](contributing.md); for fixes
 and workarounds, see [troubleshooting.md](troubleshooting.md) and
@@ -205,6 +205,7 @@ A map only has houses where the story has people living there:
 | 9 Galewatch | a mountain pass split around a rock; fliers cross the peaks | 2 |
 | 10 Nightfall | the army's own camp at a river ford, attacked at night from every side | none |
 | 11 The Emberhold Job | a Legion fortress by night: a sleeping garrison, side doors and five chests | none |
+| 12 The Pens at Ashmark | stockade pens under the capital wall, full of sleeping dragonkin who wake for whoever reaches them first | none |
 
 Saltmere has a hidden road. Three of the town's guards fight beside you there, in green. Keep all
 three alive and the harbour pays you 3,000 gold, and a side chapter opens between Saltmere and
@@ -358,7 +359,7 @@ order.
 
 Aggressive units hunt the best target in reach, weighing kills, the lord and healers, and try
 not to end their move where your whole army can strike back. A wounded attacker with nothing in
-range falls back to a fort or throne instead of feeding. Sleeping enemies (chapter 11) do nothing until a fight breaks out within four tiles, or reinforcements arrive. Guards wait until you come into range
+range falls back to a fort or throne instead of feeding. Sleeping enemies (chapters 11 and 12) do nothing until a fight breaks out within four tiles, or reinforcements arrive. In chapter 12, a sleeping dragonkin within three tiles of Aurelie when your turn begins wakes as a green ally instead. Guards wait until you come into range
 (or attack them); attacking a guard, or defeating any enemy near one, wakes the nearby guard
 post. Holders such as bosses never leave their tile.
 
@@ -370,7 +371,7 @@ field, and arrive as soon as there is room.
 ### Defeat
 
 If Kael falls, the battle is lost and you can retry the chapter. A few battles name someone
-else who must also survive (Aurelie, from Solenne until Harrow Ford); the objective says so. In Classic mode other fallen
+else who must also survive (Aurelie, from Solenne until Harrow Ford, and at Ashmark); the objective says so. In Classic mode other fallen
 allies are gone for good; in Casual they return after the battle.
 
 ## Challenge mode and the map builder

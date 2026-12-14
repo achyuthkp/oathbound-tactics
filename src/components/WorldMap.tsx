@@ -23,6 +23,7 @@ export const PLACES = {
   galewatch: { x: 470, y: 150, name: 'Galewatch' },
   harrow: { x: 400, y: 292, name: 'Harrow Ford' },
   emberhold: { x: 860, y: 430, name: 'Emberhold' },
+  ashmark: { x: 975, y: 392, name: 'Ashmark' },
 } as const;
 type PlaceId = keyof typeof PLACES;
 
@@ -40,6 +41,7 @@ export const ROUTES: { from: PlaceId; to: PlaceId; d: string }[] = [
   { from: 'solenne', to: 'galewatch', d: 'M830 596 C 760 520, 690 430, 640 350 S 520 220, 470 150' },
   { from: 'galewatch', to: 'harrow', d: 'M470 150 C 440 190, 410 240, 400 292' },
   { from: 'harrow', to: 'emberhold', d: 'M400 292 C 480 360, 600 420, 700 425 S 820 430, 860 430' },
+  { from: 'emberhold', to: 'ashmark', d: 'M860 430 C 900 425, 940 410, 975 392' },
 ];
 
 /** Always on the map. The later places appear once the march has reached them. */
@@ -166,6 +168,11 @@ export const MapArt = memo(function MapArt({ cleared, routeD, routeRef, routes =
         <path d="M-26 8 L-14 -12 L-2 8 Z" fill="#d8c4a0" stroke={INK} strokeWidth="1.4" /><path d="M-14 -12 V8" stroke={INK} strokeWidth="1" />
         <path d="M6 8 L16 -8 L26 8 Z" fill="#c9b48a" stroke={INK} strokeWidth="1.4" /><path d="M16 -8 V8" stroke={INK} strokeWidth="1" />
         <path d="M0 9 q-4 -8 2 -13 q5 6 2 13 Z" fill="#e2843c" stroke={INK} strokeWidth="1" />
+      </g>}
+      {/* Ashmark: stockade pens under the capital's wall */}
+      {shown.has('ashmark') && <g transform={`translate(${PLACES.ashmark.x} ${PLACES.ashmark.y})`}>
+        <path d="M-20 8 V-6 l4 -5 l4 5 l4 -5 l4 5 l4 -5 l4 5 l4 -5 l4 5 l4 -5 l4 5 V8 Z" fill="#4a3a2e" stroke={INK} strokeWidth="1.4" />
+        <path d="M-20 0 H20" stroke={INK} strokeWidth="1.2" />
       </g>}
       {/* Emberhold: a squat dark keep under an ember banner */}
       {shown.has('emberhold') && <g transform={`translate(${PLACES.emberhold.x} ${PLACES.emberhold.y})`}>
