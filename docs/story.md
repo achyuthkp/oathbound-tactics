@@ -66,7 +66,7 @@ the player anywhere in the game or the manual.
 
 ## Built so far
 
-- The hidden romance rule: `ROMANCE_LIMIT` in `src/game/campaign.ts` (Kael: 2) and `jealous()` in `src/game/combat.ts`. When a third romance is blocked, the camp shows the ordinary "already holds an S bond" message, and the forecast never shows the penalty. The epilogue has a special entry when Kael holds two romances.
+- The hidden romance rule: `ROMANCE_LIMIT` in `src/game/campaign.ts` (Kael: 3) and `jealous()` in `src/game/combat.ts`. When a further romance is blocked, the camp shows the ordinary "already holds an S bond" message, and the forecast never shows the penalty. The epilogue has a special entry when Kael holds two romances.
 - Nerys, Garrow, Kestrel and Aurelie: looks, builds, templates, profiles, endings, and bonds (Kael and Aurelie romance; Aurelie and Mira; Sable and Garrow; Ilse and Kestrel). They are in `LATER_IDS`: shown in the sprite browser and model sheet and placeable in challenge mode, but kept out of the title-screen codex until their chapters exist. None of them is recruited by any chapter yet.
 
 - Chapters 6 (Saltmere) and 7 (Deepforge), with bosses Commodore Hesk and Overseer Druss and bound water and earth dragonkin. Nerys and Garrow join and are in the codex.

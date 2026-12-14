@@ -34,7 +34,7 @@ const JEALOUS_PENALTY = -10;
 const lovers = (s: BattleState, id: string): string[] =>
   Object.entries(s.ranks).filter(([k, r]) => r >= 4 && k.split('|').includes(id)).map(([k]) => k.split('|').find(x => x !== id)!);
 /**
- * HIDDEN EASTER EGG (docs/story.md): when someone holds two romances, those two partners standing
+ * HIDDEN EASTER EGG (docs/story.md): when someone holds more than one romance, any two of those partners standing
  * next to each other are jealous: they lose all bond support and take a penalty. Never explained in game.
  */
 function jealous(s: BattleState, u: Unit, p: Pos): boolean {
