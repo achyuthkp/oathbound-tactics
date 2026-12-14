@@ -596,6 +596,7 @@ for (const [k, t] of Object.entries(SUPPORT_CLASS)) {
   const ci = CHAPTERS.findIndex(c => c.wakes === 'aurelie');
   if (ci < 0) fail('ashmark: no chapter wakes dragonkin');
   else {
+    const ch12 = CHAPTERS[ci];
     const s0 = createBattle(ci, ['kael', 'aurelie'].map(id => ({ ...createPlayerUnit(id), level: 20 })), {});
     const bound = s0.units.filter(u => u.team === 'enemy' && u.ai === 'asleep');
     const au = s0.units.find(u => u.id === 'aurelie')!;
@@ -604,6 +605,8 @@ for (const [k, t] of Object.entries(SUPPORT_CLASS)) {
     const freed = next.units.filter(u => u.team === 'ally');
     if (bound.length !== 6 || !freed.some(u => u.id === bound[0].id) || freed.some(u => Math.abs(u.x - au.x) + Math.abs(u.y - au.y) > 3)) fail('ashmark: only dragonkin within three tiles of Aurelie should change sides');
     if (planEnemy(next, freed[0]).attack && next.units.find(u => u.id === planEnemy(next, freed[0]).attack!.targetId)?.team !== 'enemy') fail('ashmark: a freed dragonkin must fight the enemy');
+    let h = s0; for (let i = 0; i < 12 && !(ch12.reinforcements ?? []).some(r => r.turn === h.turn); i++) h = endEnemyPhase(endPlayerPhase(h).state).state;
+    if (h.units.some(u => u.team === 'enemy' && CLASSES[u.classId].shifts && u.ai !== 'aggressive')) fail('ashmark: the horn should set every sleeper left on the player');
     const alone = { ...next, units: next.units.filter(u => u.team !== 'enemy' || u.ai === 'asleep') };
     const p = planEnemy(alone, freed[0]);
     if (p.attack || p.transform) fail('ashmark: a freed dragonkin must leave sleepers alone and keep its stone');

@@ -578,9 +578,10 @@ export function endEnemyPhase(state: BattleState): { state: BattleState; heals: 
       log(s, `${light.name}'s light reaches a bound dragonkin. It wakes, and stands with you.`);
     }
   }
-  // a wave coming due raises the alarm, even if it has to wait for room: sleepers wake and stand guard
+  // a wave coming due raises the alarm, even if it has to wait for room: sleepers wake and stand guard.
+  // Where they could have been freed (a `wakes` chapter) the horn sets them on the player instead
   if ((ch.reinforcements ?? []).some(r => r.turn === s.turn) && s.units.some(u => u.team === 'enemy' && u.ai === 'asleep')) {
-    for (const u of s.units) if (u.team === 'enemy' && u.ai === 'asleep') u.ai = 'guard';
+    for (const u of s.units) if (u.team === 'enemy' && u.ai === 'asleep') u.ai = ch.wakes ? 'aggressive' : 'guard';
     log(s, 'The alarm sounds. Every sleeper wakes.');
     alarm = true;
   }
