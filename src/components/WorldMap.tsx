@@ -20,6 +20,7 @@ export const PLACES = {
   archive: { x: 1128, y: 572, name: 'The Drowned Archive' },
   deepforge: { x: 992, y: 190, name: 'Deepforge' },
   solenne: { x: 830, y: 596, name: 'Solenne' },
+  galewatch: { x: 470, y: 150, name: 'Galewatch' },
 } as const;
 type PlaceId = keyof typeof PLACES;
 
@@ -34,6 +35,7 @@ export const ROUTES: { from: PlaceId; to: PlaceId; d: string }[] = [
   { from: 'saltmere', to: 'archive', d: 'M1100 478 C 1080 520, 1100 555, 1128 572' },
   { from: 'saltmere', to: 'deepforge', d: 'M1100 478 C 980 460, 925 380, 945 300 S 980 220, 992 190' },
   { from: 'deepforge', to: 'solenne', d: 'M992 190 C 930 260, 905 380, 885 450 S 850 560, 830 596' },
+  { from: 'solenne', to: 'galewatch', d: 'M830 596 C 760 520, 690 430, 640 350 S 520 220, 470 150' },
 ];
 
 /** Always on the map. The later places appear once the march has reached them. */
@@ -146,6 +148,14 @@ export const MapArt = memo(function MapArt({ cleared, routeD, routeRef, routes =
         <path d="M-14 -12 Q-14 -32 0 -34 Q14 -32 14 -12 Z" fill="#e2b23c" stroke={INK} strokeWidth="1.5" />
         <path d="M0 -34 v-9" stroke={INK} strokeWidth="1.5" /><circle cy="-45" r="2.5" fill="#e2b23c" stroke={INK} strokeWidth="1" />
         <path d="M-4 4 v-8 q4 -5 8 0 v8 Z" fill={INK} />
+      </g>}
+      {/* Galewatch: a watchtower on a crag, pennant flying */}
+      {shown.has('galewatch') && <g transform={`translate(${PLACES.galewatch.x} ${PLACES.galewatch.y})`}>
+        <path d="M-26 10 L-10 -8 L0 -2 L12 -12 L26 10 Z" fill="#a8a08c" stroke={INK} strokeWidth="1.5" />
+        <path d="M-7 -4 V-34 H7 V-6 Z" fill="#d8d0bc" stroke={INK} strokeWidth="1.5" />
+        <path d="M-10 -34 h20 v-5 h-5 v3 h-5 v-3 h-5 v3 h-5 Z" fill="#d8d0bc" stroke={INK} strokeWidth="1.2" />
+        <path d="M0 -39 v-14 l12 4 l-12 4" fill="#3d7fd1" stroke={INK} strokeWidth="1.2" />
+        <path d="M-2 -18 h4 v6 h-4 Z" fill={INK} />
       </g>}
       {/* Deepforge: a timbered mine mouth */}
       {shown.has('deepforge') && <g transform={`translate(${PLACES.deepforge.x} ${PLACES.deepforge.y})`}>

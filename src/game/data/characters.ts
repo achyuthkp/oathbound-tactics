@@ -145,6 +145,7 @@ export const CHARACTERS: Record<string, CharacterInfo> = {
   morwen: { name: 'Morwen', title: 'Warden of Highmoor', look: { skin: '#eccbb5', hair: '#1f1a22', style: 'long', cloth: '#3a1f2f', accent: '#c43c5c', eyes: '#8a2a3a', lashes: true, outfit: 'cape', cape: '#5a1f35' } },
   malrec: { name: 'Malrec', title: 'The Usurper King', look: { skin: '#e0c0a8', hair: '#c4c4c4', style: 'slick', cloth: '#1f1f26', accent: '#c46a2a', crown: true, scar: true, eyes: '#b07a2a', outfit: 'cape', cape: '#4a1408' } },
   hesk: { name: 'Hesk', title: 'Commodore of the Ashen Legion', look: { skin: '#c99a78', hair: '#6a4a30', style: 'short', cloth: '#2a2a34', accent: '#c46a2a', stubble: true, scar: true, eyes: '#4a5a6a', outfit: 'leather' } },
+  kyre: { name: 'Kyre', title: 'Wing-Marshal of the Ashen Legion', look: { skin: '#b98a68', hair: '#2a2420', style: 'short', cloth: '#2a2a34', accent: '#c46a2a', scar: true, eyes: '#8a6a3a', outfit: 'leather' } },
   sarne: { name: 'Sarne', title: 'Inquisitor of the Ashen Legion', look: { skin: '#e6cdb4', hair: '#d8d4cc', style: 'long', cloth: '#2a2a34', accent: '#c46a2a', eyes: '#7a4a8a', outfit: 'robe' } },
   druss: { name: 'Druss', title: 'Overseer of Deepforge', look: { skin: '#d8ae8a', hair: '#555', style: 'helm', cloth: '#3a3a40', accent: '#c46a2a', stubble: true, eyes: '#4a3a2a', outfit: 'armor' } },
 };

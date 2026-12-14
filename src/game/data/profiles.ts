@@ -180,6 +180,16 @@ export const PROFILES: Record<string, Profile> = {
     quote: 'The king is patient, and light is not easy to hide.',
     design: 'The only Legion officer in a robe: Malrec\'s mind where Hesk and Druss are his hands.',
   },
+  kyre: {
+    id: 'kyre', name: 'Wing-Marshal Kyre', title: 'Wing-Marshal of the Ashen Legion', age: '41', classId: 'wyvern', height: '176 cm', side: 'enemy',
+    origin: 'Led the wyvern wing that broke the Sky Guard over Highmoor, and was given their watchtower at Galewatch as her prize.',
+    personality: 'Cold, exact and proud of her riders. Respects the Sky Guard as a hunter respects game.',
+    appearance: 'Cropped black hair, a scar across the brow, Legion flying leathers in black and ember, on a slate-grey wyvern.',
+    combat: 'Holds the watchtower in Chapter 9 with a silver axe. A flier: bows and Gale Breath deal double damage to her.',
+    likes: 'Clear skies, clean formations.', dislikes: 'Pegasi. Unfinished work.',
+    quote: 'Keep the wyverns high until the wind has done its work.',
+    design: 'Hesk\'s silhouette in the air, but leaner and darker: the Legion\'s answer to Ilse.',
+  },
   druss: {
     id: 'druss', name: 'Overseer Druss', title: 'Overseer of Deepforge', age: '51', classId: 'knight', height: '178 cm', side: 'enemy',
     origin: 'A mine foreman who sold his own town to Malrec for a title. He drives Deepforge\'s miners to dig east toward the Dark Dragon\'s seal.',
@@ -288,7 +298,7 @@ export function profileFor(u: { id: string; classId: string; lookId?: string }):
   return PROFILES[u.lookId ?? u.id] ?? ARCHETYPES[u.classId];
 }
 
-export const ALLY_IDS = ['kael', 'lyra', 'brann', 'seren', 'mira', 'tomas', 'rei', 'ilse', 'osric', 'pip', 'sable', 'nerys', 'garrow', 'aurelie'];
-export const NPC_IDS = ['gorran', 'varn', 'morwen', 'malrec', 'hesk', 'druss', 'sarne'];
+export const ALLY_IDS = ['kael', 'lyra', 'brann', 'seren', 'mira', 'tomas', 'rei', 'ilse', 'osric', 'pip', 'sable', 'nerys', 'garrow', 'aurelie', 'kestrel'];
+export const NPC_IDS = ['gorran', 'varn', 'morwen', 'malrec', 'hesk', 'druss', 'sarne', 'kyre'];
 /** Companions drawn and playable (sprite browser, challenge mode) but not yet met in the story; kept out of the title-screen codex to avoid spoilers. */
-export const LATER_IDS = ['kestrel', 'vesper'];
+export const LATER_IDS = ['vesper'];

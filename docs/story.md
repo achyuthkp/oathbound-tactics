@@ -65,10 +65,11 @@ the player anywhere in the game or the manual.
 
 - Chapters 6 (Saltmere) and 7 (Deepforge), with bosses Commodore Hesk and Overseer Druss and bound water and earth dragonkin. Nerys and Garrow join and are in the codex.
 - Green allies (`allies` on a chapter, team `ally`, an Ally phase between player and enemy), the Saltmere reward and flag, side chapters (`requires`), the side chapter The Drowned Archive, tomes (Fire, Thunder, Blizzard), the Mage and Dragon Sage classes, and Vesper (in `LATER_IDS`, so kept out of the codex as a secret).
-- Chapter 8 (Solenne): hold the temple for eight turns against Inquisitor Sarne's Legion. Aurelie joins at the start, must be deployed, and the battle is lost if she falls (`protect` on the chapter). She is in the codex now; Kestrel and Vesper are still in `LATER_IDS`.
+- Chapter 8 (Solenne): hold the temple for eight turns against Inquisitor Sarne's Legion. Aurelie joins at the start, must be deployed, and the battle is lost if she falls (`protect` on the chapter). She is in the codex now.
+- Chapter 9 (Galewatch): defeat Wing-Marshal Kyre at the watchtower. Kestrel joins at the start and is in the codex; bound wind dragonkin are the enemy. Two green Sky Guard riders hold the east ledge (no reward attached). Only Vesper is still in `LATER_IDS`.
 
 ## Still to build
 
-- Chapters 9 to 15, a few at a time; wind enemy dragonkin placed on them (there are no light enemies: Aurelie is the last light dragon).
+- Chapters 10 to 15, a few at a time (there are no light enemy dragonkin: Aurelie is the last light dragon).
 - The Dark Dragon as a 3x3 unit before chapter 15.
 - Optional: pirates and a sea movement type around Saltmere.

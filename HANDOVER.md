@@ -91,15 +91,16 @@ Choices I made that the owner has not confirmed or rejected:
    Gale, Dread Roar). It is not a unit. Making it one needs multi-tile occupancy in pathfinding,
    targeting, the AI and the battle view, plus the story the owner said comes later. The attack
    names and notes in `GREAT_DRAGON_ATTACKS` are placeholders.
-2. **Wind, light and dark dragonkin are not on any map.** Fire is in the early chapters, water in
-   chapter 6 and earth in chapter 7. A unit's element is read from its breath weapon id
+2. **Dark dragonkin are not on any map** (and there are no light enemies: Aurelie is the last
+   light dragon). Fire is in the early chapters, water in chapter 6, earth in chapter 7 and wind
+   in chapter 9. A unit's element is read from its breath weapon id
    (`water_breath` gives water); `npm test` checks every breath has one.
 3. **Story.** The approved 15-chapter plan is in [docs/story.md](docs/story.md); the owner's
-   premise overrides older text. Built: chapters 1-8 and the side chapter "The Drowned Archive"
+   premise overrides older text. Built: chapters 1-9 and the side chapter "The Drowned Archive"
    (it shows only if all three guards lived; `nextChapter()` in `campaign.ts` skips it
-   otherwise). `STORY_FINISHED = false` shows "to be continued" after chapter 8. Next is
-   chapter 9 (Galewatch, Kestrel); see the lists in docs/story.md.
-   Chapters 5-8 and the side chapter were balanced by bot runs only and need a human play-test.
+   otherwise). `STORY_FINISHED = false` shows "to be continued" after chapter 9. Next is
+   chapter 10 (Aurelie is captured); see the lists in docs/story.md.
+   Chapters 5-9 and the side chapter were balanced by bot runs only and need a human play-test.
    **World map:** `ROUTES` in `src/components/WorldMap.tsx` needs one entry per chapter, in
    order (`npm test` checks this). Places after Highmoor stay hidden until the march reaches
    them, and the archive never shows if the side chapter was missed.

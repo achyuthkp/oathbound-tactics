@@ -431,6 +431,19 @@ if (!SUPPORTS.some(p => p.romance && pairKey(p.a, p.b) === pairKey('kael', 'aure
   }
 }
 
+// ---- Galewatch: Kestrel joins and is deployed, and the bound dragonkin there breathe wind
+{
+  const ci = CHAPTERS.findIndex(c => c.recruits?.includes('kestrel'));
+  if (ci < 0) fail('galewatch: no chapter recruits Kestrel');
+  else {
+    const c = addRecruits({ ...newCampaign('casual'), roster: [createPlayerUnit('kael'), createPlayerUnit('lyra')] }, ci);
+    const s = createBattle(ci, c.roster, {});
+    if (!s.units.some(u => u.id === 'kestrel' && u.team === 'player')) fail('galewatch: Kestrel should be deployed');
+    if (!s.units.some(u => u.team === 'enemy' && u.weapons.some(w => w.defId === 'wind_breath'))) fail('galewatch: should have wind dragonkin enemies');
+    if (s.units.filter(u => u.team === 'ally').length !== 2) fail('galewatch: two Sky Guard allies expected');
+  }
+}
+
 // ---- Vesper: a Mage until chapter 7 finds her a stone; then a Dragon Sage choosing her dragon each time
 {
   const ci = CHAPTERS.findIndex(c => c.awaken?.id === 'vesper');
