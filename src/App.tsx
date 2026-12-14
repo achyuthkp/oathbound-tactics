@@ -18,7 +18,7 @@ import { WorldMap } from './components/WorldMap';
 type Screen =
   | { kind: 'title' }
   | { kind: 'travel'; chapterIndex: number }
-  | { kind: 'story'; chapterIndex: number; part: 'pre' | 'post' }
+  | { kind: 'story'; chapterIndex: number; part: 'pre' | 'post' | 'night' }
   | { kind: 'prep'; chapterIndex: number }
   | { kind: 'battle'; chapterIndex: number; attempt: number; resume?: BattleState }
   | { kind: 'camp' }
@@ -182,15 +182,19 @@ export default function App() {
     case 'story': {
       const ch = CHAPTERS[screen.chapterIndex];
       const pre = screen.part === 'pre';
+      const who = campaign ?? { roster: [] };
+      const night = linesFor(who, ch.night ?? []);
       body = (
         <StoryScene
           key={`${screen.chapterIndex}-${screen.part}`}
-          lines={linesFor(campaign ?? { roster: [] }, pre ? ch.pre : ch.post)}
+          lines={screen.part === 'night' ? night : linesFor(who, pre ? ch.pre : ch.post)}
           heading={pre ? (ch.requires ? 'Side chapter' : `Chapter ${ch.number}`) : undefined}
           subheading={pre ? ch.title : undefined}
-          backdrop={ch.backdrop}
+          backdrop={screen.part === 'night' ? 'camp' : ch.backdrop}
           roster={campaign?.roster}
-          onDone={() => (pre ? toBattle(screen.chapterIndex) : afterPost(screen.chapterIndex))}
+          onDone={() => (pre ? toBattle(screen.chapterIndex)
+            : screen.part === 'post' && night.length ? setScreen({ kind: 'story', chapterIndex: screen.chapterIndex, part: 'night' })
+            : afterPost(screen.chapterIndex))}
         />
       );
       break;

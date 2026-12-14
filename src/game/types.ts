@@ -163,6 +163,8 @@ export interface Chapter {
   chests?: House[];
   pre: DialogueLine[];
   post: DialogueLine[];
+  /** A camp scene that night, after `post`. Skipped when no line survives its `when` (so it can belong to one bond). */
+  night?: DialogueLine[];
   reward: number;
   backdrop: string;
   /** How the player loses: the lord (leader) falling, the default, or the whole army falling. */

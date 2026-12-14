@@ -50,10 +50,11 @@ export function nextChapter(c: Pick<Campaign, 'flags'>, chapterIndex: number): n
 /**
  * Dialogue lines this campaign should see: the dead (Classic mode's `fallen`) say nothing, and a line with `when` needs
  * that character in the army, or that flag. Not "speaker in the roster": captives and characters yet to join still speak.
- * `when: 'bond:a|b'` (ids in pairKey order) needs that pair at the S bond; a leading `!` turns any condition round.
+ * `when: 'bond:a|b'` (ids in pairKey order) needs that pair at the S bond; a leading `!` turns any condition round, and `&` joins conditions that must all hold.
  */
 export const linesFor = <T extends { when?: string; speaker?: string }>(c: Pick<Campaign, 'flags' | 'roster'> & Partial<Pick<Campaign, 'fallen' | 'ranks'>>, lines: T[]): T[] => {
-  const met = (w: string): boolean => w.startsWith('!') ? !met(w.slice(1))
+  const met = (w: string): boolean => w.includes('&') ? w.split('&').every(met)
+    : w.startsWith('!') ? !met(w.slice(1))
     : w.startsWith('bond:') ? (c.ranks?.[w.slice(5)] ?? 0) >= 4
     : hasFlag(c, w) || c.roster.some(u => u.id === w);
   return lines.filter(l => !(l.speaker && c.fallen?.includes(l.speaker)) && (!l.when || met(l.when)));
