@@ -63,6 +63,7 @@ These came from the owner directly. Do not "fix" them.
 | Tomes | Fire, thunder and blizzard are separate tiers of proficiency, like the other weapon types |
 | Green allies | Chapter 6 has three Saltmere guards who fight back. Players keep them alive by healing them or trading them vulneraries. Saving all three gives gold and unlocks the side chapter; losing any one loses Vesper for good |
 | Deployment | Over 10 able units, a Preparations screen picks who marches. A chapter's own recruits are **mandatory** for that battle (Kael always is). Every story battle then has a Formation step on the start tiles |
+| Nightfall | Chapter 10 is another hold-out (seven turns, Aurelie protected). Winning still loses her: `captures` moves her to `Campaign.captive` until a later chapter recruits her again; she then returns levelled up to the army's average (owner's rule). Anyone in `protect` is forced to deploy. *The shape of the capture was my suggestion; the owner said "do chapter 10" without ruling on it* |
 | Solenne | Chapter 8 is a hold-out: survive eight turns. Aurelie joins before the battle and it is lost if she falls (`protect: ['aurelie']`), because chapter 10 needs her alive to be captured. *This rule was my choice; the owner has not confirmed it* |
 | Dragon colour | Comes from the element, unless the character has their own colours (Sable stays violet) |
 
@@ -96,11 +97,11 @@ Choices I made that the owner has not confirmed or rejected:
    in chapter 9. A unit's element is read from its breath weapon id
    (`water_breath` gives water); `npm test` checks every breath has one.
 3. **Story.** The approved 15-chapter plan is in [docs/story.md](docs/story.md); the owner's
-   premise overrides older text. Built: chapters 1-9 and the side chapter "The Drowned Archive"
+   premise overrides older text. Built: chapters 1-10 and the side chapter "The Drowned Archive"
    (it shows only if all three guards lived; `nextChapter()` in `campaign.ts` skips it
-   otherwise). `STORY_FINISHED = false` shows "to be continued" after chapter 9. Next is
-   chapter 10 (Aurelie is captured); see the lists in docs/story.md.
-   Chapters 5-9 and the side chapter were balanced by bot runs only and need a human play-test.
+   otherwise). `STORY_FINISHED = false` shows "to be continued" after chapter 10. Next is
+   chapter 11 (the rescue at Emberhold; put Aurelie in its `recruits` to bring her back); see the lists in docs/story.md.
+   Chapters 5-10 and the side chapter were balanced by bot runs only and need a human play-test.
    **World map:** `ROUTES` in `src/components/WorldMap.tsx` needs one entry per chapter, in
    order (`npm test` checks this). Places after Highmoor stay hidden until the march reaches
    them, and the archive never shows if the side chapter was missed.

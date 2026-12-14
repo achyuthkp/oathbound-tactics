@@ -1,7 +1,7 @@
 # Player manual
 
 *Oathbound: Ashes of Aldmere* is a grid-based tactical JRPG built with React and TypeScript.
-You lead a small band through nine chapters (and a side chapter you can miss), fight on tile maps, make camp between battles, and
+You lead a small band through ten chapters (and a side chapter you can miss), fight on tile maps, make camp between battles, and
 build bonds that can become romances. This manual covers how to play, the battle rules, saving,
 and the optional screens. For development, see [contributing.md](contributing.md); for fixes
 and workarounds, see [troubleshooting.md](troubleshooting.md) and
@@ -203,6 +203,7 @@ A map only has houses where the story has people living there:
 | 7 Deepforge | a mining town under the mountains | 2 |
 | 8 Solenne | the temple city, under attack from three sides | 2 |
 | 9 Galewatch | a mountain pass split around a rock; fliers cross the peaks | 2 |
+| 10 Nightfall | the army's own camp at a river ford, attacked at night from every side | none |
 
 Saltmere has a hidden road. Three of the town's guards fight beside you there, in green. Keep all
 three alive and the harbour pays you 3,000 gold, and a side chapter opens between Saltmere and
@@ -368,7 +369,7 @@ field.
 ### Defeat
 
 If Kael falls, the battle is lost and you can retry the chapter. A few battles name someone
-else who must also survive (Aurelie in Solenne); the objective says so. In Classic mode other fallen
+else who must also survive (Aurelie in Solenne and at Harrow Ford); the objective says so. In Classic mode other fallen
 allies are gone for good; in Casual they return after the battle.
 
 ## Challenge mode and the map builder

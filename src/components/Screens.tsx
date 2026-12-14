@@ -29,7 +29,7 @@ export function TitleScreen({ canContinue, onNew, onContinue, onLoad, onChalleng
         <button className="ghost" onClick={() => setPanel('help')}>How to play</button>
         <button className="ghost" onClick={() => { window.location.hash = '#sprites'; }}>Sprites</button>
       </div>
-      <p className="title-foot">A tactical role-playing game. The first nine chapters are here; more are coming.</p>
+      <p className="title-foot">A tactical role-playing game. The first ten chapters are here; more are coming.</p>
 
       {panel === 'mode' && (
         <div className="modal-back" onClick={() => setPanel('none')}>
@@ -140,7 +140,7 @@ export function EndingScreen({ campaign, onTitle }: { campaign: Campaign; onTitl
     return (
       <div className="ending">
         <h1>To be continued</h1>
-        <p>The Sky Guard flies again over Galewatch, and all five kinds of dragon share one camp. Malrec knows it. The rest of the story is still being written.</p>
+        <p>Malrec has taken Aurelie, and the army is marching on Emberhold to bring her back. The rest of the story is still being written.</p>
         <p className="hint">Your progress is kept in the autosave from the last rest area.</p>
         <button className="primary" onClick={onTitle}>Return to title</button>
       </div>

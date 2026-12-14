@@ -150,6 +150,8 @@ export interface Chapter {
   objectiveText: string;
   /** Player units whose fall loses the battle, on top of the Lord (a story character the plot still needs). */
   protect?: string[];
+  /** Characters the story takes away after this chapter: they leave the roster (kept in Campaign.captive) until a later chapter recruits them again. */
+  captures?: string[];
   playerStarts: Pos[];
   enemies: EnemySpawn[];
   reinforcements?: Reinforcement[];
@@ -198,6 +200,8 @@ export interface Campaign {
   ap: number;
   /** Story flags earned along the way (side chapters unlocked). */
   flags?: string[];
+  /** Units the story has taken away (Chapter.captures), kept as they were so they come back with their levels and bonds. */
+  captive?: Unit[];
 }
 
 export interface BattleState {

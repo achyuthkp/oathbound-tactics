@@ -77,6 +77,7 @@ grid, so paint the places there:
 | Deepforge (from chapter 7) | 992 | 190 |
 | Solenne (from chapter 8) | 830 | 596 |
 | Galewatch (from chapter 9) | 470 | 150 |
+| Harrow Ford (from chapter 10) | 400 | 292 |
 
 `art/world-map.svg` shows the roads the route follows.
 

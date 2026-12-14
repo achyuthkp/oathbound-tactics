@@ -50,8 +50,10 @@ function log(s: BattleState, line: string) {
 /** The chapter a battle is played on: a story chapter, or a custom (challenge) map carried in the state. */
 export const chapterOf = (s: Pick<BattleState, 'chapterIndex' | 'custom'>): Chapter => s.custom ?? CHAPTERS[s.chapterIndex];
 
-/** Units that must fight in a chapter: Kael, and whoever joins in it. */
-export const mustDeploy = (ch: Chapter, u: Pick<Unit, 'id' | 'isLord'>): boolean => !!u.isLord || !!ch.recruits?.includes(u.id);
+/** Whoever the chapter itself puts on the field: its recruits, and anyone whose fall loses it. */
+const forced = (ch: Chapter, id: string): boolean => !!ch.recruits?.includes(id) || !!ch.protect?.includes(id);
+/** Units that must fight in a chapter: Kael, whoever joins in it, and anyone it must keep alive. */
+export const mustDeploy = (ch: Chapter, u: Pick<Unit, 'id' | 'isLord'>): boolean => !!u.isLord || forced(ch, u.id);
 /** How many units a chapter can deploy. */
 export const deploySlots = (ch: Chapter): number => Math.min(ch.playerStarts.length, MAX_UNITS_PER_SIDE);
 /**
@@ -59,7 +61,7 @@ export const deploySlots = (ch: Chapter): number => Math.min(ch.playerStarts.len
  * everyone not left in reserve, in roster order, up to the chapter's slots. The preparation screen starts from this.
  */
 export function defaultLineup(ch: Chapter, roster: Unit[]): string[] {
-  const fresh = (u: Unit) => Number(!!ch.recruits?.includes(u.id));
+  const fresh = (u: Unit) => Number(forced(ch, u.id));
   return roster.filter(u => u.hp > 0 && (!u.reserve || u.isLord || fresh(u)))
     .sort((a, b) => Number(!!b.isLord) - Number(!!a.isLord) || fresh(b) - fresh(a))
     .slice(0, deploySlots(ch)).map(u => u.id);
@@ -72,7 +74,7 @@ export function defaultLineup(ch: Chapter, roster: Unit[]): string[] {
 export function createBattle(chapterIndex: number, roster: Unit[], ranks: Record<string, number>, custom?: Chapter): BattleState {
   const ch = custom ?? CHAPTERS[chapterIndex];
   const map = parseMap(ch.map);
-  const fresh = (u: Unit) => Number(!!ch.recruits?.includes(u.id));
+  const fresh = (u: Unit) => Number(forced(ch, u.id));
   const ordered = [...roster].filter(u => u.hp > 0 && (!u.reserve || u.isLord || fresh(u))).sort((a, b) => Number(!!b.isLord) - Number(!!a.isLord) || fresh(b) - fresh(a));
   const players: Unit[] = custom
     ? roster.slice(0, MAX_UNITS_PER_SIDE).map(u => ({ ...clone(u), team: 'player', done: false }))

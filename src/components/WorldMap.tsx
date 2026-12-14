@@ -21,6 +21,7 @@ export const PLACES = {
   deepforge: { x: 992, y: 190, name: 'Deepforge' },
   solenne: { x: 830, y: 596, name: 'Solenne' },
   galewatch: { x: 470, y: 150, name: 'Galewatch' },
+  harrow: { x: 400, y: 292, name: 'Harrow Ford' },
 } as const;
 type PlaceId = keyof typeof PLACES;
 
@@ -36,6 +37,7 @@ export const ROUTES: { from: PlaceId; to: PlaceId; d: string }[] = [
   { from: 'saltmere', to: 'deepforge', d: 'M1100 478 C 980 460, 925 380, 945 300 S 980 220, 992 190' },
   { from: 'deepforge', to: 'solenne', d: 'M992 190 C 930 260, 905 380, 885 450 S 850 560, 830 596' },
   { from: 'solenne', to: 'galewatch', d: 'M830 596 C 760 520, 690 430, 640 350 S 520 220, 470 150' },
+  { from: 'galewatch', to: 'harrow', d: 'M470 150 C 440 190, 410 240, 400 292' },
 ];
 
 /** Always on the map. The later places appear once the march has reached them. */
@@ -156,6 +158,12 @@ export const MapArt = memo(function MapArt({ cleared, routeD, routeRef, routes =
         <path d="M-10 -34 h20 v-5 h-5 v3 h-5 v-3 h-5 v3 h-5 Z" fill="#d8d0bc" stroke={INK} strokeWidth="1.2" />
         <path d="M0 -39 v-14 l12 4 l-12 4" fill="#3d7fd1" stroke={INK} strokeWidth="1.2" />
         <path d="M-2 -18 h4 v6 h-4 Z" fill={INK} />
+      </g>}
+      {/* Harrow Ford: tents around a campfire */}
+      {shown.has('harrow') && <g transform={`translate(${PLACES.harrow.x} ${PLACES.harrow.y})`}>
+        <path d="M-26 8 L-14 -12 L-2 8 Z" fill="#d8c4a0" stroke={INK} strokeWidth="1.4" /><path d="M-14 -12 V8" stroke={INK} strokeWidth="1" />
+        <path d="M6 8 L16 -8 L26 8 Z" fill="#c9b48a" stroke={INK} strokeWidth="1.4" /><path d="M16 -8 V8" stroke={INK} strokeWidth="1" />
+        <path d="M0 9 q-4 -8 2 -13 q5 6 2 13 Z" fill="#e2843c" stroke={INK} strokeWidth="1" />
       </g>}
       {/* Deepforge: a timbered mine mouth */}
       {shown.has('deepforge') && <g transform={`translate(${PLACES.deepforge.x} ${PLACES.deepforge.y})`}>

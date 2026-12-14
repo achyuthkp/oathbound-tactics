@@ -2,6 +2,7 @@ import { CHAPTERS } from './data/chapters';
 import { createPlayerUnit } from './data/characters';
 import { CLASSES } from './data/classes';
 import { MAX_STONES } from './units';
+import { gainExp } from './progression';
 import { SUPPORTS, initialBonds, pairKey } from './data/supports';
 import type { BattleResult } from './battle';
 import type { Campaign, GameMode, SupportPair, Unit } from './types';
@@ -13,11 +14,21 @@ export function newCampaign(mode: GameMode): Campaign {
   return { mode, chapterIndex: 0, roster: [], fallen: [], gold: START_GOLD, bonds: initialBonds(), ranks: {}, ap: 0 };
 }
 
+/** Someone the story took away comes back caught up: levelled (with ordinary level-up rolls) to the army's average if they fell behind it. */
+function caughtUp(u: Unit, roster: Unit[], rng: () => number): Unit {
+  const avg = Math.round(roster.reduce((n, x) => n + x.level, 0) / Math.max(1, roster.length));
+  return avg > u.level ? gainExp({ ...u, exp: 0 }, (avg - u.level) * 100, rng).unit : u;
+}
+
 /** Adds the chapter's recruits to the roster (once), and awakens whoever the chapter awakens. */
-export function addRecruits(c: Campaign, chapterIndex: number): Campaign {
+export function addRecruits(c: Campaign, chapterIndex: number, rng: () => number = Math.random): Campaign {
   const ch = CHAPTERS[chapterIndex];
   const ids = ch.recruits ?? [];
-  const add = ids.filter(id => !c.roster.some(u => u.id === id) && !c.fallen.includes(id)).map(createPlayerUnit);
+  const add = ids.filter(id => !c.roster.some(u => u.id === id) && !c.fallen.includes(id)).map(id => {
+    const held = c.captive?.find(u => u.id === id);
+    return held ? caughtUp(held, c.roster, rng) : createPlayerUnit(id);
+  });
+  if (add.length && c.captive) c = { ...c, captive: c.captive.filter(u => !ids.includes(u.id)) };
   let roster = add.length ? [...c.roster, ...add] : c.roster;
   const aw = ch.awaken;
   if (aw && roster.some(u => u.id === aw.id && u.classId !== aw.classId)) {
@@ -57,9 +68,11 @@ export function mergeBattle(c: Campaign, r: BattleResult, chapterIndex: number):
   }
   const bonds = { ...c.bonds };
   for (const [k, v] of Object.entries(r.bondGains)) bonds[k] = (bonds[k] ?? 0) + v;
+  const taken = CHAPTERS[chapterIndex].captures ?? [];
   const bonus = r.alliesSaved ? CHAPTERS[chapterIndex].allyReward : undefined;
   return {
-    ...c, roster, bonds,
+    ...c, roster: roster.filter(u => !taken.includes(u.id)), bonds,
+    captive: taken.length ? [...(c.captive ?? []), ...roster.filter(u => taken.includes(u.id))] : c.captive,
     fallen: c.mode === 'classic' ? [...c.fallen, ...[...fallenIds]] : c.fallen,
     gold: c.gold + r.gold + CHAPTERS[chapterIndex].reward + (bonus?.gold ?? 0),
     flags: bonus && !hasFlag(c, bonus.flag) ? [...(c.flags ?? []), bonus.flag] : c.flags,

@@ -444,6 +444,27 @@ if (!SUPPORTS.some(p => p.romance && pairKey(p.a, p.b) === pairKey('kael', 'aure
   }
 }
 
+// ---- Nightfall: Aurelie is taken after the battle and comes back as she was when a chapter recruits her again
+{
+  const ci = CHAPTERS.findIndex(c => c.captures?.includes('aurelie'));
+  if (ci < 0) fail('nightfall: no chapter captures Aurelie');
+  else {
+    const au = { ...createPlayerUnit('aurelie'), level: 15 };
+    const c = { ...newCampaign('casual'), roster: [createPlayerUnit('kael'), au] };
+    const after = mergeBattle(c, { units: c.roster, fallen: [], gold: 0, bondGains: {} } as any, ci);
+    const big = [...Array.from({ length: 12 }, () => createPlayerUnit('lyra')), au, createPlayerUnit('kael')];
+    if (!createBattle(ci, big, {}).units.some(u => u.id === 'aurelie')) fail('nightfall: Aurelie must be deployed even from the back of a full roster');
+    if (after.roster.some(u => u.id === 'aurelie')) fail('nightfall: Aurelie should leave the roster');
+    if (after.captive?.[0]?.level !== 15) fail('nightfall: Aurelie should be kept as a captive, level and all');
+    const back = addRecruits(after, CHAPTERS.findIndex(c => c.recruits?.includes('aurelie')));
+    if (back.roster.find(u => u.id === 'aurelie')?.level !== 15 || back.captive?.length) fail('nightfall: recruiting her again should bring the same Aurelie back');
+    // the army moved on while she was held: she comes back at its average level, with the stats to match
+    const ahead = addRecruits({ ...after, roster: [{ ...createPlayerUnit('kael'), level: 18 }, { ...createPlayerUnit('lyra'), level: 20 }] }, CHAPTERS.findIndex(c => c.recruits?.includes('aurelie')));
+    const au2 = ahead.roster.find(u => u.id === 'aurelie')!;
+    if (au2.level !== 19 || au2.stats.hp <= au.stats.hp) fail('nightfall: Aurelie should come back levelled up to the army');
+  }
+}
+
 // ---- Vesper: a Mage until chapter 7 finds her a stone; then a Dragon Sage choosing her dragon each time
 {
   const ci = CHAPTERS.findIndex(c => c.awaken?.id === 'vesper');

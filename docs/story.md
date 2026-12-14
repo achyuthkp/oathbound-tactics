@@ -32,8 +32,8 @@ on his Imperial backers.
 | 7 | Deepforge | Mining town enslaved to dig toward the Dark Dragon's seal. Vesper (if she joined) finds a raw dragonstone and becomes a Dragon Sage | Garrow (earth) |
 | 8 | Solenne | Temple city; defending its goddess from Malrec | Aurelie (light) |
 | 9 | Galewatch | Mountain pass; the Sky Guard returns | Kestrel (wind) |
-| 10 | (title tbd) | **Aurelie is captured**: Malrec needs her light | |
-| 11 | (tbd) | Rescuing Aurelie | |
+| 10 | Nightfall | **Aurelie is captured**: the Legion rings the camp at Harrow Ford by night. After the battle Malrec comes himself and she gives herself up to free the other dragonkin | |
+| 11 | (tbd) | Rescuing Aurelie from the Legion fortress at Emberhold, on the capital road (named in chapter 10's ending) | |
 | 12 | (tbd) | Freeing a bound dragonkin legion | |
 | 13 | (tbd) | Malrec betrays the Empire: a three-way battle; the Imperial general may come over | |
 | 14 | (tbd) | Caer Valen retaken; Malrec beaten as a man | |
@@ -67,9 +67,10 @@ the player anywhere in the game or the manual.
 - Green allies (`allies` on a chapter, team `ally`, an Ally phase between player and enemy), the Saltmere reward and flag, side chapters (`requires`), the side chapter The Drowned Archive, tomes (Fire, Thunder, Blizzard), the Mage and Dragon Sage classes, and Vesper (in `LATER_IDS`, so kept out of the codex as a secret).
 - Chapter 8 (Solenne): hold the temple for eight turns against Inquisitor Sarne's Legion. Aurelie joins at the start, must be deployed, and the battle is lost if she falls (`protect` on the chapter). She is in the codex now.
 - Chapter 9 (Galewatch): defeat Wing-Marshal Kyre at the watchtower. Kestrel joins at the start and is in the codex; bound wind dragonkin are the enemy. Two green Sky Guard riders hold the east ledge (no reward attached). Only Vesper is still in `LATER_IDS`.
+- Chapter 10 (Nightfall): hold the camp for seven turns; Sarne leads the attack. Aurelie must be deployed and must not fall. Winning still loses her: `captures: ['aurelie']` on the chapter moves her from the roster to `Campaign.captive`, and `addRecruits` brings the same unit back when a later chapter lists her in `recruits` (chapter 11 should). Owner's rule: she returns levelled up to the army's average level if she fell behind it (`caughtUp` in `campaign.ts`, ordinary level-up rolls).
 
 ## Still to build
 
-- Chapters 10 to 15, a few at a time (there are no light enemy dragonkin: Aurelie is the last light dragon).
+- Chapters 11 to 15, a few at a time (there are no light enemy dragonkin: Aurelie is the last light dragon).
 - The Dark Dragon as a 3x3 unit before chapter 15.
 - Optional: pirates and a sea movement type around Saltmere.
