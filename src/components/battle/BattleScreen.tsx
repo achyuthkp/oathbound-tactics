@@ -309,16 +309,16 @@ export function BattleScreen({ chapterIndex, campaign, custom, resume, registerS
       if (!unit) continue;
       const plan = planEnemy(stateRef.current, unit);
       const acts = plan.path.length > 1 || !!plan.attack || !!plan.raid || !!plan.loot || !!plan.transform || !!plan.steal || !!plan.potion;
+      if (plan.transform) {
+        const t = applyTransform(stateRef.current, id);
+        if (t) { setState(t); reveal(unit); addFloat(unit, 'Dragon form!', 'dmg'); await sleep(900); }
+      }
       if (plan.path.length > 1) { await animateMove(id, plan.path); await sleep(110); }
       if (plan.potion) {
         const r = applyPotion(stateRef.current, id);
         setState(r.state); reveal(unit); addFloat(unit, `+${r.amount}`, 'heal'); await sleep(700);
       }
       if (plan.attack) await doCombat(id, plan.attack.targetId, plan.attack.weaponIdx);
-      if (plan.transform) {
-        const t = applyTransform(stateRef.current, id);
-        if (t) { setState(t); reveal(unit); addFloat(unit, 'Dragon form!', 'dmg'); await sleep(900); }
-      }
       if (plan.loot) {
         const o = applyOpen(stateRef.current, id, plan.loot, 'pick');
         if (o) { setState(o.state); reveal(plan.loot); addFloat(plan.loot, o.chest ? 'Chest looted!' : 'Lock picked!', 'dmg'); await sleep(900); }

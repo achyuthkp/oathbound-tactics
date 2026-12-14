@@ -3,7 +3,7 @@ import { EFFECTIVE_MULT, canAttackAt, forecast, type Forecast } from './combat';
 import { computeReach, destinations, key, manhattan, pathTo, unitAt, type ReachNode } from './pathfinding';
 import type { BattleState, Pos, Unit } from './types';
 import { attackWeapons, classOf, foes, isFlying, movOf, wdef } from './units';
-import { canTransform, chapterOf, openChests, openHouses, openTools, shutDoors, stealOptions, type StealOption } from './battle';
+import { applyTransform, canTransform, chapterOf, openChests, openHouses, openTools, shutDoors, stealOptions, type StealOption } from './battle';
 import { WEAPONS } from './data/weapons';
 
 export interface AIPlan {
@@ -177,9 +177,14 @@ export function planEnemy(s: BattleState, unit: Unit): AIPlan {
   const dests = unit.ai === 'hold' ? [here] : destinations(s, unit, reach);
   // green units leave sleepers alone: striking one wakes it hostile, and Aurelie may yet free it
   const prey = (t: Unit) => foes(t, unit) && t.hp > 0 && !(unit.team === 'ally' && t.ai === 'asleep');
-  // a dragonkin with a stone left changes shape once it could walk to within breath range of a foe (walls count)
-  if (canTransform(unit) && s.units.some(t => prey(t) && dests.some(d => manhattan(d, t) <= Math.max(1, ...unit.weapons.map(w => wdef(w).maxRange))))) {
-    return { unitId: unit.id, path: [here], transform: true };
+  // A dragonkin with a stone left changes shape and acts in the same turn, but only when the dragon would have
+  // something to breathe on now, or (unless posted) when a foe could reach it where it stands. The stone is not
+  // spent on a foe that is merely somewhere on the map.
+  if (canTransform(unit)) {
+    const t = applyTransform(s, unit.id);
+    const p = t && planEnemy(t, t.units.find(u => u.id === unit.id)!);
+    const posted = unit.ai === 'guard' || unit.ai === 'hold';
+    if (p && (p.attack || (!posted && buildThreats(s, unit).some(th => th.tiles.has(key(unit.x, unit.y)))))) return { ...p, transform: true };
   }
   const weapons = attackWeapons(unit);
   const targets = s.units.filter(prey);

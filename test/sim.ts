@@ -315,13 +315,13 @@ function enemyTurn(s: BattleState): BattleState {
   for (const id of s.units.filter(u => u.team === 'enemy').map(u => u.id)) {
     const u = s.units.find(x => x.id === id); if (!u) continue;
     const plan = planEnemy(s, u);
+    if (plan.transform) { const t = applyTransform(s, id); if (!t) fail('transform plan that cannot transform'); else s = t; }
     const to = plan.path[plan.path.length - 1];
     if (plan.path.length > 1 && s.units.some(o => o.id !== id && o.x === to.x && o.y === to.y)) fail('AI moved onto occupied tile');
     s = { ...s, units: s.units.map(x => x.id === id ? { ...x, x: to.x, y: to.y } : x) };
     if (plan.raid) { const b = applyBurn(s, id); if (!b) fail('raid plan with nothing to burn'); else s = b; }
     if (plan.loot) { const o = applyOpen(s, id, plan.loot, 'pick'); if (!o) fail('loot plan with nothing to open'); else s = o.state; }
     if (plan.steal) { const r = applySteal(s, id, plan.steal); if (!r) fail('steal plan that cannot steal'); else s = r.state; }
-    if (plan.transform) { const t = applyTransform(s, id); if (!t) fail('transform plan that cannot transform'); else s = t; }
     if (plan.attack) s = applyAttack(s, id, plan.attack.targetId, plan.attack.weaponIdx, Math.random).state;
     if (s.units.some(x => x.id === id)) s = markDone(s, id);
     if (outcome(s) !== 'ongoing') return s;
@@ -612,6 +612,18 @@ for (const [k, t] of Object.entries(SUPPORT_CLASS)) {
     const p = planEnemy(alone, freed[0]);
     if (p.attack || p.transform) fail('ashmark: a freed dragonkin must leave sleepers alone and keep its stone');
   }
+}
+
+// ---- An enemy dragonkin changes shape and strikes in one turn, and keeps its stone while nobody is near
+{
+  const ci = CHAPTERS.findIndex(c => c.wakes === 'aurelie');
+  const s0 = createBattle(ci, [{ ...createPlayerUnit('kael'), level: 20 }], {});
+  const d = s0.units.find(u => u.team === 'enemy' && CLASSES[u.classId].shifts)!, k = s0.units.find(u => u.id === 'kael')!;
+  d.ai = 'aggressive';
+  const far = planEnemy({ ...s0, units: [d, { ...k, x: d.x, y: d.y + 12 > s0.height - 1 ? 0 : d.y + 12 }] }, d);
+  const near = planEnemy({ ...s0, units: [d, { ...k, x: d.x, y: d.y + 1 }] }, d);
+  if (far.transform) fail('dragonkin: no transforming with nobody in reach');
+  if (!near.transform || !near.attack) fail('dragonkin: should transform and attack in the same turn');
 }
 
 // ---- The King's Mile: the Imperial general is a green ally with his own look; only he has to live for the reward, and he never joins

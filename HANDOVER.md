@@ -157,6 +157,7 @@ Choices I made that the owner has not confirmed or rejected:
    `uses/max`.
 
 7. **Play-test of chapters 11 and 13 at `0f92d1e`** (automated, both won, no console errors; banners, "zz" marks, noise-wake log, key transfer, door, both chapter 13 endings and the dark dragon art all seen). Open balance findings, none acted on:
+   - *(Reworked after this play-test, not played since: a computer-run dragonkin now transforms and acts in the same turn, and only when the dragon has something to attack now or, unless posted as `guard`/`hold`, a foe can reach it where it stands. `planEnemy` in `ai.ts` plans the turn as the dragon; the three places that carry out a plan transform before moving. The player's own dragonkin still spend their action.)*
    - *Dragonkin decide both maps.* In dragon form an enemy dragonkin hits level-14 to 16 units for 18 to 24 and doubles slow ones; in human form it cannot fight at all. Each has one stone lasting four turns and transforms as soon as any foe (a green one too) is in reach, so a player who waits about six turns kills them for free.
    - *Chapter 11:* with a flier the key detour costs nothing (seized on turn 5; the alarm and both waves never mattered). On foot it is about 21 steps each way. The alarm wakes sleepers as guards, who stand still. The hint "use axes, a hammer or the rapier" sends a melee unit into Brakk's 20-damage counter; a bow from two tiles is safer.
    - *Chapter 13:* Corvin's four regulars are dead by turn 5 whatever the player does (the green cavaliers charge the gate). Corvin himself is safe unless the turn-7 earth dragonkin reaches him. Ulmar stands on plain road and dies in one phase. Corvin's death shows only a log line, so the lost bonus is silent.
@@ -305,9 +306,9 @@ group has the new kinds and the boss) and `#gallery` for the model sheet.
   the side chapter at 6, so chapter 9 is 9 and chapter 12 is 12; `LV` is levels added to the
   roster). It plays 30 battles and prints the outcomes. **Re-bundle after every data change**, or it
   runs stale chapters. It cannot seize, so seize chapters (7, 11) never end. Last numbers, wins of
-  30: chapter 9 at LV 10: 19; chapter 10 at LV 13: 19; chapter 12 at LV 12 / 14 / 16: 1 / 10 / 17 (5 / 14 / 18 before the horn turned aggressive)
+  30, after the dragonkin rework of 2026-12-14 (number before it in brackets): chapter 9 at LV 10: 26 (19); chapter 10 at LV 13: 19 (19); chapter 12 at LV 12 / 14 / 16: 9 / 16 / 21 (1 / 10 / 17)
   (the bot ignores Aurelie's waking, so a player should do better); chapter 13 at LV 13 / 15 / 17:
-  13 / 22 / 27, most non-wins being 20-turn time-outs. The bot also prints `rewarded`, the wins
+  15 / 19 / 25 (13 / 22 / 27), most non-wins being 20-turn time-outs. The bot also prints `rewarded`, the wins
   where an ally reward would be paid.
 - **Seeing one-shot animations:** they finish before a screenshot. In the sprite browser, set
   every `.fr` group to `animation: none` and make only the wanted frame visible.

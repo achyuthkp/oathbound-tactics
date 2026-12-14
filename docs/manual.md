@@ -310,8 +310,8 @@ turns after the transformation: HP +10, Str +8, Skl +3, Spd +2, Def +7, with fir
 reaches two tiles and sits outside the weapon triangle. Then it changes back.
 
 A dragonkin carries up to 3 dragonstones; the merchant sells more at 1,200 gold each. Enemy
-dragonkin transform when your army comes within their movement range, so they can be baited and
-waited out.
+dragonkin transform and strike in the same turn, once one of your units is in their reach or can
+reach them; until then they keep their stone. Strike them first, in human form, if you can.
 
 ### Dragon kinds
 
