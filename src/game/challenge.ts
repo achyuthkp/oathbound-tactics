@@ -120,7 +120,7 @@ export function defaultEnemy(x: number, y: number, from?: EnemyPlacement): Enemy
 /** AI modes an enemy of this class may use. */
 export function aiModesFor(classId: string): AIMode[] {
   const c = CLASSES[classId];
-  return ['aggressive', 'guard', 'hold', ...(c?.raids ? ['raid' as const] : []), ...(c?.steals ? ['loot' as const] : [])];
+  return ['aggressive', 'guard', 'hold', 'asleep', ...(c?.raids ? ['raid' as const] : []), ...(c?.steals ? ['loot' as const] : [])];
 }
 
 export function newChallenge(): ChallengeMap {

@@ -4,7 +4,8 @@ export type Team = 'player' | 'enemy' | 'ally';
 export type MoveType = 'foot' | 'armor' | 'horse' | 'flying';
 export type TerrainId =
   | 'plains' | 'road' | 'forest' | 'hills' | 'mountain' | 'water' | 'desert' | 'wall' | 'fort' | 'bridge' | 'throne' | 'house' | 'building' | 'ruins' | 'chest' | 'door' | 'gate' | 'doorway' | 'gateway';
-export type AIMode = 'aggressive' | 'guard' | 'hold' | 'raid' | 'loot';
+/** `asleep` does nothing at all until a fight within GUARD_WAKE_RADIUS wakes it (then aggressive), or reinforcements arrive (then guard). */
+export type AIMode = 'aggressive' | 'guard' | 'hold' | 'raid' | 'loot' | 'asleep';
 export type StatKey = 'hp' | 'str' | 'skl' | 'spd' | 'lck' | 'def';
 export type Stats = Record<StatKey, number>;
 

@@ -358,7 +358,7 @@ order.
 
 Aggressive units hunt the best target in reach, weighing kills, the lord and healers, and try
 not to end their move where your whole army can strike back. A wounded attacker with nothing in
-range falls back to a fort or throne instead of feeding. Guards wait until you come into range
+range falls back to a fort or throne instead of feeding. Sleeping enemies (chapter 11) do nothing until a fight breaks out within four tiles, or reinforcements arrive. Guards wait until you come into range
 (or attack them); attacking a guard, or defeating any enemy near one, wakes the nearby guard
 post. Holders such as bosses never leave their tile.
 

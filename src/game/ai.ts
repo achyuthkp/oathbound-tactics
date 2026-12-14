@@ -3,7 +3,7 @@ import { EFFECTIVE_MULT, canAttackAt, forecast, type Forecast } from './combat';
 import { computeReach, destinations, key, manhattan, pathTo, unitAt, type ReachNode } from './pathfinding';
 import type { BattleState, Pos, Unit } from './types';
 import { attackWeapons, classOf, foes, isFlying, movOf, wdef } from './units';
-import { canTransform, openChests, openHouses, openTools, shutDoors, stealOptions, type StealOption } from './battle';
+import { canTransform, chapterOf, openChests, openHouses, openTools, shutDoors, stealOptions, type StealOption } from './battle';
 import { WEAPONS } from './data/weapons';
 
 export interface AIPlan {
@@ -140,7 +140,11 @@ function scoreAttack(s: BattleState, fc: Forecast, unit: Unit, target: Unit, at:
  *  - loot (thieves only: the class must have `steals`): goes for the nearest unopened chest and
  *    empties it, picking a door on the way if the chests are locked in, then fights like an aggressive unit. Defeating it returns what it took.
  */
+/** The longest breath (wind). */
+const BREATH_REACH = 3;
+
 export function planEnemy(s: BattleState, unit: Unit): AIPlan {
+  if (unit.ai === 'asleep') return { unitId: unit.id, path: [{ x: unit.x, y: unit.y }] };
   // a green ally that is badly hurt drinks a vulnerary the army handed it
   if (unit.team === 'ally' && unit.potions > 0 && unit.hp <= unit.stats.hp * 0.4) return { unitId: unit.id, path: [{ x: unit.x, y: unit.y }], potion: true };
   if (unit.ai === 'raid' && classOf(unit).raids) {
@@ -170,14 +174,14 @@ export function planEnemy(s: BattleState, unit: Unit): AIPlan {
     }
     if (best) return { unitId: unit.id, path: pathTo(reach, best.to.x, best.to.y), steal: best.opt };
   }
-  // a dragonkin with a stone left changes shape as soon as a fight is close
-  if (canTransform(unit) && s.units.some(t => foes(t, unit) && manhattan(t, unit) <= movOf(unit))) {
-    return { unitId: unit.id, path: [{ x: unit.x, y: unit.y }], transform: true };
-  }
   const here = { x: unit.x, y: unit.y };
   const stay: AIPlan = { unitId: unit.id, path: [here] };
   const reach = computeReach(s, unit);
   const dests = unit.ai === 'hold' ? [here] : destinations(s, unit, reach);
+  // a dragonkin with a stone left changes shape once it could walk to within breath range of a foe (walls count)
+  if (canTransform(unit) && s.units.some(t => foes(t, unit) && t.hp > 0 && dests.some(d => manhattan(d, t) <= BREATH_REACH))) {
+    return { unitId: unit.id, path: [here], transform: true };
+  }
   const weapons = attackWeapons(unit);
   const targets = s.units.filter(u => foes(u, unit) && u.hp > 0);
   const threats = buildThreats(s, unit);
@@ -206,9 +210,11 @@ export function planEnemy(s: BattleState, unit: Unit): AIPlan {
   // A wounded attacker with nothing to hit falls back to a fort or throne rather than feeding.
   // Guards and holders returned above, so only aggressive, raid and loot units reach this point.
   if (unit.hp < unit.stats.hp * 0.5) {
+    const seize = chapterOf(s).objective;
     let heal: ReachNode | null = null;
     for (const node of full.values()) {
       if (TERRAIN[s.map[node.y][node.x]].heal <= 0 || unitAt(s, node.x, node.y, unit.id)) continue;
+      if (seize.type === 'seize' && seize.x === node.x && seize.y === node.y) continue; // not onto the tile the player must take
       if (!heal || node.cost < heal.cost) heal = node;
     }
     if (heal) return { unitId: unit.id, path: advanceAlong(s, unit, full, pathTo(full, heal.x, heal.y)) };

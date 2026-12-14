@@ -145,6 +145,17 @@ export interface Strike {
   defHp: number;
 }
 
+/** Where each side's HP ends if every blow lands and none crits. A side that falls strikes no more, as in rollCombat. */
+export function projectHp(fc: Forecast, attHp: number, defHp: number): { att: number; def: number } {
+  const order: ('att' | 'def')[] = ['att', 'def', ...(fc.att.attacks === 2 ? ['att' as const] : []), ...(fc.def.attacks === 2 ? ['def' as const] : [])];
+  for (const by of order) {
+    if (attHp <= 0 || defHp <= 0) break;
+    if (!fc[by].attacks) continue;
+    if (by === 'att') defHp = Math.max(0, defHp - fc.att.dmg); else attHp = Math.max(0, attHp - fc.def.dmg);
+  }
+  return { att: attHp, def: defHp };
+}
+
 /** Hit rolls use the average of two random numbers ("true hit"), like classic tactics RPGs. */
 export function rollCombat(fc: Forecast, attHp: number, defHp: number, rng: RNG): Strike[] {
   const order: ('att' | 'def')[] = ['att', 'def'];

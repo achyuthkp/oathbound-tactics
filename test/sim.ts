@@ -12,7 +12,7 @@ import { PROFILES } from '../src/game/data/profiles';
 import { NIGHT_SCENES, SUPPORTS, SUPPORT_CLASS, SUPPORT_GIFTS, pairKey } from '../src/game/data/supports';
 import { bondBonus } from '../src/game/combat';
 import { planEnemy } from '../src/game/ai';
-import { counterWeapon, forecast } from '../src/game/combat';
+import { counterWeapon, forecast, projectHp } from '../src/game/combat';
 import { manhattan } from '../src/game/pathfinding';
 import { defaultLineup, deploySlots, alliesSaved, applyTrade, attackableTargets, applyAttack, applyBurn, applyHeal, applyOpen, applyTransform, createBattle, endEnemyPhase, endPlayerPhase, applySteal, healTargets, markDone, outcome, parseMap, shutDoors, stealOptions, toResult } from '../src/game/battle';
 import { attackWeapons, makeEnemy, shiftToHuman } from '../src/game/units';
@@ -548,6 +548,27 @@ for (const [k, t] of Object.entries(SUPPORT_CLASS)) {
     if (!unbonded(plain) || bonded(plain) || !bonded(close) || unbonded(close)) fail('emberhold: the reunion should play one version, by the Kael and Aurelie bond');
     if (CHAPTERS.some(ch => [...ch.pre, ...ch.post, ...(ch.night ?? [])].some(l => l.when?.replace('!', '').startsWith('bond:') && !SUPPORTS.some(p => p.romance && 'bond:' + pairKey(p.a, p.b) === l.when!.replace('!', ''))))) fail('scenes: a bond condition names a pair that has no bond');
   }
+}
+
+// ---- Emberhold's garrison: asleep until a fight nearby or the alarm; and the forecast and line-up fixes
+{
+  const ci = CHAPTERS.findIndex(c => c.frees?.includes('aurelie'));
+  const s0 = createBattle(ci, [{ ...createPlayerUnit('kael'), level: 20 }], {});
+  const sleepers = s0.units.filter(u => u.team === 'enemy' && u.ai === 'asleep');
+  if (sleepers.length !== 9) fail('emberhold: nine of the garrison should be asleep');
+  const z = sleepers[0], kael = s0.units.find(u => u.isLord)!;
+  kael.x = z.x; kael.y = z.y + 1; // right beside a sleeper
+  if (planEnemy(s0, z).attack || planEnemy(s0, z).path.length > 1) fail('emberhold: a sleeper must not act, even with Kael beside it');
+  const hit = applyAttack(s0, kael.id, z.id, 0, () => 0.99).state;
+  const near = hit.units.filter(u => u.team === 'enemy' && u.hp > 0 && u.id !== z.id && Math.abs(u.x - z.x) + Math.abs(u.y - z.y) <= 4);
+  if (hit.units.find(u => u.id === z.id)?.ai === 'asleep' || near.some(u => u.ai === 'asleep')) fail('emberhold: a fight should wake the sleeper and those within four tiles');
+  let t = s0; for (let i = 0; i < 5; i++) t = endEnemyPhase(endPlayerPhase(t).state).state;
+  if (t.turn >= 5 && t.units.some(u => u.team === 'enemy' && u.ai === 'asleep')) fail('emberhold: the alarm should wake everyone');
+  const fc = { att: { attacks: 2, dmg: 15 }, def: { attacks: 1, dmg: 16 } } as any;
+  const p = projectHp(fc, 30, 7), q = projectHp(fc, 30, 40);
+  if (p.att !== 30 || p.def !== 0 || q.att !== 14 || q.def !== 10) fail('forecast: a foe killed by the first blow deals nothing back');
+  const roster = ['kael', 'lyra', 'brann'].map(id => createPlayerUnit(id)); roster[2].reserve = true;
+  if (defaultLineup(CHAPTERS[ci], roster).length !== 3) fail('line-up: a gap should be filled from the reserve');
 }
 
 // ---- Vesper: a Mage until chapter 7 finds her a stone; then a Dragon Sage choosing her dragon each time

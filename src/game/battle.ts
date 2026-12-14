@@ -62,9 +62,10 @@ export const deploySlots = (ch: Chapter): number => Math.min(ch.playerStarts.len
  */
 export function defaultLineup(ch: Chapter, roster: Unit[]): string[] {
   const fresh = (u: Unit) => Number(forced(ch, u.id));
-  return roster.filter(u => u.hp > 0 && (!u.reserve || u.isLord || fresh(u)))
-    .sort((a, b) => Number(!!b.isLord) - Number(!!a.isLord) || fresh(b) - fresh(a))
-    .slice(0, deploySlots(ch)).map(u => u.id);
+  const fit = roster.filter(u => u.hp > 0), picked = fit.filter(u => !u.reserve || u.isLord || fresh(u))
+    .sort((a, b) => Number(!!b.isLord) - Number(!!a.isLord) || fresh(b) - fresh(a));
+  // a gap (someone captured or fallen) is filled from the reserve
+  return [...picked, ...fit.filter(u => !picked.includes(u))].slice(0, deploySlots(ch)).map(u => u.id);
 }
 
 /**
@@ -174,9 +175,10 @@ export function applyAttack(state: BattleState, attId: string, defId: string, we
   if (last) { att.hp = last.attHp; def.hp = last.defHp; }
   const events = noEvents();
   // Attacking a guard, or dropping any enemy beside one, raises the alarm for the nearby post.
-  if (def.team === 'enemy' && (def.ai === 'guard' || def.hp <= 0)) {
+  const posted = (u: Unit) => u.ai === 'guard' || u.ai === 'asleep';
+  if (def.team === 'enemy' && (posted(def) || def.hp <= 0)) {
     for (const ally of s.units) {
-      if (ally.team === 'enemy' && ally.ai === 'guard' && ally.hp > 0 && manhattan(ally, def) <= GUARD_WAKE_RADIUS) {
+      if (ally.team === 'enemy' && posted(ally) && ally.hp > 0 && manhattan(ally, def) <= GUARD_WAKE_RADIUS) {
         ally.ai = 'aggressive';
       }
     }
@@ -241,7 +243,7 @@ function recover(s: BattleState, foe: Unit, w: Unit): string {
     if (canTake(w)) { w.weapons.push({ ...it, stolen: undefined }); got.push(`the ${wdef(it).name}`); } else sold += sellPrice(it);
   }
   s.goldEarned += sold;
-  return (got.length ? ` ${w.name} took back ${got.join(', ')}.` : '')
+  return (got.length ? ` ${w.name} took ${got.join(', ')}.` : '')
     + (lostKeys ? ` ${w.name} has no room for ${lostKeys === 1 ? 'its key; it was' : 'its keys; they were'} left behind.` : '')
     + (sold ? ` No room for the rest; it was sold for ${sold} gold.` : '');
 }
@@ -309,7 +311,7 @@ function grant(s: BattleState, u: Unit, h: House): string {
   }
   if (h.weapon) {
     const w = WEAPONS[h.weapon];
-    if (canTake(u)) { u.weapons.push(makeWeapon(h.weapon)); reward = `Received a ${w.name}.`; }
+    if (canTake(u)) { u.weapons.push(makeWeapon(h.weapon)); reward = `Received ${/^[aeiou]/i.test(w.name) ? 'an' : 'a'} ${w.name}.`; }
     else { const g = Math.floor(w.price / 2); s.goldEarned += g; reward = `${u.name}'s pack is full; the ${w.name} was sold for ${g} gold.`; }
   }
   if (h.recruit) {
@@ -407,7 +409,7 @@ export function applyTrade(state: BattleState, fromId: string, toId: string, ite
   if (!a || !b || !tradeAllowed(a, b, item) || manhattan(a, b) !== 1) return null;
   const what = giveItem(a, b, item);
   if (!what) return null;
-  log(s, `${a.name} gave ${b.name} a ${what}.`);
+  log(s, `${a.name} gave ${b.name} ${/^[aeiou]/i.test(what) ? 'an' : 'a'} ${what}.`);
   return s;
 }
 
@@ -558,6 +560,11 @@ export function endEnemyPhase(state: BattleState): { state: BattleState; heals: 
     spawned.push(u.id);
   }
   if (spawned.length) log(s, `Enemy reinforcements have arrived! (${spawned.length})`);
+  // a wave coming due raises the alarm, even if it has to wait for room: sleepers wake and stand guard
+  if ((ch.reinforcements ?? []).some(r => r.turn === s.turn) && s.units.some(u => u.team === 'enemy' && u.ai === 'asleep')) {
+    for (const u of s.units) if (u.team === 'enemy' && u.ai === 'asleep') u.ai = 'guard';
+    log(s, 'The alarm sounds. The garrison is awake.');
+  }
   return { state: s, heals, spawned };
 }
 

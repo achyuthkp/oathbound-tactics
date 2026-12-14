@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import { buildFor, lookFor } from '../../game/data/characters';
 import { TERRAIN } from '../../game/data/terrain';
-import { bondBonus, type Forecast, type SideCalc } from '../../game/combat';
+import { bondBonus, projectHp, type Forecast, type SideCalc } from '../../game/combat';
 import type { BattleState, Stats, TerrainId, Unit } from '../../game/types';
 import { STAT_KEYS, STAT_LABEL } from '../../game/types';
 import { PICK_USES, effectNote, canWield, classOf, movOf, picksOf, wdef, weaponLabel } from '../../game/units';
@@ -114,8 +114,9 @@ function triMark(sc: SideCalc) {
 export function ForecastPanel({ att, def, fc, weaponChoices, onCycle, onConfirm, onCancel }: {
   att: Unit; def: Unit; fc: Forecast; weaponChoices: number; onCycle: (d: number) => void; onConfirm: () => void; onCancel: () => void;
 }) {
-  const col = (u: Unit, sc: SideCalc, foeSc: SideCalc) => {
-    const after = Math.max(0, u.hp - foeSc.dmg * foeSc.attacks);
+  const end = projectHp(fc, att.hp, def.hp);
+  const col = (u: Unit, sc: SideCalc, _foeSc: SideCalc) => {
+    const after = u === att ? end.att : end.def;
     return (
       <div className={`fc-col team-${u.team}`}>
         <div className="fc-name">{u.name}</div>
@@ -219,11 +220,12 @@ export function HudUnit({ u, terrain, onProfile }: { u: Unit; terrain?: TerrainI
 export function HudForecast({ att, def, fc, weaponChoices, onCycle, onConfirm, onCancel }: {
   att: Unit; def: Unit; fc: Forecast; weaponChoices: number; onCycle: (d: number) => void; onConfirm: () => void; onCancel: () => void;
 }) {
-  const side = (u: Unit, sc: SideCalc, foe: SideCalc) => (
+  const end = projectHp(fc, att.hp, def.hp);
+  const side = (u: Unit, sc: SideCalc, _foe: SideCalc) => (
     <div className={`hf-side team-${u.team}`}>
       <div className="hf-who"><strong>{u.name}</strong><span><WeaponIcon type={sc.weaponType} size={13} /> {sc.weaponName} {triMark(sc)}</span></div>
       <dl>
-        <div><dt>HP</dt><dd>{u.hp}<small>→{Math.max(0, u.hp - foe.dmg * foe.attacks)}</small></dd></div>
+        <div><dt>HP</dt><dd>{u.hp}<small>→{u === att ? end.att : end.def}</small></dd></div>
         <div><dt>Dmg</dt><dd>{sc.weaponIdx == null ? '–' : sc.dmg}{sc.attacks === 2 && <em>×2</em>}</dd></div>
         <div><dt>Hit</dt><dd>{sc.weaponIdx == null ? '–' : sc.hit}</dd></div>
         <div><dt>Crit</dt><dd>{sc.weaponIdx == null ? '–' : sc.crit}</dd></div>

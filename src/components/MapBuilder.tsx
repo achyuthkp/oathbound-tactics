@@ -19,7 +19,7 @@ type Sel = { kind: 'player'; i: number } | { kind: 'enemy'; i: number } | { kind
 
 const AI_LABEL: Record<AIMode, string> = {
   aggressive: 'Aggressive: hunts your units', guard: 'Guard: waits until you come close', hold: 'Hold: never moves',
-  raid: 'Raid: burns houses', loot: 'Loot: empties chests',
+  raid: 'Raid: burns houses', loot: 'Loot: empties chests', asleep: 'Asleep: does nothing until a fight starts nearby',
 };
 const STAT_LABEL: Record<keyof Stats, string> = { hp: 'HP', str: 'Str', skl: 'Skl', spd: 'Spd', lck: 'Lck', def: 'Def' };
 
