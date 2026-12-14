@@ -189,6 +189,7 @@ export function planEnemy(s: BattleState, unit: Unit): AIPlan {
       for (const wi of weapons) {
         if (!canAttackAt(unit, wi, dist)) continue;
         const fc = forecast(s, unit, t, wi, d);
+        if (fc.att.dmg <= 0) continue; // a blow that cannot hurt only invites the counter
         const score = scoreAttack(s, fc, unit, t, d, threats);
         if (!best || score > best.score) best = { score, to: d, targetId: t.id, widx: wi };
       }

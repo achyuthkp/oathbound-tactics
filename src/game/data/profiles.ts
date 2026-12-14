@@ -69,7 +69,7 @@ export const PROFILES: Record<string, Profile> = {
     id: 'mira', name: 'Mira Edda', title: 'Cleric of Saint Edda', age: '30', classId: 'cleric', height: '163 cm', side: 'ally',
     origin: 'Twelve years in the cloister of Saint Edda, two of them as a field healer in the border war. She left the cloister when the wounded stopped being brought to her.',
     personality: 'Warm until someone is hurt, then entirely in command. Scolds her patients, sings hymns off-key and laughs at Kael\'s jokes only when he isn\'t looking.',
-    appearance: 'Pale blonde hair under a white hood, ivory robes with a blue hem, a simple oak staff with a pale crystal.',
+    appearance: 'Pale blonde hair, kept under a white hood for as long as she wears her order\'s vows; ivory robes with a blue hem, a simple oak staff with a pale crystal.',
     combat: 'Cannot attack. Heals an adjacent ally each turn and must be kept behind the line.',
     likes: 'Herb gardens, hymns, quiet mornings.',
     dislikes: 'Stubborn patients, cruelty.',

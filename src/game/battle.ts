@@ -88,7 +88,7 @@ export function createBattle(chapterIndex: number, roster: Unit[], ranks: Record
     chapterIndex, map, width: map[0].length, height: map.length,
     units: [...players, ...allies, ...enemies], turn: 1, phase: 'player', ranks: { ...ranks },
     bondGains: {}, goldEarned: 0, kills: 0, fallenUnits: [],
-    log: [ch.number ? `Chapter ${ch.number}: ${ch.title}` : ch.title], custom, seized: false, enemyCounter: n, visited: [], burned: [], opened: [], recruited: [],
+    log: [ch.requires ? `Side chapter: ${ch.title}` : ch.number ? `Chapter ${ch.number}: ${ch.title}` : ch.title], custom, seized: false, enemyCounter: n, visited: [], burned: [], opened: [], recruited: [],
   };
 }
 
@@ -168,6 +168,7 @@ export function applyAttack(state: BattleState, attId: string, defId: string, we
   const def = s.units.find(u => u.id === defId)!;
   att.equipped = weaponIdx;
   const fc = forecast(s, att, def, weaponIdx);
+  const hpBefore = { att: def.hp, def: att.hp }; // what each side's blows had to chew through
   const strikes = rollCombat(fc, att.hp, def.hp, rng);
   const last = strikes[strikes.length - 1];
   if (last) { att.hp = last.attHp; def.hp = last.defHp; }
@@ -188,7 +189,8 @@ export function applyAttack(state: BattleState, attId: string, defId: string, we
     if (broke) { events.broken.push({ unitId: me.id, name: broke }); log(s, `${me.name}'s ${broke} broke.`); }
   }
 
-  const dealt = (role: 'att' | 'def') => strikes.filter(st => st.by === role && st.hit).reduce((a, st) => a + st.dmg, 0);
+  // HP actually taken off, so a killing blow is not reported as more than the victim had
+  const dealt = (role: 'att' | 'def') => Math.min(hpBefore[role], strikes.filter(st => st.by === role && st.hit).reduce((a, st) => a + st.dmg, 0));
   log(s, `${att.name} attacked ${def.name}, dealing ${dealt('att')} and taking ${dealt('def')}.`);
 
   const pairs: [Unit, Unit, 'att' | 'def'][] = [[att, def, 'att'], [def, att, 'def']];

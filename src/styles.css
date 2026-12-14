@@ -763,3 +763,11 @@ body[data-pad-type=ps] .pad-a::after { content: '✕'; } body[data-pad-type=ps] 
   .builder { height: auto; min-height: 100vh; grid-template-columns: 1fr; grid-template-rows: auto auto 60vh auto; }
   .builder-tools, .builder-inspect { border: 0; }
 }
+
+/* between the phone layout and a wide window the unit card has ~440px: tighten it so the Profile button is not pushed under the actions */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .hud-actions { min-width: 210px; }
+  .hud-unit { grid-template-columns: auto minmax(110px, 1fr) auto auto; gap: 8px; }
+  .hu-stats { gap: 2px 8px; }
+  .hu-terrain { display: none; }
+}
