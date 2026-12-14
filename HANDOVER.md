@@ -63,7 +63,7 @@ These came from the owner directly. Do not "fix" them.
 | Water | Leave room for a future seafaring (pirate) move type; see the note in `src/game/data/terrain.ts` |
 | Villages | Only where the story has people living. Not on every map |
 | Raiding | Only brigands burn houses (`raids` on the class) |
-| Keys | Live in a unit's own pack, not an army pool. Whoever defeats the carrier takes it; a full pack loses it. Unused keys carry over |
+| Keys | Live in a unit's own pack, not an army pool. Whoever defeats the carrier takes it, even with a full pack (changed 2026-12-14: a lost key could strand chapter 11's locked cell). A key still dies with a fallen player unit. Unused keys carry over |
 | Locks | Chests, doors and gates each take one key (anyone) or one lockpick use (thieves). A thief holding both is offered both |
 | Packs | 5 items. Weapons and lockpicks count one each because they have durability; vulneraries, keys and dragonstones stack |
 | Durability | Stronger weapons have fewer uses (40 / 30 / 20 / 15). Personal weapons wear too (30). Only dragon breath never wears |
@@ -156,7 +156,12 @@ Choices I made that the owner has not confirmed or rejected:
    `Z` and `T`, loading a slot, armory Repair (cost and 30/30) and Give, durability shown as
    `uses/max`.
 
-7. **Play-testing.** Chapters 5 to 11 were played by an automated tester in a browser, not by a
+7. **Play-test of chapters 11 and 13 at `0f92d1e`** (automated, both won, no console errors; banners, "zz" marks, noise-wake log, key transfer, door, both chapter 13 endings and the dark dragon art all seen). Open balance findings, none acted on:
+   - *Dragonkin decide both maps.* In dragon form an enemy dragonkin hits level-14 to 16 units for 18 to 24 and doubles slow ones; in human form it cannot fight at all. Each has one stone lasting four turns and transforms as soon as any foe (a green one too) is in reach, so a player who waits about six turns kills them for free.
+   - *Chapter 11:* with a flier the key detour costs nothing (seized on turn 5; the alarm and both waves never mattered). On foot it is about 21 steps each way. The alarm wakes sleepers as guards, who stand still. The hint "use axes, a hammer or the rapier" sends a melee unit into Brakk's 20-damage counter; a bow from two tiles is safer.
+   - *Chapter 13:* Corvin's four regulars are dead by turn 5 whatever the player does (the green cavaliers charge the gate). Corvin himself is safe unless the turn-7 earth dragonkin reaches him. Ulmar stands on plain road and dies in one phase. Corvin's death shows only a log line, so the lost bonus is silent.
+   - *Small:* the Imperial Regular look and "Hollow Dragonkin" are missing from the sprite browser; at the end of the march to the King's Mile the party sprites cover the "Caer Valen" and "King's Mile" labels; all four regulars share one name in the log; Ulmar's codex text mentions a black charger and ember cape his sprite lacks.
+   **Older notes follow.** Chapters 5 to 11 were played by an automated tester in a browser, not by a
    person; chapter 12 was played four times by an automated tester at `bf66174` (waking, hostile waking, the horn, allies, victory, defeat and text fit all seen; no console errors). Fixed from it: green units no longer attack or transform for sleepers, and a noise wake is logged. **Left open from it:** (a) rushing Veska wins by turn 7 with the pens ignored, and the closing scene says everyone was freed even when nobody was; (b) *(changed after the play-test: in a `wakes` chapter the horn now makes every sleeper left `aggressive`, not `guard`, so unfreed dragonkin come for the army on turn 6 and leaving the pens alone is no longer free; chapter 11's alarm still makes guards. Not played since)*; (c) hostile dragonkin transform as soon as any player unit is walkable-to, often wasting the stone; (d) a dragon-form hostile hits a level-15 unit for 15 to 19; (e) on the world map the party sprite covers the Ashmark drawing at the end of the march; (f) Aurelie on the north pens, staff-healing a freed ally and the turn-9 cavaliers were not seen. Separately chapter 13 was opened as far as one Ally phase, and its dark dragon form, waves, victory banner and closing scenes have not been seen. The chapter 11 fixes
    (sleeping garrison, weaker Brakk) and all of chapter 12 are covered by `npm test` rule checks
    only. A third automated pass confirmed the chapter 11 fixes on screen at `d604e6e` (sleepers

@@ -239,10 +239,9 @@ export function applyAttack(state: BattleState, attId: string, defId: string, we
  */
 function recover(s: BattleState, foe: Unit, w: Unit): string {
   const got: string[] = [];
-  let lostKeys = 0, sold = 0;
-  for (let i = 0; i < (foe.keys ?? 0); i++) {
-    if (canTake(w, 'keys')) { w.keys = (w.keys ?? 0) + 1; got.push('a key'); } else lostKeys++;
-  }
+  let sold = 0;
+  // a key is never lost to a full pack: a seize map with a locked objective could not be won without it
+  for (let i = 0; i < (foe.keys ?? 0); i++) { w.keys = (w.keys ?? 0) + 1; got.push('a key'); }
   for (let i = 0; i < foe.potions; i++) {
     if (canTake(w, 'potions')) { w.potions += 1; got.push('a vulnerary'); } else sold += 150;
   }
@@ -251,7 +250,6 @@ function recover(s: BattleState, foe: Unit, w: Unit): string {
   }
   s.goldEarned += sold;
   return (got.length ? ` ${w.name} took ${got.join(', ')}.` : '')
-    + (lostKeys ? ` ${w.name} has no room for ${lostKeys === 1 ? 'its key; it was' : 'its keys; they were'} left behind.` : '')
     + (sold ? ` No room for the rest; it was sold for ${sold} gold.` : '');
 }
 

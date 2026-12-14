@@ -257,7 +257,7 @@ thief carrying both chooses which to spend. An opened door or gate stays open fo
 
 A lockpick opens 5 locks and then snaps; Pip starts with one and the armory sells more at 500
 gold. Some enemies carry a key, shown by a small gold key above them. Whoever defeats that enemy
-takes the key into their own pack (if the pack is full the key is lost), and it stays with that
+takes the key into their own pack (even if the pack is full), and it stays with that
 unit into later chapters until it is used.
 
 In chapter 4 the two strongrooms are behind doors; in chapter 5 each chest sits in a vault behind
