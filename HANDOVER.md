@@ -84,7 +84,9 @@ These came from the owner directly. Do not "fix" them.
 | Hidden camp spot | **Secret, like the hidden bond: never in game text or the manual.** An unmarked spot behind the merchant's wagon in the walkable camp (`SECRET` in `CampWorld.tsx`). The prompt appears only when Kael's sole company ("Walk with me") is an S-bond partner, or Ilse and Rei together. It plays that couple's innuendo scene (`NIGHT_SCENES` in `supports.ts`). Once per couple per night; several couples may go the same night. Any chapter's camp |
 | Children | **Secret.** Each couple has a hidden number, 3 to 10, rolled on the first visit. On that visit a portal brings their grown child (Elowen, Rowan, Edda, Wren: `CHILDREN` in `characters.ts`, `visitNight` in `campaign.ts`), at the army's level, with one parent's class and the other's hair colour. One child per couple; Kael gets one per S bond. A child can bond to S with anyone **not related** (not parents, not half-siblings). Their bond conversations are templates (`CHILD_TALK`) |
 | Half dragon | Aurelie's child is a half dragon. **The owner will redesign this later: do not invent mechanics or art for it.** Today it only means Elowen keeps horns in both looks |
-| Ashmark | Chapter 12: six sleeping dragonkin in four pens. `wakes: 'aurelie'` turns any within 3 tiles of her into aggressive green allies as the player's turn begins; steel within 4 tiles, or the turn-6 horn, wakes them hostile. *How they are freed was my choice; the owner had asked for a ruling on it and has not given one* |
+| Ashmark | Chapter 12: six sleeping dragonkin in four pens. `wakes: 'aurelie'` turns any within 3 tiles of her into aggressive green allies as the player's turn begins; steel within 4 tiles, or the turn-6 horn, wakes them hostile. The owner confirmed on 2026-12-14 that they turn during the battle |
+| Imperial general | Chapter 13: he **cannot be recruited**; he fights as a green unit (owner, 2026-12-14). So the "three-way battle" is the player plus green Imperials against the Legion; no third hostile side |
+| Chapter 11 | The owner chose the fix for it being too easy: the cell door needs a key kept in a side room |
 | Nightfall | Chapter 10 is another hold-out (seven turns, Aurelie protected). Winning still loses her: `captures` moves her to `Campaign.captive` until a later chapter recruits her again; she then returns levelled up to the army's average (owner's rule). Anyone in `protect` is forced to deploy. *The shape of the capture was my suggestion; the owner said "do chapter 10" without ruling on it* |
 | Romance | An S bond means the couple are sleeping together (owner's rule, every romance pair). It is implied only: each S conversation ends on an invitation and fades out. The owner wants plenty of innuendo after the full bond; it lives in the hidden camp scenes. Never explicit |
 | Mira | At the S bond with Kael she leaves her order: Cleric becomes Healer (staves and tomes). Owner's rule. The owner also plans general promotion and perhaps class conversion later; nothing of that is built |
@@ -202,7 +204,9 @@ Story, in order:
    the three newest recruits may have no ending text.
 5. **Pip's and Sable's join scenes** (owner): to be written now that there are more chapters.
 
-Systems the owner has said are coming:
+Systems the owner has said are coming. On 2026-12-14 the owner said promotion and conversion,
+the half-dragon redesign and the Dark Dragon's rules are all **conversations for later**: do not
+start them, and do not ask again until the owner raises them or chapter 15 needs the dragon.
 
 6. **Promotion, and perhaps class conversion.** No rules given yet. [9]
 7. **Half dragon redesign** for Aurelie's child. Parked by the owner; do not design it unasked.
@@ -211,9 +215,8 @@ Systems the owner has said are coming:
 
 Decisions waiting on the owner:
 
-10. **Chapter 11 is too easy.** Three options are listed under item 7 of "Unfinished work".
-11. **Chapter 12's freeing rule** (Aurelie's light turns sleepers into allies in battle) was a
-    session's choice. Confirm or replace it.
+10. *(Settled 2026-12-14: chapter 11 gets a locked cell door and a key in a side room.)*
+11. *(Settled 2026-12-14: chapter 12's freeing rule stands.)*
 12. **Everything under "Choices I made that the owner has not confirmed"** above.
 
 Suggested by sessions, not agreed:
