@@ -206,6 +206,11 @@ export interface Campaign {
   flags?: string[];
   /** Units the story has taken away (Chapter.captures), kept as they were so they come back with their levels and bonds. */
   captive?: Unit[];
+  /** Hidden camp scenes (NIGHT_SCENES): nights spent per couple, the number that opens the portal (3 to 10, rolled on the first), who has been tonight, and whose child has come. */
+  visits?: Record<string, number>;
+  visitGoal?: Record<string, number>;
+  visited?: string[];
+  children?: string[];
 }
 
 export interface BattleState {

@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { CHAPTERS } from '../../game/data/chapters';
 import { lookFor, lookById, nameById } from '../../game/data/characters';
 import { SHOP_WEAPONS, WEAPONS } from '../../game/data/weapons';
-import { MEAL_BOND, RANKS, RANK_THRESHOLD, NIGHT_SCENES, SUPPORT_CLASS, SUPPORT_GIFTS, pairKey, rankLetter } from '../../game/data/supports';
-import { activePairs, romanceFull, sPartner } from '../../game/campaign';
+import { MEAL_BOND, RANKS, RANK_THRESHOLD, NIGHT_SCENES, SUPPORT_CLASS, SUPPORT_GIFTS, portalScene, pairKey, rankLetter } from '../../game/data/supports';
+import { activePairs, romanceFull, sPartner, visitNight } from '../../game/campaign';
 import { TRAIN_EXP, gainExp } from '../../game/progression';
 import type { Campaign, SupportConvo, SupportPair, Unit } from '../../game/types';
 import { STAT_KEYS, STAT_LABEL } from '../../game/types';
@@ -172,7 +172,17 @@ export function CampScreen({ campaign: c, onChange, onMarch, onOpenSaveMenu, onT
     else if (map[id]) setPanel(map[id]);
   };
 
-  if (night) return <StoryScene lines={NIGHT_SCENES[night]} backdrop="camp" roster={c.roster} onDone={() => setNight(null)} />;
+  if (night) {
+    const portal = night.startsWith('portal:');
+    const done = () => {
+      if (portal) { setNight(null); return; }
+      const r = visitNight(c, night);
+      onChange(r.c);
+      setNight(r.child ? `portal:${night}` : null);
+      if (r.child) say(`${r.child.name} has joined the army.`);
+    };
+    return <StoryScene key={night} lines={portal ? portalScene(night.slice(7)) : NIGHT_SCENES[night]} backdrop="camp" roster={c.roster} onDone={done} />;
+  }
 
   if (convo) {
     return (

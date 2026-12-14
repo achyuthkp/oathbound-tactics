@@ -1,5 +1,5 @@
 import { CHAPTERS } from './data/chapters';
-import { createPlayerUnit } from './data/characters';
+import { CHILDREN, createChild, createPlayerUnit } from './data/characters';
 import { CLASSES } from './data/classes';
 import { MAX_STONES } from './units';
 import { gainExp } from './progression';
@@ -95,9 +95,23 @@ export function mergeBattle(c: Campaign, r: BattleResult, chapterIndex: number, 
 /** Arriving at the rest area: everyone recovers half their missing HP and gets fresh activity points. */
 export function enterCamp(c: Campaign, nextChapter: number): Campaign {
   return {
-    ...c, chapterIndex: nextChapter, ap: AP_PER_CAMP,
+    ...c, chapterIndex: nextChapter, ap: AP_PER_CAMP, visited: [],
     roster: c.roster.map(u => ({ ...u, hp: u.hp + Math.ceil((u.stats.hp - u.hp) / 2) })),
   };
+}
+
+/**
+ * HIDDEN (docs/story.md): a couple's night at the secret camp spot. One a night counts; on a number rolled once per couple
+ * (3 to 10) their grown child arrives through a portal, at the army's level. One child per couple, ever.
+ */
+export function visitNight(c: Campaign, key: string, rng: () => number = Math.random): { c: Campaign; child?: Unit } {
+  if (!CHILDREN[key] || c.children?.includes(key) || c.visited?.includes(key)) return { c };
+  const goal = c.visitGoal?.[key] ?? 3 + Math.floor(rng() * 8);
+  const n = (c.visits?.[key] ?? 0) + 1;
+  const next = { ...c, visits: { ...c.visits, [key]: n }, visitGoal: { ...c.visitGoal, [key]: goal }, visited: [...(c.visited ?? []), key] };
+  if (n < goal) return { c: next };
+  const child = caughtUp(createChild(key, c.roster, rng), c.roster, rng);
+  return { c: { ...next, roster: [...c.roster, child], children: [...(c.children ?? []), key] }, child };
 }
 
 export function activePairs(c: Campaign): SupportPair[] {

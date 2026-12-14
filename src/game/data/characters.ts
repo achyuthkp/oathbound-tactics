@@ -186,6 +186,27 @@ for (const [id, c] of Object.entries(CHARACTERS)) {
 export const LOOK_VARIANTS = Object.entries(CHARACTERS).flatMap(([id, c]) => Object.keys(c.byClass ?? {}).map(classId => ({ id, classId })));
 for (const [cls, l] of Object.entries(ENEMY_LOOKS)) l.art = cls;
 
+/**
+ * HIDDEN (docs/story.md): the grown child each romance couple can meet, keyed by the parents' pairKey. `classes` lists
+ * what each parent can be. A child takes one parent's class and the other's hair colour (createChild, and the looks below).
+ * Registered after LOOK_VARIANTS on purpose, so they stay out of the sprite browser and the art export.
+ */
+export const CHILDREN: Record<string, { id: string; name: string; title: string; age: string; style: HairStyle; cloth: string; accent: string; lashes?: boolean; classes: [string[], string[]]; nature: string; quote: string }> = {
+  'aurelie|kael': { id: 'elowen', name: 'Elowen', title: 'Daughter of a Later Dawn', age: '24', style: 'long', cloth: '#e9e2f4', accent: '#d9b44a', lashes: true, classes: [['manakete'], ['lord']], nature: 'Serene and dry, and prone to glowing when pleased, which she considers a design flaw.', quote: 'I am not allowed to say who wins.' },
+  'kael|lyra': { id: 'rowan', name: 'Rowan', title: 'Knight of a Later Valen', age: '23', style: 'short', cloth: '#7a2d3b', accent: '#d9b44a', classes: [['lord'], ['cavalier']], nature: 'Blunt, earnest and bad at leaving. Laughs like his mother.', quote: 'Never tell a soldier the ending. He stops ducking.' },
+  'kael|mira': { id: 'edda', name: 'Edda', title: 'Named for a Saint', age: '22', style: 'tied', cloth: '#dfe6f0', accent: '#5f86c4', lashes: true, classes: [['lord'], ['cleric', 'healer']], nature: 'Warm, thorough and inclined to scold. Checks on everyone, and sings a little flat.', quote: 'Fussing is my job.' },
+  'ilse|rei': { id: 'wren', name: 'Wren', title: 'Fledgling of Highmoor', age: '22', style: 'spiky', cloth: '#3b2a5c', accent: '#a8cdea', lashes: true, classes: [['skyknight'], ['myrmidon']], nature: 'Grins like Ilse and goes quiet like Rei, usually in the wrong order.', quote: 'Silence is a blade. I was taught to grin while I hold it.' },
+};
+for (const [key, ch] of Object.entries(CHILDREN)) {
+  const [a, b] = key.split('|').map(id => CHARACTERS[id].look);
+  const base = { skin: a.skin, eyes: b.eyes, style: ch.style, cloth: ch.cloth, accent: ch.accent, lashes: ch.lashes };
+  CHARACTERS[ch.id] = {
+    name: ch.name, title: ch.title,
+    look: { ...base, hair: b.hair, horns: a.horns },                                                  // the first parent's class, the second's hair
+    byClass: Object.fromEntries(ch.classes[1].map(c => [c, { look: { ...base, hair: a.hair, horns: b.horns } }])), // and the other way round
+  };
+}
+
 export function lookFor(u: Pick<Unit, 'id' | 'classId' | 'lookId'>): Look {
   const c = CHARACTERS[u.lookId ?? u.id];
   return (c?.byClass?.[u.classId]?.look as Look | undefined) ?? c?.look ?? ENEMY_LOOKS[u.classId] ?? GENERIC_LOOK;
@@ -262,5 +283,16 @@ export function createPlayerUnit(id: string): Unit {
     level: t.level, exp: 0, stats: { ...t.stats }, growth: { ...t.growth }, hp: t.stats.hp,
     weapons: t.weapons.map(defId => ({ uid: wuid(), defId, forge: 0 })), equipped: 0,
     potions: 1, stones: CLASSES[t.classId].shifts ? MAX_STONES : undefined, picks: CLASSES[t.classId].steals ? [PICK_USES] : undefined, isLord: t.isLord, x: 0, y: 0, done: false,
+  };
+}
+
+/** A couple's child, fresh from the portal: one parent's class (as that parent is now), kit and growths; the look follows from the class. */
+export function createChild(key: string, roster: Pick<Unit, 'id' | 'classId'>[], rng: () => number = Math.random): Unit {
+  const ch = CHILDREN[key];
+  const from = key.split('|')[rng() < 0.5 ? 0 : 1];
+  const p = createPlayerUnit(from);
+  return {
+    ...p, id: ch.id, name: ch.name, isLord: undefined, classId: roster.find(u => u.id === from)?.classId ?? p.classId,
+    weapons: p.weapons.map(w => (w.defId === 'valen_rapier' ? { ...w, defId: 'steel_sword' } : w)), // the heirloom stays with Kael
   };
 }

@@ -34,6 +34,10 @@ const SPOTS: Record<string, { x: number; y: number; face: 'left' | 'right' }> = 
   pip: { x: 1010, y: 520, face: 'left' },
   sable: { x: 560, y: 610, face: 'right' },
   aurelie: { x: 880, y: 660, face: 'left' },
+  elowen: { x: 420, y: 670, face: 'right' },
+  rowan: { x: 250, y: 665, face: 'right' },
+  edda: { x: 1120, y: 650, face: 'left' },
+  wren: { x: 150, y: 420, face: 'right' },
 };
 
 /** Unmarked: behind the merchant's wagon. Does nothing unless Kael's only company is an S-bond partner (or pair). */

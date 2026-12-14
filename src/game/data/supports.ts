@@ -1,4 +1,5 @@
 import type { DialogueLine, Mood, RankLetter, SupportPair } from '../types';
+import { CHILDREN, PLAYER_TEMPLATES } from './characters';
 
 export const RANKS: RankLetter[] = ['C', 'B', 'A', 'S'];
 export const RANK_THRESHOLD: Record<RankLetter, number> = { C: 8, B: 20, A: 36, S: 55 };
@@ -395,3 +396,37 @@ export const NIGHT_SCENES: Record<string, DialogueLine[]> = {
     { speaker: 'narrator', text: 'For some time the far side of the wagon glows like a forge with its door shut. The merchant, who sleeps in it, says nothing in the morning, and gives the prince a discount he did not ask for.' },
   ],
 };
+
+// ---- HIDDEN (docs/story.md): children from the future. Never mentioned in game text outside these scenes, or in the manual.
+/** What each child says: on arrival, and in the bond conversations every child shares (two lines a rank). */
+const CHILD_TALK: Record<string, { hello: string } & Record<RankLetter, string[]>> = {
+  elowen: { hello: 'Oh, good, I have the right night. Hello, Mother. Hello, Father. You both look so young. Please put some clothes on.', C: ['I am not allowed to say who wins. I am allowed to say the soup improves.', 'You are in the stories. I liked your part best when I was small. I shall not tell you why.'], B: ['They are so young. In my years he has grey in his hair and she has learned to cook. Badly.', 'It was. Everyone I know here is a stranger who has not met me yet. Except, I find, you.'], A: ['I glow when I am happy. It is hereditary and very inconvenient. You may have noticed it getting worse.', 'I meant to go back. Then I kept finding reasons to stand next to you.'], S: ['The stories never said what you were like up close. Whoever wrote them was being discreet, or was blind.', 'No. I came to save my parents. This is what I stayed for.'] },
+  rowan: { hello: 'Right year. Right wagon. Mother, Father. You can stop reaching for your swords. I get that from both of you.', C: ['We win. Probably. Mother says never tell a soldier the ending, he stops ducking.', 'You taught me a thing or two when I was a boy. I won\'t say what. You\'d be insufferable.'], B: ['She\'s exactly the same. He\'s less tired. It\'s strange, seeing him before the crown got heavy.', 'A bit. A camp full of people I\'ve known all my life, and not one of them knows my name.'], A: ['I lost a spar today because you walked past. I want that noted. It has never happened before.', 'I\'m no good at leaving. Family failing. Ask my mother about the oath she swore.'], S: ['I\'ll say it plain, I\'ve no talent for the other way. I\'m yours, if you\'ll have a man who isn\'t born yet.', 'I came to keep them alive. I\'m staying for you. Both are true.'] },
+  edda: { hello: 'There you are. Mother, Father. Don\'t get up. Actually, do get up, and do find your shirts.', C: ['I\'m not to tell you anything. Mother made me swear, and she was a cleric. She knows how to make it stick.', 'You live. I checked before I came. I check on everyone. It\'s a habit.'], B: ['Father still can\'t sit still to be bandaged, and Mother still sings flat. I find that very comforting.', 'Don\'t fuss. Fussing is my job. ...Yes. A little.'], A: ['You\'ve stopped coming to me with injuries. Either you\'re being careful or you\'re avoiding me, and I want to know which.', 'I had a patient I wasn\'t finished with. I\'m thorough. It runs in the family.'], S: ['I\'ve examined my own symptoms. Poor sleep, no appetite, a heart like a drum whenever you\'re near. The diagnosis isn\'t difficult.', 'I came for them. But you are what I would be leaving, and I find I can\'t.'] },
+  wren: { hello: 'Ha! It worked! Hello, Ilse. Hello, Rei. No, don\'t draw, Rei. You taught me that draw and I know how to stop it.', C: ['Can\'t say. Rei taught me that silence is a blade. Ilse taught me to grin while I hold it.', 'You\'re in the good stories. The ones Ilse tells loudly and Rei corrects.'], B: ['Where I\'m from they finish each other\'s sentences. Well. Ilse finishes Rei\'s. Rei doesn\'t start many.', 'A little. I\'ve two mothers here and neither has met me. You\'re the only one who asks.'], A: ['I flew badly today. I never fly badly. I was looking down to see whether you were watching.', 'Rei says never waste a motion. Going home would have been a wasted motion. You\'re here.'], S: ['Few words, then, the way Rei would. I love you. There. Ilse would have taken an hour.', 'I came for them. I\'m staying for you. Don\'t make me say it twice, I\'ve used up my nerve.'] },
+};
+/** The other half of those conversations, the same whoever it is. ponytail: one voice for everyone; write per-pair lines if these get read often. */
+const CHILD_REPLY: Record<RankLetter, string[]> = { C: ['You are the one who walked out of the light. Half the camp is afraid of you and the other half wants to know who wins.', 'And me? What happens to me, in your years?'], B: ['You keep watching your parents when they aren\'t looking.', 'That sounds lonely.'], A: ['You could have gone back by now. The door stood open a long while.', '...Then stay. I should like it if you stayed.'], S: ['You came all this way through time to say that to me?', 'Then I had better make this year worth the journey. Come here.'] };
+
+/** The scene in which a couple's child arrives (`key` is the parents' pairKey). */
+export function portalScene(key: string): DialogueLine[] {
+  const ch = CHILDREN[key], asks = key.includes('kael') ? 'kael' : 'rei';
+  return [
+    L('narrator', 'Behind the wagon the air splits like a seam, and a door of white light stands open where no door was. Someone steps through it, brushes off their sleeves, and looks at the two of you as if checking a list.'),
+    L(ch.id, CHILD_TALK[ch.id].hello, 'happy'),
+    L(asks, '...Who are you?', 'surprised'),
+    L(ch.id, 'Yours. Both of yours, from a good many years on. I am not to say how many.'),
+    L(ch.id, 'Things go badly, later, and I was sent back to see that they don\'t. May I have a tent? Not near yours.'),
+    L('narrator', `The door closes. ${ch.name} stays: grown, armed, entirely unbothered, and wearing one parent's face under the other's hair.`),
+  ];
+}
+
+// A child can bond, as far as S, with anyone of this time but their own parents (and not with the other children).
+for (const [key, ch] of Object.entries(CHILDREN)) {
+  const t = CHILD_TALK[ch.id];
+  for (const o of Object.keys(PLAYER_TEMPLATES).filter(id => !key.split('|').includes(id))) {
+    SUPPORTS.push({ a: ch.id, b: o, romance: true, start: 0, convos: RANKS.map(rank => ({ rank, lines: rank === 'A' || rank === 'S'
+      ? [L(ch.id, t[rank][0]), L(o, CHILD_REPLY[rank][0], 'surprised'), L(ch.id, t[rank][1]), L(o, CHILD_REPLY[rank][1], 'happy')]
+      : [L(o, CHILD_REPLY[rank][0]), L(ch.id, t[rank][0]), L(o, CHILD_REPLY[rank][1]), L(ch.id, t[rank][1])] })) });
+  }
+}

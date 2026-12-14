@@ -2,6 +2,7 @@
  * Character design profiles. Every named character is in their 30s: veterans of the
  * border war ten years ago, which is the shared history behind most of the cast.
  */
+import { CHILDREN } from './characters';
 export interface Profile {
   id: string;
   name: string;
@@ -306,6 +307,21 @@ export const ARCHETYPES: Record<string, Profile> = Object.fromEntries(([
 
 export function profileFor(u: { id: string; classId: string; lookId?: string }): Profile | undefined {
   return PROFILES[u.lookId ?? u.id] ?? ARCHETYPES[u.classId];
+}
+
+// Hidden children (CHILDREN in characters.ts): a profile each, but in no codex list
+for (const [key, ch] of Object.entries(CHILDREN)) {
+  const [a, b] = key.split('|');
+  PROFILES[ch.id] = {
+    id: ch.id, name: ch.name, title: ch.title, age: ch.age, classId: PROFILES[a].classId, height: '172 cm', side: 'ally',
+    origin: `Stepped out of a door of light behind the merchant's wagon, claiming to be the child of ${PROFILES[a].name} and ${PROFILES[b].name}, from a year that has not happened yet.`,
+    personality: ch.nature,
+    appearance: `One parent's face and the other's hair. Neither parent can agree which is which.`,
+    combat: 'Fights exactly like one parent, having had a lifetime of lessons that have not been given yet.',
+    likes: 'Seeing them both young.', dislikes: 'Being asked how it all ends.',
+    quote: ch.quote,
+    design: 'A blend of two cast designs: one parent\'s class silhouette, the other\'s hair colour.',
+  };
 }
 
 export const ALLY_IDS = ['kael', 'lyra', 'brann', 'seren', 'mira', 'tomas', 'rei', 'ilse', 'osric', 'pip', 'sable', 'nerys', 'garrow', 'aurelie', 'kestrel'];

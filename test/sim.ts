@@ -7,7 +7,7 @@ import { CHAPTERS } from '../src/game/data/chapters';
 import { TERRAIN, type TerrainDef } from '../src/game/data/terrain';
 import { CLASSES } from '../src/game/data/classes';
 import { WEAPONS } from '../src/game/data/weapons';
-import { PLAYER_TEMPLATES, buildFor, createPlayerUnit, elementOf, lookById, lookFor } from '../src/game/data/characters';
+import { CHILDREN, PLAYER_TEMPLATES, buildFor, createPlayerUnit, elementOf, lookById, lookFor } from '../src/game/data/characters';
 import { PROFILES } from '../src/game/data/profiles';
 import { NIGHT_SCENES, SUPPORTS, SUPPORT_CLASS, SUPPORT_GIFTS, pairKey } from '../src/game/data/supports';
 import { bondBonus } from '../src/game/combat';
@@ -17,7 +17,7 @@ import { manhattan } from '../src/game/pathfinding';
 import { defaultLineup, deploySlots, alliesSaved, applyTrade, attackableTargets, applyAttack, applyBurn, applyHeal, applyOpen, applyTransform, createBattle, endEnemyPhase, endPlayerPhase, applySteal, healTargets, markDone, outcome, parseMap, shutDoors, stealOptions, toResult } from '../src/game/battle';
 import { attackWeapons, makeEnemy, shiftToHuman } from '../src/game/units';
 import { defaultEnemy, exportChallenge, newChallenge, parseChallenge, playerUnits, problems, resize, setTile, toChapter, type ChallengeMap } from '../src/game/challenge';
-import { addRecruits, enterCamp, linesFor, mergeBattle, newCampaign, nextChapter, romanceFull } from '../src/game/campaign';
+import { addRecruits, enterCamp, linesFor, mergeBattle, newCampaign, nextChapter, romanceFull, visitNight } from '../src/game/campaign';
 import { gainExp } from '../src/game/progression';
 import type { BattleState, Campaign } from '../src/game/types';
 import { PLACES, ROUTES } from '../src/components/WorldMap';
@@ -526,7 +526,23 @@ for (const [k, t] of Object.entries(SUPPORT_CLASS)) {
     const plain = linesFor(won, CHAPTERS[free].post), close = linesFor({ ...won, ranks: { [k]: 4 } }, CHAPTERS[free].post);
     const bonded = (ls: typeof plain) => ls.filter(l => l.when === 'bond:' + k).length, unbonded = (ls: typeof plain) => ls.filter(l => l.when === '!bond:' + k).length;
     if (linesFor(won, CHAPTERS[free].night ?? []).length || !linesFor({ ...won, ranks: { [k]: 4 } }, CHAPTERS[free].night ?? []).length) fail('emberhold: the night scene is for the bonded pair only');
-    if (Object.keys(NIGHT_SCENES).sort().join() !== SUPPORTS.filter(p => p.romance).map(p => pairKey(p.a, p.b)).sort().join()) fail('camp: every romance needs exactly one hidden scene');
+    if (Object.keys(NIGHT_SCENES).sort().join() !== Object.keys(CHILDREN).sort().join()) fail('camp: every couple needs one hidden scene and one child');
+    for (const key of Object.keys(CHILDREN)) {
+      if (!SUPPORTS.some(p => p.romance && pairKey(p.a, p.b) === key)) fail(`camp: ${key} is not a romance`);
+      const [pa, pb] = key.split('|'), kid = CHILDREN[key].id;
+      let cc: any = { ...newCampaign('casual'), roster: [pa, pb].map(id => ({ ...createPlayerUnit(id), level: 12 })) };
+      let nights = 0, born: any;
+      cc = visitNight(visitNight(cc, key, () => 0.5).c, key, () => 0.5).c; // twice in one night counts once
+      if (cc.visits[key] !== 1) fail('camp: only one visit a night should count');
+      for (nights = 1; nights < 12 && !born; nights++) { const r = visitNight(enterCamp(cc, 3), key, () => 0.5); cc = r.c; born = r.child; }
+      if (!born || nights !== cc.visitGoal[key] || nights < 3 || nights > 10) fail(`camp: ${kid} should arrive on the rolled night, 3 to 10 (came after ${nights})`);
+      else {
+        const from = [pa, pb].find(id => createPlayerUnit(id).classId === born.classId)!, other = from === pa ? pb : pa;
+        if (!from || lookFor(born).hair !== lookFor(createPlayerUnit(other)).hair || born.level !== 12 || born.isLord) fail(`camp: ${kid} should have one parent's class, the other's hair, and the army's level`);
+        if (visitNight(enterCamp(cc, 4), key).child || cc.roster.filter((u: any) => u.id === kid).length !== 1) fail('camp: one child per couple');
+        if (SUPPORTS.some(p => (p.a === kid || p.b === kid) && (!p.romance || [pa, pb, ...Object.values(CHILDREN).map(x => x.id)].includes(p.a === kid ? p.b : p.a)))) fail(`camp: ${kid} may bond with anyone but parents and the other children`);
+      }
+    }
     if (!unbonded(plain) || bonded(plain) || !bonded(close) || unbonded(close)) fail('emberhold: the reunion should play one version, by the Kael and Aurelie bond');
     if (CHAPTERS.some(ch => [...ch.pre, ...ch.post, ...(ch.night ?? [])].some(l => l.when?.replace('!', '').startsWith('bond:') && !SUPPORTS.some(p => p.romance && 'bond:' + pairKey(p.a, p.b) === l.when!.replace('!', ''))))) fail('scenes: a bond condition names a pair that has no bond');
   }
