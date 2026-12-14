@@ -80,6 +80,7 @@ const CLASS_BUILD: Record<string, Partial<Build>> = {
   myrmidon: { outfit: 'gi' },
   archer: { outfit: 'hunter' },
   cleric: { outfit: 'robe' },
+  healer: { outfit: 'robe' },
   skyknight: { outfit: 'light', mount: 'pegasus' },
   wyvern: { outfit: 'armor', mount: 'wyvern' },
   thief: { outfit: 'cloak' },

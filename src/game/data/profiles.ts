@@ -265,7 +265,7 @@ PROFILES.kestrel = {
   design: 'Light and quick-looking; the hair and horns lean back as if always in a headwind.',
 };
 PROFILES.aurelie = {
-  id: 'aurelie', name: 'Aurelie', title: 'Goddess of Solenne', age: 'Looks 22', classId: 'manakete', height: '165 cm', side: 'ally',
+  id: 'aurelie', name: 'Aurelie', title: 'Goddess of Solenne', age: '30', classId: 'manakete', height: '165 cm', side: 'ally',
   origin: 'A light dragonkin found as an infant on the temple steps of Solenne and raised as its living goddess. Nobody in Solenne knew what she was, Aurelie least of all. Malrec wants her light to complete his hold over the dragonkin.',
   personality: 'Serene in public, endlessly curious in private. Has never been allowed to be bad at anything, and finds it thrilling.',
   appearance: 'Pale gold hair to the waist, small ivory horns, and a white and gold temple robe she keeps trying to swap for something practical.',

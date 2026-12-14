@@ -107,7 +107,7 @@ function scoreAttack(s: BattleState, fc: Forecast, unit: Unit, target: Unit, at:
   const counter = (fc.def.hit / 100) * fc.def.dmg * fc.def.attacks * (1 - killP);
   const deathP = killChance(fc.def.dmg, fc.def.attacks, fc.def.hit / 100, unit.hp) * (1 - killP);
   const t = isFlying(unit) ? TERRAIN.plains : TERRAIN[s.map[at.y][at.x]];
-  const cleric = classOf(target).id === 'cleric';
+  const cleric = classOf(target).weapons.includes('staff');
   // Killing the lord ends the battle; healers remove the player's sustain.
   const priority = (target.isLord ? 14 : 0) + (cleric ? 9 : 0);
   const finish = target.hp <= per * Math.max(1, n) ? 4 : 0;

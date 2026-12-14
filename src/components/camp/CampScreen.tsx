@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { CHAPTERS } from '../../game/data/chapters';
 import { lookFor, lookById, nameById } from '../../game/data/characters';
 import { SHOP_WEAPONS, WEAPONS } from '../../game/data/weapons';
-import { MEAL_BOND, RANKS, RANK_THRESHOLD, SUPPORT_GIFTS, pairKey, rankLetter } from '../../game/data/supports';
+import { MEAL_BOND, RANKS, RANK_THRESHOLD, SUPPORT_CLASS, SUPPORT_GIFTS, pairKey, rankLetter } from '../../game/data/supports';
 import { activePairs, romanceFull, sPartner } from '../../game/campaign';
 import { TRAIN_EXP, gainExp } from '../../game/progression';
 import type { Campaign, SupportConvo, SupportPair, Unit } from '../../game/types';
@@ -80,9 +80,11 @@ export function CampScreen({ campaign: c, onChange, onMarch, onOpenSaveMenu, onT
         return { ...u, weapons, equipped: weapons.length - 1 };
       });
     }
+    const turn = SUPPORT_CLASS[`${k}|${cv.rank}`];
+    if (turn) roster = roster.map(u => (u.id === turn.unitId && u.classId !== turn.classId ? { ...u, classId: turn.classId, stats: { ...u.stats, str: u.stats.str + turn.str } } : u));
     onChange({ ...c, roster, ranks: { ...c.ranks, [k]: rank } });
     setConvo(null);
-    say(`${nameById(pair.a)} and ${nameById(pair.b)} reached bond rank ${cv.rank}.`);
+    say(`${nameById(pair.a)} and ${nameById(pair.b)} reached bond rank ${cv.rank}.${turn ? ' ' + turn.note : ''}`);
   };
 
   /* ---- armory ---- */

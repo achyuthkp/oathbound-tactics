@@ -58,6 +58,12 @@ two of them. If both of those partners stand next to each other in battle, both 
 bonuses and take -10 hit and -10 avoid (jealousy). This is an easter egg: never explain it to
 the player anywhere in the game or the manual.
 
+**Owner's rule (2026-12-14):** reaching the S bond means the couple are sleeping together. This applies to every romance pair (Kael with Lyra, Mira or Aurelie; Rei and Ilse) and is implied, never shown: each S conversation ends with an invitation to a tent and stops there. Keep it at that level: innuendo and a fade to black, nothing explicit. All romance characters are adults (Aurelie is 30, by the owner's ruling; she has been Solenne's goddess for thirty years).
+
+**Owner's rule (2026-12-14): Mira stops being clergy when she bonds with Kael.** Saint Edda's order demands a vow, so at the S bond she leaves it: her class changes from Cleric to Healer (`SUPPORT_CLASS` in `supports.ts`, applied in the camp's `finishConvo`). She keeps her staves, gains tomes, +3 Str and a Fire tome. Not done yet: her codex title still reads "Cleric of Saint Edda", her hood is still drawn, and Aurelie's A-rank line still calls her "Sister Mira".
+
+**Planned by the owner, not built:** options to promote units to stronger classes, and perhaps to convert them to different ones. The Healer change above is a one-off until that system exists; fold it in then.
+
 ## Built so far
 
 - The hidden romance rule: `ROMANCE_LIMIT` in `src/game/campaign.ts` (Kael: 2) and `jealous()` in `src/game/combat.ts`. When a third romance is blocked, the camp shows the ordinary "already holds an S bond" message, and the forecast never shows the penalty. The epilogue has a special entry when Kael holds two romances.

@@ -9,7 +9,7 @@ import { CLASSES } from '../src/game/data/classes';
 import { WEAPONS } from '../src/game/data/weapons';
 import { PLAYER_TEMPLATES, buildFor, createPlayerUnit, elementOf } from '../src/game/data/characters';
 import { PROFILES } from '../src/game/data/profiles';
-import { SUPPORTS, pairKey } from '../src/game/data/supports';
+import { SUPPORTS, SUPPORT_CLASS, SUPPORT_GIFTS, pairKey } from '../src/game/data/supports';
 import { bondBonus } from '../src/game/combat';
 import { planEnemy } from '../src/game/ai';
 import { forecast } from '../src/game/combat';
@@ -463,6 +463,15 @@ if (!SUPPORTS.some(p => p.romance && pairKey(p.a, p.b) === pairKey('kael', 'aure
     const au2 = ahead.roster.find(u => u.id === 'aurelie')!;
     if (au2.level !== 19 || au2.stats.hp <= au.stats.hp) fail('nightfall: Aurelie should come back levelled up to the army');
   }
+}
+
+// ---- bond ranks that change a class (Mira leaves her order at S): the target class and the pair must exist, and a healer keeps her staves
+for (const [k, t] of Object.entries(SUPPORT_CLASS)) {
+  const [a, b, r] = k.split('|');
+  if (!SUPPORTS.some(p => pairKey(p.a, p.b) === `${a}|${b}` && p.convos.some(c => c.rank === r))) fail(`bond class change ${k}: no such bond rank`);
+  if (!CLASSES[t.classId]) fail(`bond class change ${k}: unknown class ${t.classId}`);
+  else if (createPlayerUnit(t.unitId).weapons.some(w => !CLASSES[t.classId].weapons.includes(WEAPONS[w.defId].type))) fail(`bond class change ${k}: ${t.unitId} could no longer use what she carries`);
+  if (!SUPPORT_GIFTS[k] || !CLASSES[t.classId].weapons.includes(WEAPONS[SUPPORT_GIFTS[k].weaponId].type)) fail(`bond class change ${k}: should come with a weapon the new class can use`);
 }
 
 // ---- Vesper: a Mage until chapter 7 finds her a stone; then a Dragon Sage choosing her dragon each time

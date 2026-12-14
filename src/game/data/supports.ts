@@ -47,6 +47,9 @@ export const SUPPORTS: SupportPair[] = [
         L('kael', 'I have never been more serious about anything.'),
         L('lyra', 'Then yes. A thousand times yes. But I\'m still guarding your back in battle.', 'happy'),
         L('kael', 'I would expect nothing less.'),
+        L('lyra', 'Good. Then I start tonight. A knight ought to stand watch over her lord. From rather closer than the tent door.', 'happy'),
+        L('kael', 'Lyra...', 'surprised'),
+        L('lyra', 'That was not a request, my lord. Bring the lamp.'),
       ] },
     ],
   },
@@ -81,7 +84,12 @@ export const SUPPORTS: SupportPair[] = [
         L('kael', 'I remember everything you say.'),
         L('mira', 'Then remember this: it was you. It has always been you, Kael.', 'happy'),
         L('kael', 'Stay with me, Mira. After all of this. Always.'),
-        L('mira', 'Always. Though I am still going to scold you for every scratch.'),
+        L('mira', 'Always. But there is a vow in the way. Saint Edda\'s sisters belong to the cloister, and to nobody else.', 'sad'),
+        L('kael', 'Mira, I would never ask you to break...', 'surprised'),
+        L('mira', 'You didn\'t ask. I chose, some time ago. I\'ll write to the abbess in the morning. There: the hood comes off.'),
+        L('mira', 'Tonight I am not Sister anything. Only Mira.', 'happy'),
+        L('kael', 'Only Mira is all I ever wanted.', 'happy'),
+        L('mira', 'Good. I am still going to scold you for every scratch, so I had better look for them. Put the lamp out first. Half the camp can see into this tent.', 'happy'),
       ] },
     ],
   },
@@ -188,6 +196,8 @@ export const SUPPORTS: SupportPair[] = [
         L('rei', 'Unless she finds something better on the ground?'),
         L('ilse', 'Stay with me, Rei. Highmoor will need a sword master. And I will need you.'),
         L('rei', 'I don\'t make promises I can\'t keep. So I\'ll make this one: I\'ll stay.', 'happy'),
+        L('ilse', 'Good. You can start by staying tonight. I warn you now, I talk in my sleep.', 'happy'),
+        L('rei', 'I have slept through worse. Though I do not expect to sleep much.'),
       ] },
     ],
   },
@@ -225,6 +235,9 @@ export const SUPPORTS: SupportPair[] = [
         L('kael', 'Then it\'s settled.'),
         L('aurelie', 'You said that like a king. Say it again like Kael.', 'happy'),
         L('kael', 'I love you.'),
+        L('aurelie', 'Better. Now. The temple taught me a great many things, and none of the interesting ones. Your tent, I think. I have questions.', 'happy'),
+        L('kael', 'Aurelie...', 'surprised'),
+        L('aurelie', 'You may blush in the dark, where I can\'t see it. Come along.'),
       ] },
     ],
   },
@@ -233,7 +246,7 @@ export const SUPPORTS: SupportPair[] = [
     convos: [
       { rank: 'C', lines: [
         L('mira', 'You pray, don\'t you? I\'ve heard you at night.'),
-        L('aurelie', 'I don\'t know who to pray to. For twenty years people prayed to me.'),
+        L('aurelie', 'I don\'t know who to pray to. For thirty years people prayed to me.'),
         L('mira', 'Then pray with me. Saint Edda never minded company.'),
         L('aurelie', 'Is that allowed?'),
         L('mira', 'I\'ve decided it is.', 'happy'),
@@ -301,7 +314,16 @@ export const SUPPORTS: SupportPair[] = [
 export const SUPPORT_KEYS = new Set(SUPPORTS.map(p => pairKey(p.a, p.b)));
 
 /** Gifts unlocked by viewing a conversation: pairKey|rank -> weapon id given to unit. */
+/**
+ * A bond rank that changes someone's class. Mira's order demands a vow, so the S bond with Kael ends
+ * her time as a Cleric: she becomes a lay Healer, keeps her staves and may now use tomes (owner's rule).
+ */
+export const SUPPORT_CLASS: Record<string, { unitId: string; classId: string; str: number; note: string }> = {
+  [`${pairKey('kael', 'mira')}|S`]: { unitId: 'mira', classId: 'healer', str: 3, note: 'Mira has left her order. She is a Healer now, and can use tomes.' },
+};
+
 export const SUPPORT_GIFTS: Record<string, { unitId: string; weaponId: string }> = {
+  [`${pairKey('kael', 'mira')}|S`]: { unitId: 'mira', weaponId: 'fire_tome' },
   [`${pairKey('mira', 'brann')}|A`]: { unitId: 'mira', weaponId: 'oak_staff' },
 };
 

@@ -64,6 +64,8 @@ These came from the owner directly. Do not "fix" them.
 | Green allies | Chapter 6 has three Saltmere guards who fight back. Players keep them alive by healing them or trading them vulneraries. Saving all three gives gold and unlocks the side chapter; losing any one loses Vesper for good |
 | Deployment | Over 10 able units, a Preparations screen picks who marches. A chapter's own recruits are **mandatory** for that battle (Kael always is). Every story battle then has a Formation step on the start tiles |
 | Nightfall | Chapter 10 is another hold-out (seven turns, Aurelie protected). Winning still loses her: `captures` moves her to `Campaign.captive` until a later chapter recruits her again; she then returns levelled up to the army's average (owner's rule). Anyone in `protect` is forced to deploy. *The shape of the capture was my suggestion; the owner said "do chapter 10" without ruling on it* |
+| Romance | An S bond means the couple are sleeping together (owner's rule, every romance pair). It is implied only: each S conversation ends on an invitation and fades out. Never explicit |
+| Mira | At the S bond with Kael she leaves her order: Cleric becomes Healer (staves and tomes). Owner's rule. The owner also plans general promotion and perhaps class conversion later; nothing of that is built |
 | Solenne | Chapter 8 is a hold-out: survive eight turns. Aurelie joins before the battle and it is lost if she falls (`protect: ['aurelie']`), because chapter 10 needs her alive to be captured. *This rule was my choice; the owner has not confirmed it* |
 | Dragon colour | Comes from the element, unless the character has their own colours (Sable stays violet) |
 
