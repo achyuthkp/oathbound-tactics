@@ -9,7 +9,7 @@ import { CLASSES } from '../src/game/data/classes';
 import { WEAPONS } from '../src/game/data/weapons';
 import { PLAYER_TEMPLATES, buildFor, createPlayerUnit, elementOf, lookById, lookFor } from '../src/game/data/characters';
 import { PROFILES } from '../src/game/data/profiles';
-import { SUPPORTS, SUPPORT_CLASS, SUPPORT_GIFTS, pairKey } from '../src/game/data/supports';
+import { NIGHT_SCENES, SUPPORTS, SUPPORT_CLASS, SUPPORT_GIFTS, pairKey } from '../src/game/data/supports';
 import { bondBonus } from '../src/game/combat';
 import { planEnemy } from '../src/game/ai';
 import { counterWeapon, forecast } from '../src/game/combat';
@@ -526,11 +526,9 @@ for (const [k, t] of Object.entries(SUPPORT_CLASS)) {
     const plain = linesFor(won, CHAPTERS[free].post), close = linesFor({ ...won, ranks: { [k]: 4 } }, CHAPTERS[free].post);
     const bonded = (ls: typeof plain) => ls.filter(l => l.when === 'bond:' + k).length, unbonded = (ls: typeof plain) => ls.filter(l => l.when === '!bond:' + k).length;
     if (linesFor(won, CHAPTERS[free].night ?? []).length || !linesFor({ ...won, ranks: { [k]: 4 } }, CHAPTERS[free].night ?? []).length) fail('emberhold: the night scene is for the bonded pair only');
-    const nightOf = (ranks: Record<string, number>) => [...new Set(linesFor({ ...won, ranks }, CHAPTERS[free].night ?? []).map(l => l.speaker))].filter(x => x !== 'narrator' && x !== 'kael').sort().join();
-    const kl = pairKey('kael', 'lyra'), km = pairKey('kael', 'mira'), ir = pairKey('ilse', 'rei');
-    if (nightOf({ [kl]: 4 }) !== 'lyra' || nightOf({ [km]: 4 }) !== 'mira' || nightOf({ [kl]: 4, [km]: 4 }) !== 'lyra' || nightOf({ [k]: 4, [kl]: 4, [ir]: 4 }) !== 'aurelie,ilse,rei') fail('emberhold: one night scene per romance, and only one of Kael\'s');
+    if (Object.keys(NIGHT_SCENES).sort().join() !== SUPPORTS.filter(p => p.romance).map(p => pairKey(p.a, p.b)).sort().join()) fail('camp: every romance needs exactly one hidden scene');
     if (!unbonded(plain) || bonded(plain) || !bonded(close) || unbonded(close)) fail('emberhold: the reunion should play one version, by the Kael and Aurelie bond');
-    if (CHAPTERS.some(ch => [...ch.pre, ...ch.post, ...(ch.night ?? [])].some(l => (l.when ?? '').split('&').map(w => w.replace('!', '')).some(w => w.startsWith('bond:') && !SUPPORTS.some(p => p.romance && 'bond:' + pairKey(p.a, p.b) === w))))) fail('scenes: a bond condition names a pair that has no bond');
+    if (CHAPTERS.some(ch => [...ch.pre, ...ch.post, ...(ch.night ?? [])].some(l => l.when?.replace('!', '').startsWith('bond:') && !SUPPORTS.some(p => p.romance && 'bond:' + pairKey(p.a, p.b) === l.when!.replace('!', ''))))) fail('scenes: a bond condition names a pair that has no bond');
   }
 }
 

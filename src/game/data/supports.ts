@@ -335,3 +335,63 @@ export const SUPPORT_GIFTS: Record<string, { unitId: string; weaponId: string }>
 export function initialBonds(): Record<string, number> {
   return Object.fromEntries(SUPPORTS.map(p => [pairKey(p.a, p.b), p.start]));
 }
+
+/**
+ * Hidden camp scenes, one per romance, keyed by pairKey. Played from the unmarked spot behind the merchant's wagon (CampWorld)
+ * when the pair is at the S bond and the partner is walking with Kael. Implied only, each stops before anything happens.
+ * Never mentioned in game text or the manual.
+ */
+export const NIGHT_SCENES: Record<string, DialogueLine[]> = {
+  'ilse|rei': [
+    { speaker: 'narrator', text: 'At the edge of camp, two bedrolls have been laid out a careful arm\'s length apart. Nobody is fooled, least of all the pegasus.' },
+    { speaker: 'ilse', text: 'Rei. You\'ve sharpened that sword three times. It\'s sharp. Come to bed.', mood: 'happy' },
+    { speaker: 'rei', text: 'A blade is never finished.' },
+    { speaker: 'ilse', text: 'Neither am I, as a rule, but you manage it. Eventually. With that look of terrible concentration.', mood: 'happy' },
+    { speaker: 'rei', text: '...I was told my form was precise.' },
+    { speaker: 'ilse', text: 'Your form is lovely. I\'m only saying you could waste a little motion now and then. I\'d not complain. I\'m a rider, Rei. I\'ve got all night and very strong legs.' },
+    { speaker: 'rei', text: 'You talk too much.' },
+    { speaker: 'ilse', text: 'Then stop me. You know how.', mood: 'happy' },
+    { speaker: 'rei', text: 'Gale is watching.' },
+    { speaker: 'ilse', text: 'Gale has seen worse. Gale was there last time.' },
+    { speaker: 'narrator', text: 'The sword is put away unfinished, for the first time in Rei\'s adult life. Ilse is, for some while, very quiet, and then not quiet at all. Gale moves to the far end of the picket line, with dignity.' },
+  ],
+  'kael|lyra': [
+    { speaker: 'narrator', text: 'The prince\'s tent has a guard on it, as it always does. Tonight the guard is on the inside.' },
+    { speaker: 'lyra', text: 'Armour off, my lord. That is not a request. You\'ve been in it since dawn.' },
+    { speaker: 'kael', text: 'You\'re still wearing yours.' },
+    { speaker: 'lyra', text: 'Then you\'d best get started. There are eleven buckles. You know where they all are by now.', mood: 'happy' },
+    { speaker: 'kael', text: 'Twelve.' },
+    { speaker: 'lyra', text: 'Hah! Twelve. He\'s been counting.', mood: 'happy' },
+    { speaker: 'lyra', text: 'I\'ve ridden since I was six, my lord. Hard ground, long days, bad-tempered mounts. I don\'t tire and I don\'t fall off. You should know what you\'re getting into.' },
+    { speaker: 'kael', text: 'I believe I already know.' },
+    { speaker: 'lyra', text: 'You know the gentle version. I was being careful with you. You\'re a prince.' },
+    { speaker: 'kael', text: 'And tonight?', mood: 'surprised' },
+    { speaker: 'lyra', text: 'Tonight you\'re a man who kept me waiting all day. Lance down, my lord. No, the other... never mind. I\'ll see to it myself.', mood: 'happy' },
+    { speaker: 'narrator', text: 'The lamp goes out. The watch hears Lyra laugh, loudly, twice, and then a long quiet in which a camp bed gives up. In the morning the prince rides out rather stiffly, and his knight whistles until noon.' },
+  ],
+  'kael|mira': [
+    { speaker: 'narrator', text: 'The healer\'s tent keeps a lamp lit late, as it always does. Tonight there is only one patient.' },
+    { speaker: 'mira', text: 'Sit. Shirt off. You have been on your feet since dawn, and I am going to look at every inch of you, and you will hold still for it.' },
+    { speaker: 'kael', text: 'I\'m not hurt.' },
+    { speaker: 'mira', text: 'I\'ll be the judge of that. I am very thorough. Ask anyone. No, don\'t ask anyone.', mood: 'happy' },
+    { speaker: 'kael', text: 'Is this an examination, or...' },
+    { speaker: 'mira', text: 'It began as one. I have rather lost my place. I shall have to start again from the top.' },
+    { speaker: 'mira', text: 'All those years kneeling on cold stone every morning, and I thought that was the most a person could feel on her knees. Nobody tells you anything in a convent.', mood: 'happy' },
+    { speaker: 'kael', text: 'Mira!', mood: 'surprised' },
+    { speaker: 'mira', text: 'Oh, don\'t. I gave up my vows, not my sense of humour. And I gave them up for this, so I mean to have my full value.' },
+    { speaker: 'kael', text: 'You\'ll sing. You always sing when you\'re happy.' },
+    { speaker: 'mira', text: 'Off-key, and loudly. You had better keep my mouth busy.', mood: 'happy' },
+    { speaker: 'narrator', text: 'The lamp burns down by itself. Nobody sings a hymn, though toward midnight the camp hears something a good deal like one, on one long note. The healer is late to her rounds for the first time anyone can remember, and in an excellent temper.' },
+  ],
+  'aurelie|kael': [
+    { speaker: 'narrator', text: 'Behind the merchant\'s wagon, where the firelight stops, it is not as dark as it ought to be.' },
+    { speaker: 'aurelie', text: 'You walked me all the way out here to look at the stars, I suppose.', mood: 'happy' },
+    { speaker: 'kael', text: 'I thought you would like them.' },
+    { speaker: 'aurelie', text: 'I have seen them. They are cold and a very long way apart, and not one of them has your hands.' },
+    { speaker: 'kael', text: 'Someone will see the light.' },
+    { speaker: 'aurelie', text: 'Then I shall keep it down. I can, you know. It only gets away from me when you do that thing I asked you not to stop doing.', mood: 'happy' },
+    { speaker: 'kael', text: 'Which thing?', mood: 'surprised' },
+    { speaker: 'aurelie', text: 'Come here and I will remind you. Slowly. I was worshipped for thirty years, and I have only just found out what all the fuss was about.' },
+    { speaker: 'narrator', text: 'For some time the far side of the wagon glows like a forge with its door shut. The merchant, who sleeps in it, says nothing in the morning, and gives the prince a discount he did not ask for.' },
+  ],
+};

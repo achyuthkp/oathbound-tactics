@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { CHAPTERS } from '../../game/data/chapters';
 import { lookFor, lookById, nameById } from '../../game/data/characters';
 import { SHOP_WEAPONS, WEAPONS } from '../../game/data/weapons';
-import { MEAL_BOND, RANKS, RANK_THRESHOLD, SUPPORT_CLASS, SUPPORT_GIFTS, pairKey, rankLetter } from '../../game/data/supports';
+import { MEAL_BOND, RANKS, RANK_THRESHOLD, NIGHT_SCENES, SUPPORT_CLASS, SUPPORT_GIFTS, pairKey, rankLetter } from '../../game/data/supports';
 import { activePairs, romanceFull, sPartner } from '../../game/campaign';
 import { TRAIN_EXP, gainExp } from '../../game/progression';
 import type { Campaign, SupportConvo, SupportPair, Unit } from '../../game/types';
@@ -34,6 +34,7 @@ interface Props {
 export function CampScreen({ campaign: c, onChange, onMarch, onOpenSaveMenu, onTitle, blocked }: Props) {
   const [panel, setPanel] = useState<Panel>(null);
   const [toast, setToast] = useState<string | null>(null);
+  const [night, setNight] = useState<string | null>(null);
   const [convo, setConvo] = useState<{ pair: SupportPair; convo: SupportConvo } | null>(null);
   const [selected, setSelected] = useState<string>(c.roster[0]?.id ?? '');
   /** Armory: who the selected unit hands items to. */
@@ -166,9 +167,12 @@ export function CampScreen({ campaign: c, onChange, onMarch, onOpenSaveMenu, onT
 
   const onInteract = (id: string) => {
     const map: Record<string, Panel> = { fire: 'rest', train: 'train', merchant: 'armory', pot: 'bonds', table: 'war' };
-    if (id.startsWith('unit:')) setPanel(`profile:${id.slice(5)}`);
+    if (id.startsWith('night:')) setNight(id.slice(6));
+    else if (id.startsWith('unit:')) setPanel(`profile:${id.slice(5)}`);
     else if (map[id]) setPanel(map[id]);
   };
+
+  if (night) return <StoryScene lines={NIGHT_SCENES[night]} backdrop="camp" roster={c.roster} onDone={() => setNight(null)} />;
 
   if (convo) {
     return (
@@ -241,7 +245,7 @@ export function CampScreen({ campaign: c, onChange, onMarch, onOpenSaveMenu, onT
         </nav>
       </header>
 
-      <CampWorld roster={c.roster} chapterIndex={c.chapterIndex} disabled={panel !== null || blocked} onInteract={onInteract} />
+      <CampWorld roster={c.roster} chapterIndex={c.chapterIndex} ranks={c.ranks} disabled={panel !== null || blocked} onInteract={onInteract} />
 
       {panel === 'rest' && (
         <Sheet title="Campfire" onClose={() => setPanel(null)}>

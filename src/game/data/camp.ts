@@ -2,6 +2,11 @@
 type Line = [speaker: string, text: string];
 
 export const CAMP_CHATTER: Record<string, Line[][]> = {
+  aurelie: [
+    [['kael', 'You\'re not eating.'], ['aurelie', 'I am watching everyone else eat. Nobody brought me a bowl for thirty years. I am learning how it is done.'], ['kael', 'With a spoon.'], ['aurelie', 'Remarkable.']],
+    [['aurelie', 'Your knight glares at me.'], ['kael', 'Lyra glares at everyone.'], ['aurelie', 'Good. I was afraid I was special.']],
+    [['kael', 'Can you turn the glow down? The sentries keep losing their night eyes.'], ['aurelie', 'I am trying. It gets brighter when I am pleased.'], ['kael', 'And are you?'], ['aurelie', 'Don\'t fish, Kael.']],
+  ],
   lyra: [
     [['kael', 'Still awake?'], ['lyra', 'Ember threw a shoe. I\'m pretending I know how to fix it.'], ['kael', 'Do you?'], ['lyra', 'Absolutely not.']],
     [['lyra', 'You keep looking north.'], ['kael', 'Habit. Ten years on the frontier.'], ['lyra', 'Then look at the fire for once. It\'s warmer.']],

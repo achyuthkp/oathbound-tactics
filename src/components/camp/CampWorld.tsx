@@ -4,6 +4,7 @@ import { CLASSES } from '../../game/data/classes';
 import type { Unit } from '../../game/types';
 import { Figure } from '../figure';
 import { CAMP_CHATTER } from '../../game/data/camp';
+import { NIGHT_SCENES } from '../../game/data/supports';
 
 /** World is laid out in a fixed 1280×720 space and scaled to fit the screen. */
 const W = 1280;
@@ -32,7 +33,11 @@ const SPOTS: Record<string, { x: number; y: number; face: 'left' | 'right' }> = 
   osric: { x: 800, y: 440, face: 'left' },
   pip: { x: 1010, y: 520, face: 'left' },
   sable: { x: 560, y: 610, face: 'right' },
+  aurelie: { x: 880, y: 660, face: 'left' },
 };
+
+/** Unmarked: behind the merchant's wagon. Does nothing unless Kael's only company is an S-bond partner (or pair). */
+const SECRET = { x: 1150, y: 325, r: 52 };
 
 const OBSTACLES = [
   { x: 640, y: 470, r: 44 },   // fire
@@ -142,6 +147,7 @@ const Scenery = memo(function Scenery({ go }: { go: (id: string) => void }) {
 interface Props {
   roster: Unit[];
   chapterIndex: number;
+  ranks: Record<string, number>;
   disabled: boolean;
   onInteract: (id: string) => void;
 }
@@ -152,7 +158,7 @@ interface Talk { id: string; lines: [string, string][]; i: number; choice: boole
 const FOLLOW_GAP = 12;     // trail points between party members
 const MAX_FOLLOWERS = 3;
 
-export function CampWorld({ roster, chapterIndex, disabled, onInteract }: Props) {
+export function CampWorld({ roster, chapterIndex, ranks, disabled, onInteract }: Props) {
   const areaRef = useRef<HTMLDivElement>(null);
   const worldRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
@@ -177,6 +183,9 @@ export function CampWorld({ roster, chapterIndex, disabled, onInteract }: Props)
   talkRef.current = talk;
   const followersRef = useRef(followers);
   followersRef.current = followers;
+  const tryst = Object.keys(NIGHT_SCENES).find(k => (ranks[k] ?? 0) >= 4 && k.split('|').filter(id => id !== 'kael').sort().join() === [...followers].sort().join()) ?? null;
+  const trystRef = useRef(tryst);
+  trystRef.current = tryst;
   const nearRef = useRef<string | null>(null);
 
   const startTalk = (id: string) => {
@@ -199,6 +208,7 @@ export function CampWorld({ roster, chapterIndex, disabled, onInteract }: Props)
 
   const interactables = [
     ...STATIONS.map(s => ({ id: s.id, x: s.x, y: s.y, r: s.r, verb: s.verb })),
+    ...(tryst ? [{ id: `night:${tryst}`, ...SECRET, verb: tryst.includes('kael') ? 'slip away for a while' : 'look the other way' }] : []),
     ...companions.map(u => ({ id: `unit:${u.id}`, x: view.actors[u.id]?.x ?? SPOTS[u.id].x, y: view.actors[u.id]?.y ?? SPOTS[u.id].y, r: 70, verb: `talk to ${u.name}` })),
   ];
 
@@ -328,6 +338,7 @@ export function CampWorld({ roster, chapterIndex, disabled, onInteract }: Props)
           const d = Math.hypot(s.x - p.x, s.y - p.y);
           if (d < s.r && d < bestD) { bestD = d; near = s.id; }
         }
+        if (trystRef.current && Math.hypot(SECRET.x - p.x, SECRET.y - p.y) < SECRET.r) { bestD = 0; near = `night:${trystRef.current}`; }
         for (const [id, a] of Object.entries(actors.current)) {
           const d = Math.hypot(a.x - p.x, a.y - p.y);
           if (d < 70 && d < bestD) { bestD = d; near = `unit:${id}`; }
