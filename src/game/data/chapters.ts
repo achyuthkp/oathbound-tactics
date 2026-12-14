@@ -887,7 +887,7 @@ export const CHAPTERS: Chapter[] = [
       { speaker: 'narrator', text: 'Emberhold, the Legion\'s pay-fortress on the capital road. The army has marched three days and two nights to reach it, and nobody has said the word "rest".' },
       { speaker: 'tomas', text: 'The shadow left at dusk, alone, flying east. She is still inside. The castellan has orders to send her on by road at dawn, in irons, with two hundred lances.' },
       { speaker: 'lyra', text: 'Then we have until dawn. And if we storm that gate, there will be a knife at her throat before we are through it.' },
-      { speaker: 'pip', text: 'Who said storm? It\'s payday. Half of them are drunk and the other half are asleep on the half that\'s drunk. Guardroom doors either side, and locks older than I am.' },
+      { speaker: 'pip', text: 'Who said storm? It\'s payday. Half of them are drunk and the other half are asleep on the half that\'s drunk. Guardrooms either side of the hall, a key on every belt, and locks older than I am.' },
       { speaker: 'pip', text: 'Also, and I only mention it, it is a pay-fortress. With the pay in it.', mood: 'happy' },
       { speaker: 'kestrel', text: 'We rob the Legion and steal their prisoner in one night? I love this army.', mood: 'happy' },
       { speaker: 'brakk', text: 'Two men on the idol\'s cell and wake me at dawn. And somebody count that pay chest again. It was light last month.' },

@@ -541,7 +541,7 @@ function spawnTile(s: BattleState, u: Unit): { x: number; y: number } | null {
   return null;
 }
 
-export function endEnemyPhase(state: BattleState): { state: BattleState; heals: { unitId: string; amount: number }[]; spawned: string[] } {
+export function endEnemyPhase(state: BattleState): { state: BattleState; heals: { unitId: string; amount: number }[]; spawned: string[]; freed: string[]; alarm: boolean } {
   const s = clone(state);
   s.turn += 1;
   s.phase = 'player';
@@ -566,10 +566,12 @@ export function endEnemyPhase(state: BattleState): { state: BattleState; heals: 
   if (spawned.length) log(s, `Enemy reinforcements have arrived! (${spawned.length})`);
   // the chapter's light-bearer frees the sleeping dragonkin near her before any alarm can claim them
   const light = ch.wakes ? s.units.find(u => u.id === ch.wakes && u.team === 'player' && u.hp > 0) : undefined;
+  const freed: string[] = [];
+  let alarm = false;
   if (light) {
     for (const u of s.units) {
       if (u.team !== 'enemy' || u.ai !== 'asleep' || !CLASSES[u.classId].shifts || manhattan(u, light) > WAKE_LIGHT) continue;
-      u.team = 'ally'; u.ai = 'aggressive'; u.name = 'Freed Dragonkin'; u.done = false;
+      u.team = 'ally'; u.ai = 'aggressive'; u.name = 'Freed Dragonkin'; u.done = false; freed.push(u.id);
       log(s, `${light.name}'s light reaches a bound dragonkin. It wakes, and stands with you.`);
     }
   }
@@ -577,8 +579,9 @@ export function endEnemyPhase(state: BattleState): { state: BattleState; heals: 
   if ((ch.reinforcements ?? []).some(r => r.turn === s.turn) && s.units.some(u => u.team === 'enemy' && u.ai === 'asleep')) {
     for (const u of s.units) if (u.team === 'enemy' && u.ai === 'asleep') u.ai = 'guard';
     log(s, 'The alarm sounds. Every sleeper wakes.');
+    alarm = true;
   }
-  return { state: s, heals, spawned };
+  return { state: s, heals, spawned, freed, alarm };
 }
 
 /** Handy for previews: can this unit reach a tile from which it can attack the target? */

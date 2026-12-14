@@ -361,7 +361,7 @@ order.
 
 Aggressive units hunt the best target in reach, weighing kills, the lord and healers, and try
 not to end their move where your whole army can strike back. A wounded attacker with nothing in
-range falls back to a fort or throne instead of feeding. Sleeping enemies (chapters 11 and 12) do nothing until a fight breaks out within four tiles, or reinforcements arrive. In chapter 12, a sleeping dragonkin within three tiles of Aurelie when your turn begins wakes as a green ally instead. Guards wait until you come into range
+range falls back to a fort or throne instead of feeding. Sleeping enemies (chapters 11 and 12, marked with a small "zz") do nothing until a fight breaks out within four tiles, or reinforcements arrive. In chapter 12, a sleeping dragonkin within three tiles of Aurelie when your turn begins wakes as a green ally instead. Guards wait until you come into range
 (or attack them); attacking a guard, or defeating any enemy near one, wakes the nearby guard
 post. Holders such as bosses never leave their tile.
 

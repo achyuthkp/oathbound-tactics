@@ -358,6 +358,8 @@ export function BattleScreen({ chapterIndex, campaign, custom, resume, registerS
     if (await checkEnd()) return;
     const obj = chapter.objective;
     const sub = obj.type === 'survive' ? `Turn ${r2.state.turn} of ${obj.turns}` : `Turn ${r2.state.turn}`;
+    if (r2.freed.length) await showBanner('Awake', 'ally', 1300, r2.freed.length === 1 ? 'A bound dragonkin wakes and stands with you' : `${r2.freed.length} bound dragonkin wake and stand with you`);
+    if (r2.alarm) await showBanner('The alarm', 'enemy', 1300, 'Every sleeper wakes');
     if (r2.spawned.length) await showBanner('Reinforcements', 'enemy', 1100, r2.spawned.length === 1 ? '1 enemy arrives' : `${r2.spawned.length} enemies arrive`);
     await showBanner('Player phase', 'player', 950, sub);
     for (const h of r2.heals) { const u = find(h.unitId); if (u) addFloat(u, `+${h.amount}`, 'heal'); }

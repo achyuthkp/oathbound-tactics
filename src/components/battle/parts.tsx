@@ -4,7 +4,7 @@ import { TERRAIN } from '../../game/data/terrain';
 import { bondBonus, projectHp, type Forecast, type SideCalc } from '../../game/combat';
 import type { BattleState, Stats, TerrainId, Unit } from '../../game/types';
 import { STAT_KEYS, STAT_LABEL } from '../../game/types';
-import { PICK_USES, effectNote, canWield, classOf, movOf, picksOf, wdef, weaponLabel } from '../../game/units';
+import { PICK_USES, attackWeapons, effectNote, canWield, classOf, movOf, picksOf, wdef, weaponLabel } from '../../game/units';
 import { profileFor } from '../../game/data/profiles';
 import { Portrait, TileArt, WeaponIcon } from '../art';
 import { Figure, standPose } from '../figure';
@@ -35,6 +35,11 @@ export function HpBar({ hp, max, big }: { hp: number; max: number; big?: boolean
   return <div className={`hpbar ${big ? 'big' : ''}`}><div className={tone} style={{ width: `${pct}%` }} /></div>;
 }
 
+/** What a unit card should say about a unit that will not act or cannot strike. */
+const stateNote = (u: Unit): string | null =>
+  u.ai === 'asleep' ? 'Asleep. A fight within 4 tiles wakes it'
+    : classOf(u).shifts && !u.dragon && attackWeapons(u).length === 0 ? 'Human form: cannot attack or strike back' : null;
+
 export function UnitToken({ u, selected, targeted, healed }: { u: Unit; selected: boolean; targeted: boolean; healed?: boolean }) {
   const w = u.weapons[u.equipped];
   return (
@@ -46,6 +51,7 @@ export function UnitToken({ u, selected, targeted, healed }: { u: Unit; selected
       <div className="sprite"><Figure look={lookFor(u)} build={buildFor(u)} weapon={w && wdef(w).type} weaponId={w?.defId} pose={healed ? 'healed' : u.done ? 'rest' : standPose(u.hp, u.stats.hp)} facing={u.team === 'enemy' ? 'left' : 'right'} size={56} /></div>
       {w && <span className="unit-weapon"><WeaponIcon type={wdef(w).type} size={13} /></span>}
       {u.isBoss && <span className="boss-mark" title="Boss">♛</span>}
+      {u.ai === 'asleep' && <span className="sleep-mark" title="Asleep">z<small>z</small></span>}
       {u.team === 'enemy' && !!u.keys && <svg className="boss-mark" viewBox="0 0 7 4" width="14" height="8" shapeRendering="crispEdges" role="img" aria-label="Carries a key"><title>Carries a key</title><path d="M0 0h3v3h-3zM3 1h4v1h-4zM5 2h1v1h-1zM6 2h1v2h-1z" fill="#f2c94c" stroke="#3a2a10" strokeWidth=".4" /><path d="M1 1h1v1h-1z" fill="#3a2a10" /></svg>}
       <HpBar hp={u.hp} max={u.stats.hp} />
     </div>
@@ -85,6 +91,7 @@ export function UnitCard({ u, state, compact }: { u: Unit; state?: BattleState; 
             {picksOf(u).map((p, i) => <li key={i} className="potion">Lockpick {p}/{PICK_USES}</li>)}
             {!!u.keys && <li className="potion">Key ×{u.keys}{u.team === 'enemy' ? '. Defeat or rob them to take it' : ''}</li>}
             {!!u.loot && <li className="potion">Carrying {u.loot} gold of plunder</li>}
+            {stateNote(u) && <li className="potion">{stateNote(u)}</li>}
           </ul>
           {bond > 0 && <div className="uc-bond">Bond support: +{bond} hit / avoid</div>}
           {u.team === 'ally' && <div className="uc-ai">Ally — fights on its own. Heal it or hand it a vulnerary to keep it alive</div>}
@@ -203,7 +210,7 @@ export function HudUnit({ u, terrain, onProfile }: { u: Unit; terrain?: TerrainI
       <div className="hu-main">
         <div className="hu-name"><strong>{u.name}{u.isBoss ? ' ♛' : ''}</strong><span>Lv {u.level} {classOf(u).name}</span></div>
         <div className="uc-hp"><HpBar hp={u.hp} max={u.stats.hp} /><span>{u.hp}/{u.stats.hp}</span></div>
-        <div className="hu-weapon">{w && <><WeaponIcon type={wdef(w).type} size={14} /> {weaponLabel(w)}</>}{u.potions > 0 && <span className="hu-pot">Vulnerary ×{u.potions}</span>}{u.dragon ? <span className="hu-pot">Dragon form: {u.dragon}</span> : !!u.stones && <span className="hu-pot">Dragonstone ×{u.stones}</span>}{picksOf(u).length > 0 && <span className="hu-pot">Lockpick ×{picksOf(u).length}</span>}{!!u.keys && <span className="hu-pot">Key ×{u.keys}</span>}</div>
+        <div className="hu-weapon">{w && <><WeaponIcon type={wdef(w).type} size={14} /> {weaponLabel(w)}</>}{u.potions > 0 && <span className="hu-pot">Vulnerary ×{u.potions}</span>}{u.dragon ? <span className="hu-pot">Dragon form: {u.dragon}</span> : !!u.stones && <span className="hu-pot">Dragonstone ×{u.stones}</span>}{picksOf(u).length > 0 && <span className="hu-pot">Lockpick ×{picksOf(u).length}</span>}{!!u.keys && <span className="hu-pot">Key ×{u.keys}</span>}{stateNote(u) && <span className="hu-pot">{stateNote(u)}</span>}</div>
       </div>
       <dl className="hu-stats">
         {STAT_KEYS.filter(k => k !== 'hp').map(k => <div key={k}><dt>{STAT_LABEL[k]}</dt><dd>{u.stats[k]}</dd></div>)}
