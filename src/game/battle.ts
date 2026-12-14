@@ -185,6 +185,7 @@ export function applyAttack(state: BattleState, attId: string, defId: string, we
     const loud = posted(def) || def.hp <= 0;
     for (const ally of s.units) {
       if (ally.team === 'enemy' && (ally.ai === 'asleep' || (loud && ally.ai === 'guard')) && ally.hp > 0 && manhattan(ally, def) <= GUARD_WAKE_RADIUS) {
+        if (ally.ai === 'asleep') log(s, `${ally.name} wakes at the noise.`);
         ally.ai = 'aggressive';
       }
     }

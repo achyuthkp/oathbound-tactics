@@ -604,6 +604,9 @@ for (const [k, t] of Object.entries(SUPPORT_CLASS)) {
     const freed = next.units.filter(u => u.team === 'ally');
     if (bound.length !== 6 || !freed.some(u => u.id === bound[0].id) || freed.some(u => Math.abs(u.x - au.x) + Math.abs(u.y - au.y) > 3)) fail('ashmark: only dragonkin within three tiles of Aurelie should change sides');
     if (planEnemy(next, freed[0]).attack && next.units.find(u => u.id === planEnemy(next, freed[0]).attack!.targetId)?.team !== 'enemy') fail('ashmark: a freed dragonkin must fight the enemy');
+    const alone = { ...next, units: next.units.filter(u => u.team !== 'enemy' || u.ai === 'asleep') };
+    const p = planEnemy(alone, freed[0]);
+    if (p.attack || p.transform) fail('ashmark: a freed dragonkin must leave sleepers alone and keep its stone');
   }
 }
 

@@ -71,7 +71,7 @@ function buildThreats(s: BattleState, unit: Unit): ThreatSource[] {
   const moveType = classOf(unit).moveType;
   const out: ThreatSource[] = [];
   for (const foe of s.units) {
-    if (!foes(foe, unit) || foe.hp <= 0) continue;
+    if (!foes(foe, unit) || foe.hp <= 0 || foe.ai === 'asleep') continue;
     const reach = computeReach(s, foe);
     const tiles = new Set<number>();
     let dmg = 0;
@@ -175,12 +175,14 @@ export function planEnemy(s: BattleState, unit: Unit): AIPlan {
   const stay: AIPlan = { unitId: unit.id, path: [here] };
   const reach = computeReach(s, unit);
   const dests = unit.ai === 'hold' ? [here] : destinations(s, unit, reach);
+  // green units leave sleepers alone: striking one wakes it hostile, and Aurelie may yet free it
+  const prey = (t: Unit) => foes(t, unit) && t.hp > 0 && !(unit.team === 'ally' && t.ai === 'asleep');
   // a dragonkin with a stone left changes shape once it could walk to within breath range of a foe (walls count)
-  if (canTransform(unit) && s.units.some(t => foes(t, unit) && t.hp > 0 && dests.some(d => manhattan(d, t) <= Math.max(1, ...unit.weapons.map(w => wdef(w).maxRange))))) {
+  if (canTransform(unit) && s.units.some(t => prey(t) && dests.some(d => manhattan(d, t) <= Math.max(1, ...unit.weapons.map(w => wdef(w).maxRange))))) {
     return { unitId: unit.id, path: [here], transform: true };
   }
   const weapons = attackWeapons(unit);
-  const targets = s.units.filter(u => foes(u, unit) && u.hp > 0);
+  const targets = s.units.filter(prey);
   const threats = buildThreats(s, unit);
 
   let best: { score: number; to: Pos; targetId: string; widx: number } | null = null;
