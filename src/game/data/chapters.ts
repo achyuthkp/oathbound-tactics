@@ -386,9 +386,9 @@ export const CHAPTERS: Chapter[] = [
     objectiveText: 'Defeat Commodore Hesk. Keep the three Saltmere guards alive: heal them, or hand them vulneraries',
     // the town's own guards, in green: if all three live, the harbour pays and the archive under the cliffs opens (side chapter)
     allies: [
-      e('soldier', 9, ['steel_lance'], 14, 1, { name: 'Saltmere Guard', lookId: 'saltguard', statBonus: { hp: 8, def: 3 } }),
-      e('soldier', 9, ['steel_lance'], 13, 6, { name: 'Saltmere Guard', lookId: 'saltguard', statBonus: { hp: 8, def: 3 } }),
-      e('soldier', 9, ['steel_lance'], 12, 12, { name: 'Saltmere Guard', lookId: 'saltguard', statBonus: { hp: 8, def: 3 } }),
+      e('soldier', 9, ['iron_lance'], 14, 1, { name: 'Saltmere Guard', lookId: 'saltguard', statBonus: { hp: 8, def: 3 } }),
+      e('soldier', 9, ['iron_lance'], 13, 6, { name: 'Saltmere Guard', lookId: 'saltguard', statBonus: { hp: 8, def: 3 } }),
+      e('soldier', 9, ['iron_lance'], 12, 12, { name: 'Saltmere Guard', lookId: 'saltguard', statBonus: { hp: 8, def: 3 } }),
     ],
     allyReward: { gold: 3000, flag: 'saltmere_guards' },
     playerStarts: [{ x: 20, y: 4 }, { x: 21, y: 4 }, { x: 20, y: 3 }, { x: 21, y: 3 }, { x: 20, y: 5 }, { x: 21, y: 5 }, { x: 19, y: 4 }, { x: 19, y: 3 }, { x: 18, y: 3 }, { x: 21, y: 6 }],
