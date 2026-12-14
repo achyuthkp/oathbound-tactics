@@ -69,6 +69,5 @@ the player anywhere in the game or the manual.
 ## Still to build
 
 - Chapters 8 to 15, a few at a time; wind and light enemy dragonkin placed on them.
-- The world map still draws the Highmoor to Caer Valen route for chapters 6 onwards; Saltmere, the archive and Deepforge need places on it.
 - The Dark Dragon as a 3x3 unit before chapter 15.
 - Optional: pirates and a sea movement type around Saltmere.

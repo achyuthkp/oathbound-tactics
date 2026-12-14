@@ -16,17 +16,26 @@ export const PLACES = {
   ironvale: { x: 506, y: 452, name: 'Ironvale Bridge' },
   wood: { x: 700, y: 318, name: 'Whispering Wood' },
   highmoor: { x: 868, y: 168, name: 'Highmoor' },
+  saltmere: { x: 1100, y: 478, name: 'Saltmere' },
+  archive: { x: 1128, y: 572, name: 'The Drowned Archive' },
+  deepforge: { x: 992, y: 190, name: 'Deepforge' },
 } as const;
 type PlaceId = keyof typeof PLACES;
 
-/** Where each chapter's march starts and ends, and the road between them. */
+/** Where each chapter's march starts and ends, and the road between them. One per entry in CHAPTERS, in order. */
 export const ROUTES: { from: PlaceId; to: PlaceId; d: string }[] = [
   { from: 'caer', to: 'ashfield', d: 'M1040 338 C 960 420, 820 520, 660 540 S 360 600, 238 560' },
   { from: 'ashfield', to: 'ironvale', d: 'M238 560 C 300 520, 380 500, 440 470 S 490 456, 506 452' },
   { from: 'ironvale', to: 'wood', d: 'M506 452 C 560 430, 600 360, 640 340 S 690 320, 700 318' },
   { from: 'wood', to: 'highmoor', d: 'M700 318 C 740 280, 780 250, 810 220 S 850 180, 868 168' },
   { from: 'highmoor', to: 'caer', d: 'M868 168 C 920 200, 960 230, 990 270 S 1030 320, 1040 338' },
+  { from: 'caer', to: 'saltmere', d: 'M1040 338 C 1075 370, 1070 430, 1100 478' },
+  { from: 'saltmere', to: 'archive', d: 'M1100 478 C 1080 520, 1100 555, 1128 572' },
+  { from: 'saltmere', to: 'deepforge', d: 'M1100 478 C 980 460, 925 380, 945 300 S 980 220, 992 190' },
 ];
+
+/** Always on the map. The later places appear once the march has reached them. */
+const OLD_REALM: PlaceId[] = ['caer', 'ashfield', 'ironvale', 'wood', 'highmoor'];
 
 function Mountain({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
   return (
@@ -49,7 +58,8 @@ function Tree({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
   );
 }
 
-export const MapArt = memo(function MapArt({ cleared, routeD, routeRef }: { cleared: PlaceId[]; routeD: string; routeRef: React.RefObject<SVGPathElement> }) {
+export const MapArt = memo(function MapArt({ cleared, routeD, routeRef, routes = ROUTES }: { cleared: PlaceId[]; routeD: string; routeRef: React.RefObject<SVGPathElement>; routes?: typeof ROUTES }) {
+  const shown = new Set<PlaceId>([...OLD_REALM, ...routes.flatMap(r => [r.from, r.to])]);
   const trees: [number, number, number][] = [];
   for (let i = 0; i < 46; i++) {
     const a = (i * 137.5 * Math.PI) / 180, r = 14 + (i % 9) * 9;
@@ -86,7 +96,7 @@ export const MapArt = memo(function MapArt({ cleared, routeD, routeRef }: { clea
       <path d="M470 120 C 500 220, 460 300, 500 380 S 520 470, 498 540 S 520 650, 540 720" stroke={INK} strokeWidth="1" fill="none" opacity=".5" />
       {trees.map(([x, y, s], i) => <Tree key={i} x={x} y={y} s={s} />)}
       {/* roads */}
-      {ROUTES.map((r, i) => <path key={i} d={r.d} stroke="#9a7a4a" strokeWidth="3" strokeDasharray="8 7" fill="none" opacity=".55" />)}
+      {ROUTES.filter((r, i) => i < OLD_REALM.length || routes.includes(r)).map((r, i) => <path key={i} d={r.d} stroke="#9a7a4a" strokeWidth="3" strokeDasharray="8 7" fill="none" opacity=".55" />)}
       </>}
       <path ref={routeRef} d={routeD} stroke="#b8373f" strokeWidth="4" strokeDasharray="10 8" fill="none" className="wm-route" />
       {/* places */}
@@ -112,8 +122,29 @@ export const MapArt = memo(function MapArt({ cleared, routeD, routeRef }: { clea
         <g className="wm-smoke"><circle cx="-8" cy="-58" r="10" fill="#6a6260" opacity=".45" /><circle cx="6" cy="-74" r="14" fill="#6a6260" opacity=".35" /><circle cx="-4" cy="-94" r="18" fill="#6a6260" opacity=".25" /></g>
         <path className="wm-flame" d="M-20 -14 Q-14 -32 -8 -14 Z M14 -14 Q20 -30 26 -14 Z" fill="#e0662a" />
       </g>
+      {/* Saltmere: harbour houses and a pier out to a boat */}
+      {shown.has('saltmere') && <g transform={`translate(${PLACES.saltmere.x} ${PLACES.saltmere.y})`}>
+        <path d="M14 8 H62" stroke={INK} strokeWidth="5" /><path d="M14 8 H62" stroke="#b89a68" strokeWidth="3" />
+        <path d="M58 -2 h20 l-4 8 h-12 Z" fill="#8a5a3a" stroke={INK} strokeWidth="1.2" /><path d="M68 -2 v-16 l9 12 Z" fill="#f6f1e4" stroke={INK} strokeWidth="1" />
+        {[[-20, 4], [-2, -6], [12, 6]].map(([x, y], i) => (
+          <g key={i} transform={`translate(${x} ${y})`}><rect x="-8" y="-6" width="16" height="12" fill="#d8c4a0" stroke={INK} strokeWidth="1.2" /><path d="M-10 -6 L0 -15 L10 -6 Z" fill="#3d7a8a" stroke={INK} strokeWidth="1.2" /></g>
+        ))}
+      </g>}
+      {/* The Drowned Archive: a sea cave */}
+      {shown.has('archive') && <g transform={`translate(${PLACES.archive.x} ${PLACES.archive.y})`}>
+        <path d="M-26 10 Q-28 -16 -6 -22 Q18 -26 26 10 Z" fill="#a8a08c" stroke={INK} strokeWidth="1.5" />
+        <path d="M-10 10 v-10 q10 -12 20 0 v10 Z" fill={INK} />
+        <path d="M-22 12 q6 -4 12 0 t12 0 t12 0 t10 0" stroke="#5a7a84" strokeWidth="1.6" fill="none" />
+      </g>}
+      {/* Deepforge: a timbered mine mouth */}
+      {shown.has('deepforge') && <g transform={`translate(${PLACES.deepforge.x} ${PLACES.deepforge.y})`}>
+        <path d="M-28 8 Q-22 -20 0 -24 Q22 -20 28 8 Z" fill="#a8946a" stroke={INK} strokeWidth="1.5" />
+        <path d="M-10 8 V-8 H10 V8 Z" fill={INK} />
+        <path d="M-12 8 V-10 H12 V8" stroke="#8a5a3a" strokeWidth="3.5" fill="none" /><path d="M-15 -10 H15" stroke="#8a5a3a" strokeWidth="4" />
+        <path d="M-4 8 v-6 M4 8 v-6" stroke="#c9b48a" strokeWidth="1.2" />
+      </g>}
       </>}
-      {(Object.keys(PLACES) as PlaceId[]).map(id => (
+      {(Object.keys(PLACES) as PlaceId[]).filter(id => shown.has(id)).map(id => (
         <g key={id}>
           {cleared.includes(id) && <path d={`M${PLACES[id].x + 18} ${PLACES[id].y - 30} v-24 l14 5 l-14 5`} fill="#3d6fd1" stroke={INK} strokeWidth="1.2" />}
           <text x={PLACES[id].x} y={PLACES[id].y + 36} className="wm-label">{PLACES[id].name}</text>
@@ -141,13 +172,15 @@ export const MapArt = memo(function MapArt({ cleared, routeD, routeRef }: { clea
 interface Props {
   chapterIndex: number;
   roster: Unit[];
+  /** Campaign flags, so a side chapter that was never opened gets no flag on the map. */
+  flags?: string[];
   onDone: () => void;
 }
 
 const TRAVEL_MS = 4200;
 const GAP = 40;
 
-export function WorldMap({ chapterIndex, roster, onDone }: Props) {
+export function WorldMap({ chapterIndex, roster, flags = [], onDone }: Props) {
   const route = ROUTES[Math.min(chapterIndex, ROUTES.length - 1)];
   const chapter = CHAPTERS[chapterIndex];
   const areaRef = useRef<HTMLDivElement>(null);
@@ -160,7 +193,9 @@ export function WorldMap({ chapterIndex, roster, onDone }: Props) {
   // Chapter 1 opens with only Kael and Lyra fleeing the capital.
   const others = chapterIndex === 0 ? roster.filter(u => u.id === 'lyra') : roster.filter(u => u !== lord).slice(0, 3);
   const walkers = [lord, ...others].filter(Boolean) as Unit[];
-  const cleared = ROUTES.slice(0, chapterIndex).map(r => r.to).filter(p => p !== 'caer') as PlaceId[];
+  // Roads walked so far, this one included. A side chapter that never opened leaves no trace.
+  const walked = ROUTES.slice(0, chapterIndex + 1).filter((_, i) => { const need = CHAPTERS[i]?.requires; return i === chapterIndex || !need || flags.includes(need); });
+  const cleared = walked.slice(0, -1).map(r => r.to).filter(p => p !== 'caer') as PlaceId[];
 
   const finish = () => { if (!done.current) { done.current = true; onDone(); } };
 
@@ -212,7 +247,7 @@ export function WorldMap({ chapterIndex, roster, onDone }: Props) {
       <div className="wm-area" ref={areaRef}>
         <div className="wm-frame" style={{ width: W * scale, height: H * scale }}>
           <div className="wm-world" style={{ width: W, height: H, transform: `scale(${scale})` }}>
-            <MapArt cleared={cleared} routeD={route.d} routeRef={routeRef} />
+            <MapArt cleared={cleared} routeD={route.d} routeRef={routeRef} routes={walked} />
             <div className={`wm-dest ${arrived ? 'on' : ''}`} style={{ left: PLACES[route.to].x, top: PLACES[route.to].y }} />
             {party.map((p, i) => {
               const u = walkers[i];

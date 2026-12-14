@@ -12,7 +12,7 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "export-art": "esbuild scripts/export-art.tsx --bundle --platform=node --jsx=automatic --log-level=warning --log-override:empty-import-meta=silent --outfile=node_modules/.cache/export-art.cjs && node node_modules/.cache/export-art.cjs",
-    "sim": "esbuild test/sim.ts --bundle --platform=node --log-override:empty-import-meta=silent --outfile=node_modules/.cache/sim.cjs && node node_modules/.cache/sim.cjs",
+    "sim": "esbuild test/sim.ts --bundle --platform=node --jsx=automatic --log-override:empty-import-meta=silent --outfile=node_modules/.cache/sim.cjs && node node_modules/.cache/sim.cjs",
     "test": "npm run sim",
     "release": "npm run build && node scripts/release.mjs"
   },

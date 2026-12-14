@@ -173,6 +173,7 @@ export default function App() {
           key={`travel-${screen.chapterIndex}`}
           chapterIndex={screen.chapterIndex}
           roster={campaign?.roster ?? []}
+          flags={campaign?.flags}
           onDone={() => setScreen({ kind: 'story', chapterIndex: screen.chapterIndex, part: 'pre' })}
         />
       );

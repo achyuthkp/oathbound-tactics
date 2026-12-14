@@ -99,8 +99,9 @@ Choices I made that the owner has not confirmed or rejected:
    otherwise). `STORY_FINISHED = false` shows "to be continued" after chapter 7. Next is
    chapter 8 (Solenne, Aurelie), then 9 (Galewatch, Kestrel); see the lists in docs/story.md.
    Chapters 5-7 and the side chapter were balanced by bot runs only and need a human play-test.
-   **World map:** chapters 6 onward still show the Highmoor to Caer Valen route; Saltmere, the
-   archive and Deepforge need places of their own in `src/components/WorldMap.tsx`.
+   **World map:** `ROUTES` in `src/components/WorldMap.tsx` needs one entry per chapter, in
+   order (`npm test` checks this). Places after Highmoor stay hidden until the march reaches
+   them, and the archive never shows if the side chapter was missed.
 4. **Pirates / a sea move type** were mentioned as a future unit; nothing is built.
 5. **Art overrides:** the Dark Dragon and the weapon icons cannot be replaced by image files yet.
 6. **Not checked in play:** a few frames from the art fixes in `f3e1fad` were not looked at

@@ -20,6 +20,7 @@ import { defaultEnemy, exportChallenge, newChallenge, parseChallenge, playerUnit
 import { addRecruits, enterCamp, linesFor, mergeBattle, newCampaign, nextChapter, romanceFull } from '../src/game/campaign';
 import { gainExp } from '../src/game/progression';
 import type { BattleState, Campaign } from '../src/game/types';
+import { PLACES, ROUTES } from '../src/components/WorldMap';
 
 let errors = 0;
 const fail = (m: string) => { errors++; console.log('ERROR', m); };
@@ -505,6 +506,13 @@ if (!SUPPORTS.some(p => p.romance && pairKey(p.a, p.b) === pairKey('kael', 'aure
   while (o === 'ongoing' && s.turn <= 30) { s = playerTurn(s); o = outcome(s); if (o !== 'ongoing') break; s = enemyTurn(s); o = outcome(s); }
   console.log(`challenge auto-play: ${o} on turn ${s.turn}`);
 }
+
+// World map: one march per chapter, each starting where the road's drawing starts.
+if (ROUTES.length !== CHAPTERS.length) fail(`world map has ${ROUTES.length} routes for ${CHAPTERS.length} chapters`);
+ROUTES.forEach((r, i) => {
+  const a = PLACES[r.from], b = PLACES[r.to];
+  if (!r.d.startsWith(`M${a.x} ${a.y} `) || !r.d.endsWith(` ${b.x} ${b.y}`)) fail(`world map route ${i} does not run from ${a.name} to ${b.name}`);
+});
 
 const results: string[] = [];
 for (let i = 0; i < 40; i++) results.push(runCampaign());

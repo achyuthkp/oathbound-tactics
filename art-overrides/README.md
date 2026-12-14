@@ -72,6 +72,9 @@ grid, so paint the places there:
 | Whispering Wood | 700 | 318 |
 | Highmoor | 868 | 168 |
 | Caer Valen | 1040 | 338 |
+| Saltmere (from chapter 6) | 1100 | 478 |
+| The Drowned Archive (side chapter only) | 1128 | 572 |
+| Deepforge (from chapter 7) | 992 | 190 |
 
 `art/world-map.svg` shows the roads the route follows.
 
