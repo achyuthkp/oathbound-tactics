@@ -155,8 +155,20 @@ Choices I made that the owner has not confirmed or rejected:
 7. **Play-testing.** Chapters 5 to 11 were played by an automated tester in a browser, not by a
    person; chapter 12 has only been opened as far as the Formation step. The chapter 11 fixes
    (sleeping garrison, weaker Brakk) and all of chapter 12 are covered by `npm test` rule checks
-   only. A third automated pass, on the chapter 11 fixes, was still running when this was written.
-8. **Known issues left from the play-tests** (not fixed): a key is lost when the victor's pack is
+   only. A third automated pass confirmed the chapter 11 fixes on screen at `d604e6e` (sleepers
+   stay asleep, wake within four tiles, the alarm, Brakk's numbers, the retreat and forecast fixes,
+   the seize and Aurelie's return). The four small fixes made after that pass (any blow at an enemy
+   wakes sleepers within four tiles, so attacking Brakk now wakes part of the hall; dragonkin use
+   their own breath range to decide when to transform; the banner ribbon is centred and its
+   subtitle wraps; the Victory banner no longer repeats the objective) are **not** seen on screen.
+   **Chapter 11 is too easy on the direct line.** The tester walked the whole army through the
+   courtyard gap into the hall by turn 2 with no fight, killed Brakk in one phase (a rapier crit)
+   and seized on turn 5; the alarm and both waves never mattered. Ideas, none built: make the
+   cell door need a key kept in a side room; wake sleepers when a unit ends its turn beside them;
+   more of the hall inside four tiles of Brakk. The owner has not been asked which.
+   **Transformed dragonkin swing battles.** In human form they cannot counter and die for free;
+   transformed, two of them killed a 39-HP fighter in one phase. Nothing tells the player this.
+8. **Known issues left from the play-tests** (not fixed): the alarm in chapters 11 and 12 is only a log line (the log is in the closed Details drawer), and nothing on a unit shows that it is asleep, so the player cannot tell asleep from guard from awake; a key is lost when the victor's pack is
    full (documented rule, but there is no warning); reinforcements waiting for room give no
    on-screen hint, and a wave can be delayed forever by leaving ten enemies alive; Esc does not
    close the pause menu; a miss is logged as "dealing 0"; flier and dragon sprites overlap the

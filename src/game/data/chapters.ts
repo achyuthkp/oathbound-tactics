@@ -904,7 +904,7 @@ export const CHAPTERS: Chapter[] = [
       { speaker: 'kael', when: 'bond:aurelie|kael', text: 'I would have marched it thirty.' },
       { speaker: 'narrator', when: 'bond:aurelie|kael', text: 'She kisses him before he can say anything else princely, and takes her time about it.' },
       { speaker: 'aurelie', when: 'bond:aurelie|kael', text: 'There. I have wanted to do that since the ford, and the cell was very dull. The rest will keep until there is a door that locks from the inside.', mood: 'happy' },
-      { speaker: 'kestrel', text: 'Are you two finished? Only there\'s an alarm bell going, and I should like to be gone before anyone counts the pay chests.', mood: 'happy' },
+      { speaker: 'kestrel', text: 'Are you two finished? Only this is still a Legion fortress, and I should like to be gone before anyone counts the pay chests.', mood: 'happy' },
       { speaker: 'lyra', when: 'bond:kael|lyra', text: 'My lord. The gate. Now, if you can spare it the attention.', mood: 'angry' },
       { speaker: 'mira', when: 'bond:kael|mira', text: 'She can walk. I checked. Twice. Shall we go?', mood: 'angry' },
       { speaker: 'sable', text: 'He has a little of her light. Enough to begin the binding, not to finish it. He will be at the seal, and he will send everything he owns to take her back.' },

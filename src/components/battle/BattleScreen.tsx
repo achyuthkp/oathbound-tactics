@@ -247,7 +247,7 @@ export function BattleScreen({ chapterIndex, campaign, custom, resume, registerS
     setMode({ kind: 'idle' });
     if (o === 'victory') {
       const reward = chapter.allyReward && alliesSaved(s) ? chapter.allyReward : null;
-      await showBanner('Victory', 'victory', 2200, reward ? `Every ally survived! +${reward.gold} gold` : chapter.objectiveText);
+      await showBanner('Victory', 'victory', 2200, reward ? `Every ally survived! +${reward.gold} gold` : undefined);
       if (alive.current) onVictory(toResult(s));
     } else {
       const ward = fallenWard(s);

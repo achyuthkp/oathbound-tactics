@@ -177,10 +177,12 @@ export function applyAttack(state: BattleState, attId: string, defId: string, we
   if (last) { att.hp = last.attHp; def.hp = last.defHp; }
   const events = noEvents();
   // Attacking a guard, or dropping any enemy beside one, raises the alarm for the nearby post.
+  // (Any blow struck at an enemy is loud enough to wake a sleeper; a guard stirs only for a guard or a death.)
   const posted = (u: Unit) => u.ai === 'guard' || u.ai === 'asleep';
-  if (def.team === 'enemy' && (posted(def) || def.hp <= 0)) {
+  if (def.team === 'enemy') {
+    const loud = posted(def) || def.hp <= 0;
     for (const ally of s.units) {
-      if (ally.team === 'enemy' && posted(ally) && ally.hp > 0 && manhattan(ally, def) <= GUARD_WAKE_RADIUS) {
+      if (ally.team === 'enemy' && (ally.ai === 'asleep' || (loud && ally.ai === 'guard')) && ally.hp > 0 && manhattan(ally, def) <= GUARD_WAKE_RADIUS) {
         ally.ai = 'aggressive';
       }
     }

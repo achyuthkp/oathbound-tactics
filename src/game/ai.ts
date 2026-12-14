@@ -140,9 +140,6 @@ function scoreAttack(s: BattleState, fc: Forecast, unit: Unit, target: Unit, at:
  *  - loot (thieves only: the class must have `steals`): goes for the nearest unopened chest and
  *    empties it, picking a door on the way if the chests are locked in, then fights like an aggressive unit. Defeating it returns what it took.
  */
-/** The longest breath (wind). */
-const BREATH_REACH = 3;
-
 export function planEnemy(s: BattleState, unit: Unit): AIPlan {
   if (unit.ai === 'asleep') return { unitId: unit.id, path: [{ x: unit.x, y: unit.y }] };
   // a green ally that is badly hurt drinks a vulnerary the army handed it
@@ -179,7 +176,7 @@ export function planEnemy(s: BattleState, unit: Unit): AIPlan {
   const reach = computeReach(s, unit);
   const dests = unit.ai === 'hold' ? [here] : destinations(s, unit, reach);
   // a dragonkin with a stone left changes shape once it could walk to within breath range of a foe (walls count)
-  if (canTransform(unit) && s.units.some(t => foes(t, unit) && t.hp > 0 && dests.some(d => manhattan(d, t) <= BREATH_REACH))) {
+  if (canTransform(unit) && s.units.some(t => foes(t, unit) && t.hp > 0 && dests.some(d => manhattan(d, t) <= Math.max(1, ...unit.weapons.map(w => wdef(w).maxRange))))) {
     return { unitId: unit.id, path: [here], transform: true };
   }
   const weapons = attackWeapons(unit);
