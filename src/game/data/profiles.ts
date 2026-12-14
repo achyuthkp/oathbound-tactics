@@ -190,6 +190,16 @@ export const PROFILES: Record<string, Profile> = {
     quote: 'Keep the wyverns high until the wind has done its work.',
     design: 'Hesk\'s silhouette in the air, but leaner and darker: the Legion\'s answer to Ilse.',
   },
+  brakk: {
+    id: 'brakk', name: 'Castellan Brakk', title: 'Castellan of Emberhold', age: '56', classId: 'knight', height: '183 cm', side: 'enemy',
+    origin: 'Thirty years a quartermaster, given Emberhold and the Legion\'s pay chests because he has never once lost a coin of either.',
+    personality: 'Careful, tired and incurious. Guards a goddess exactly as he guards a ledger.',
+    appearance: 'Grey cropped hair and stubble, Legion plate in black and ember that has been let out twice.',
+    combat: 'Stands in front of the cell in Chapter 11 with a silver lance and does not move. Hammers and magic get through his armour.',
+    likes: 'A balanced ledger, a quiet night.', dislikes: 'Payday. Surprises.',
+    quote: 'Somebody count that pay chest again.',
+    design: 'The broadest Legion silhouette, planted like a door. He is the lock on the last room.',
+  },
   druss: {
     id: 'druss', name: 'Overseer Druss', title: 'Overseer of Deepforge', age: '51', classId: 'knight', height: '178 cm', side: 'enemy',
     origin: 'A mine foreman who sold his own town to Malrec for a title. He drives Deepforge\'s miners to dig east toward the Dark Dragon\'s seal.',
@@ -299,6 +309,6 @@ export function profileFor(u: { id: string; classId: string; lookId?: string }):
 }
 
 export const ALLY_IDS = ['kael', 'lyra', 'brann', 'seren', 'mira', 'tomas', 'rei', 'ilse', 'osric', 'pip', 'sable', 'nerys', 'garrow', 'aurelie', 'kestrel'];
-export const NPC_IDS = ['gorran', 'varn', 'morwen', 'malrec', 'hesk', 'druss', 'sarne', 'kyre'];
+export const NPC_IDS = ['gorran', 'varn', 'morwen', 'malrec', 'hesk', 'druss', 'sarne', 'kyre', 'brakk'];
 /** Companions drawn and playable (sprite browser, challenge mode) but not yet met in the story; kept out of the title-screen codex to avoid spoilers. */
 export const LATER_IDS = ['vesper'];

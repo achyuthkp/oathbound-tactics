@@ -152,6 +152,8 @@ export interface Chapter {
   protect?: string[];
   /** Characters the story takes away after this chapter: they leave the roster (kept in Campaign.captive) until a later chapter recruits them again. */
   captures?: string[];
+  /** Captives this chapter's victory brings back to the roster (levelled up to the army, as with recruits). */
+  frees?: string[];
   playerStarts: Pos[];
   enemies: EnemySpawn[];
   reinforcements?: Reinforcement[];

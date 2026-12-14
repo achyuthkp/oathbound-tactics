@@ -513,6 +513,23 @@ for (const [k, t] of Object.entries(SUPPORT_CLASS)) {
   for (let i = from; i <= to; i++) if (!CHAPTERS[i].protect?.includes('aurelie')) fail(`ch${i}: Aurelie can die here, before the chapter that captures her`);
 }
 
+// ---- Emberhold: winning it brings the captive Aurelie back, levelled to the army; and its reunion has exactly one version per campaign
+{
+  const cap = CHAPTERS.findIndex(c => c.captures?.includes('aurelie')), free = CHAPTERS.findIndex(c => c.frees?.includes('aurelie'));
+  if (free <= cap) fail('emberhold: a chapter after the capture must free Aurelie');
+  else {
+    const held = { ...createPlayerUnit('aurelie'), level: 10 };
+    const c = { ...newCampaign('casual'), roster: [{ ...createPlayerUnit('kael'), level: 16 }], captive: [held] };
+    const won = mergeBattle(c, { units: c.roster, fallen: [], gold: 0, bondGains: {} } as any, free, () => 0);
+    if (won.roster.find(u => u.id === 'aurelie')?.level !== 16 || won.captive?.length) fail('emberhold: victory should return Aurelie at the army\'s level and empty the cell');
+    const k = pairKey('kael', 'aurelie');
+    const plain = linesFor(won, CHAPTERS[free].post), close = linesFor({ ...won, ranks: { [k]: 4 } }, CHAPTERS[free].post);
+    const bonded = (ls: typeof plain) => ls.filter(l => l.when === 'bond:' + k).length, unbonded = (ls: typeof plain) => ls.filter(l => l.when === '!bond:' + k).length;
+    if (!unbonded(plain) || bonded(plain) || !bonded(close) || unbonded(close)) fail('emberhold: the reunion should play one version, by the Kael and Aurelie bond');
+    if (CHAPTERS.some(ch => [...ch.pre, ...ch.post].some(l => l.when?.replace('!', '').startsWith('bond:') && !SUPPORTS.some(p => 'bond:' + pairKey(p.a, p.b) === l.when!.replace('!', ''))))) fail('scenes: a bond condition names a pair that has no bond');
+  }
+}
+
 // ---- Vesper: a Mage until chapter 7 finds her a stone; then a Dragon Sage choosing her dragon each time
 {
   const ci = CHAPTERS.findIndex(c => c.awaken?.id === 'vesper');

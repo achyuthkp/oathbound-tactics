@@ -51,7 +51,7 @@ Anything missing from that set falls back to the usual `mira` files, then to the
 
 - Companions: `kael lyra brann seren mira tomas rei pip sable osric ilse nerys garrow kestrel
   aurelie vesper`
-- Named enemies: `gorran varn morwen malrec hesk druss sarne kyre`, plus `saltguard` (the green Saltmere
+- Named enemies: `gorran varn morwen malrec hesk druss sarne kyre brakk`, plus `saltguard` (the green Saltmere
   guards; use `soldier` as the pose reference)
 - Generic enemies, by class: `soldier knight fighter brigand myrmidon archer cavalier skyknight
   wyvern thief mage manakete`
@@ -83,6 +83,7 @@ grid, so paint the places there:
 | Solenne (from chapter 8) | 830 | 596 |
 | Galewatch (from chapter 9) | 470 | 150 |
 | Harrow Ford (from chapter 10) | 400 | 292 |
+| Emberhold (from chapter 11) | 860 | 430 |
 
 `art/world-map.svg` shows the roads the route follows.
 

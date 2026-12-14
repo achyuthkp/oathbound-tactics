@@ -50,11 +50,16 @@ export function nextChapter(c: Pick<Campaign, 'flags'>, chapterIndex: number): n
 /**
  * Dialogue lines this campaign should see: the dead (Classic mode's `fallen`) say nothing, and a line with `when` needs
  * that character in the army, or that flag. Not "speaker in the roster": captives and characters yet to join still speak.
+ * `when: 'bond:a|b'` (ids in pairKey order) needs that pair at the S bond; a leading `!` turns any condition round.
  */
-export const linesFor = <T extends { when?: string; speaker?: string }>(c: Pick<Campaign, 'flags' | 'roster'> & Partial<Pick<Campaign, 'fallen'>>, lines: T[]): T[] =>
-  lines.filter(l => !(l.speaker && c.fallen?.includes(l.speaker)) && (!l.when || hasFlag(c, l.when) || c.roster.some(u => u.id === l.when)));
+export const linesFor = <T extends { when?: string; speaker?: string }>(c: Pick<Campaign, 'flags' | 'roster'> & Partial<Pick<Campaign, 'fallen' | 'ranks'>>, lines: T[]): T[] => {
+  const met = (w: string): boolean => w.startsWith('!') ? !met(w.slice(1))
+    : w.startsWith('bond:') ? (c.ranks?.[w.slice(5)] ?? 0) >= 4
+    : hasFlag(c, w) || c.roster.some(u => u.id === w);
+  return lines.filter(l => !(l.speaker && c.fallen?.includes(l.speaker)) && (!l.when || met(l.when)));
+};
 
-export function mergeBattle(c: Campaign, r: BattleResult, chapterIndex: number): Campaign {
+export function mergeBattle(c: Campaign, r: BattleResult, chapterIndex: number, rng: () => number = Math.random): Campaign {
   const fallenIds = new Set(r.fallen.map(u => u.id));
   const roster: Unit[] = [];
   for (const old of c.roster) {
@@ -72,10 +77,15 @@ export function mergeBattle(c: Campaign, r: BattleResult, chapterIndex: number):
   const bonds = { ...c.bonds };
   for (const [k, v] of Object.entries(r.bondGains)) bonds[k] = (bonds[k] ?? 0) + v;
   const taken = CHAPTERS[chapterIndex].captures ?? [];
+  for (const id of CHAPTERS[chapterIndex].frees ?? []) {
+    const held = c.captive?.find(u => u.id === id);
+    if (held && !roster.some(u => u.id === id)) roster.push(caughtUp(held, roster, rng));
+  }
+  const freed = CHAPTERS[chapterIndex].frees ?? [];
   const bonus = r.alliesSaved ? CHAPTERS[chapterIndex].allyReward : undefined;
   return {
     ...c, roster: roster.filter(u => !taken.includes(u.id)), bonds,
-    captive: taken.length ? [...(c.captive ?? []), ...roster.filter(u => taken.includes(u.id))] : c.captive,
+    captive: taken.length || freed.length ? [...(c.captive ?? []).filter(u => !freed.includes(u.id)), ...roster.filter(u => taken.includes(u.id))] : c.captive,
     fallen: c.mode === 'classic' ? [...c.fallen, ...[...fallenIds]] : c.fallen,
     gold: c.gold + r.gold + CHAPTERS[chapterIndex].reward + (bonus?.gold ?? 0),
     flags: bonus && !hasFlag(c, bonus.flag) ? [...(c.flags ?? []), bonus.flag] : c.flags,
