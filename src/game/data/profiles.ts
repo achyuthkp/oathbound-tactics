@@ -170,6 +170,16 @@ export const PROFILES: Record<string, Profile> = {
     quote: 'If the sea-witch surfaces again, I want her on a chain.',
     design: 'The Legion\'s black and ember rather than Imperial red, so Malrec\'s own men read apart from the Empire\'s.',
   },
+  sarne: {
+    id: 'sarne', name: 'Inquisitor Sarne', title: 'Inquisitor of the Ashen Legion', age: '38', classId: 'mage', height: '172 cm', side: 'enemy',
+    origin: 'A court scholar who read the sealed histories for Malrec and found him the Dark Dragon. Now hunts the last light dragon for him.',
+    personality: 'Courteous, patient and entirely without pity. Treats a burning city as a line in a ledger.',
+    appearance: 'Ash-white hair worn long, a Legion robe in black and ember, violet eyes that have read too much.',
+    combat: 'Arrives on turn 3 of Chapter 8 with thunder and blizzard tomes. Strikes from two tiles; close in on her quickly.',
+    likes: 'Old books, exact words.', dislikes: 'Faith. Loose ends.',
+    quote: 'The king is patient, and light is not easy to hide.',
+    design: 'The only Legion officer in a robe: Malrec\'s mind where Hesk and Druss are his hands.',
+  },
   druss: {
     id: 'druss', name: 'Overseer Druss', title: 'Overseer of Deepforge', age: '51', classId: 'knight', height: '178 cm', side: 'enemy',
     origin: 'A mine foreman who sold his own town to Malrec for a title. He drives Deepforge\'s miners to dig east toward the Dark Dragon\'s seal.',
@@ -278,7 +288,7 @@ export function profileFor(u: { id: string; classId: string; lookId?: string }):
   return PROFILES[u.lookId ?? u.id] ?? ARCHETYPES[u.classId];
 }
 
-export const ALLY_IDS = ['kael', 'lyra', 'brann', 'seren', 'mira', 'tomas', 'rei', 'ilse', 'osric', 'pip', 'sable', 'nerys', 'garrow'];
-export const NPC_IDS = ['gorran', 'varn', 'morwen', 'malrec', 'hesk', 'druss'];
+export const ALLY_IDS = ['kael', 'lyra', 'brann', 'seren', 'mira', 'tomas', 'rei', 'ilse', 'osric', 'pip', 'sable', 'nerys', 'garrow', 'aurelie'];
+export const NPC_IDS = ['gorran', 'varn', 'morwen', 'malrec', 'hesk', 'druss', 'sarne'];
 /** Companions drawn and playable (sprite browser, challenge mode) but not yet met in the story; kept out of the title-screen codex to avoid spoilers. */
-export const LATER_IDS = ['kestrel', 'aurelie', 'vesper'];
+export const LATER_IDS = ['kestrel', 'vesper'];

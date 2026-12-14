@@ -29,7 +29,7 @@ export function TitleScreen({ canContinue, onNew, onContinue, onLoad, onChalleng
         <button className="ghost" onClick={() => setPanel('help')}>How to play</button>
         <button className="ghost" onClick={() => { window.location.hash = '#sprites'; }}>Sprites</button>
       </div>
-      <p className="title-foot">A tactical role-playing game. The first seven chapters are here; more are coming.</p>
+      <p className="title-foot">A tactical role-playing game. The first eight chapters are here; more are coming.</p>
 
       {panel === 'mode' && (
         <div className="modal-back" onClick={() => setPanel('none')}>
@@ -140,7 +140,7 @@ export function EndingScreen({ campaign, onTitle }: { campaign: Campaign; onTitl
     return (
       <div className="ending">
         <h1>To be continued</h1>
-        <p>Deepforge is free, and Malrec will come for Solenne's goddess next. The road to Solenne, and the rest of the story, is still being written.</p>
+        <p>Solenne held, and Aurelie walks a road for the first time. The way to Galewatch pass, and the rest of the story, is still being written.</p>
         <p className="hint">Your progress is kept in the autosave from the last rest area.</p>
         <button className="primary" onClick={onTitle}>Return to title</button>
       </div>

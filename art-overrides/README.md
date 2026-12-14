@@ -46,7 +46,7 @@ that element. The missing-pose rule falls back to `-idle` here too.
 
 - Companions: `kael lyra brann seren mira tomas rei pip sable osric ilse nerys garrow kestrel
   aurelie vesper`
-- Named enemies: `gorran varn morwen malrec hesk druss`, plus `saltguard` (the green Saltmere
+- Named enemies: `gorran varn morwen malrec hesk druss sarne`, plus `saltguard` (the green Saltmere
   guards; use `soldier` as the pose reference)
 - Generic enemies, by class: `soldier knight fighter brigand myrmidon archer cavalier skyknight
   wyvern thief mage manakete`
@@ -75,6 +75,7 @@ grid, so paint the places there:
 | Saltmere (from chapter 6) | 1100 | 478 |
 | The Drowned Archive (side chapter only) | 1128 | 572 |
 | Deepforge (from chapter 7) | 992 | 190 |
+| Solenne (from chapter 8) | 830 | 596 |
 
 `art/world-map.svg` shows the roads the route follows.
 

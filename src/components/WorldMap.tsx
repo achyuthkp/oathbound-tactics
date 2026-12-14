@@ -19,6 +19,7 @@ export const PLACES = {
   saltmere: { x: 1100, y: 478, name: 'Saltmere' },
   archive: { x: 1128, y: 572, name: 'The Drowned Archive' },
   deepforge: { x: 992, y: 190, name: 'Deepforge' },
+  solenne: { x: 830, y: 596, name: 'Solenne' },
 } as const;
 type PlaceId = keyof typeof PLACES;
 
@@ -32,6 +33,7 @@ export const ROUTES: { from: PlaceId; to: PlaceId; d: string }[] = [
   { from: 'caer', to: 'saltmere', d: 'M1040 338 C 1075 370, 1070 430, 1100 478' },
   { from: 'saltmere', to: 'archive', d: 'M1100 478 C 1080 520, 1100 555, 1128 572' },
   { from: 'saltmere', to: 'deepforge', d: 'M1100 478 C 980 460, 925 380, 945 300 S 980 220, 992 190' },
+  { from: 'deepforge', to: 'solenne', d: 'M992 190 C 930 260, 905 380, 885 450 S 850 560, 830 596' },
 ];
 
 /** Always on the map. The later places appear once the march has reached them. */
@@ -135,6 +137,15 @@ export const MapArt = memo(function MapArt({ cleared, routeD, routeRef, routes =
         <path d="M-26 10 Q-28 -16 -6 -22 Q18 -26 26 10 Z" fill="#a8a08c" stroke={INK} strokeWidth="1.5" />
         <path d="M-10 10 v-10 q10 -12 20 0 v10 Z" fill={INK} />
         <path d="M-22 12 q6 -4 12 0 t12 0 t12 0 t10 0" stroke="#5a7a84" strokeWidth="1.6" fill="none" />
+      </g>}
+      {/* Solenne: the white temple and its gold dome */}
+      {shown.has('solenne') && <g transform={`translate(${PLACES.solenne.x} ${PLACES.solenne.y})`}>
+        <path d="M-30 10 H30 V4 H-30 Z" fill="#e2d6ba" stroke={INK} strokeWidth="1.4" />
+        <rect x="-24" y="-12" width="48" height="16" fill="#f6f1e4" stroke={INK} strokeWidth="1.5" />
+        <path d="M-16 4 v-14 M-8 4 v-14 M8 4 v-14 M16 4 v-14" stroke={INK} strokeWidth="1.2" />
+        <path d="M-14 -12 Q-14 -32 0 -34 Q14 -32 14 -12 Z" fill="#e2b23c" stroke={INK} strokeWidth="1.5" />
+        <path d="M0 -34 v-9" stroke={INK} strokeWidth="1.5" /><circle cy="-45" r="2.5" fill="#e2b23c" stroke={INK} strokeWidth="1" />
+        <path d="M-4 4 v-8 q4 -5 8 0 v8 Z" fill={INK} />
       </g>}
       {/* Deepforge: a timbered mine mouth */}
       {shown.has('deepforge') && <g transform={`translate(${PLACES.deepforge.x} ${PLACES.deepforge.y})`}>

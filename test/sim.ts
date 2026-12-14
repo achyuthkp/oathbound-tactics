@@ -417,6 +417,20 @@ if (!SUPPORTS.some(p => p.romance && pairKey(p.a, p.b) === pairKey('kael', 'aure
   }
 }
 
+// ---- Solenne: Aurelie joins, is on the field, and the battle is lost if she falls
+{
+  const ci = CHAPTERS.findIndex(c => c.protect?.includes('aurelie'));
+  if (ci < 0) fail('solenne: no chapter protects Aurelie');
+  else {
+    const c = addRecruits({ ...newCampaign('casual'), roster: [createPlayerUnit('kael'), createPlayerUnit('lyra')] }, ci);
+    const s = createBattle(ci, c.roster, {});
+    if (!s.units.some(u => u.id === 'aurelie' && u.team === 'player')) fail('solenne: Aurelie should be deployed');
+    if (outcome(s) !== 'ongoing') fail('solenne: the battle should start undecided');
+    if (outcome({ ...s, units: s.units.filter(u => u.id !== 'aurelie') }) !== 'defeat') fail('solenne: losing Aurelie should lose the battle');
+    if (outcome({ ...s, turn: 9 }) !== 'victory') fail('solenne: outlasting turn 8 should win');
+  }
+}
+
 // ---- Vesper: a Mage until chapter 7 finds her a stone; then a Dragon Sage choosing her dragon each time
 {
   const ci = CHAPTERS.findIndex(c => c.awaken?.id === 'vesper');

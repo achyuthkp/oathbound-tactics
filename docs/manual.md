@@ -1,7 +1,7 @@
 # Player manual
 
 *Oathbound: Ashes of Aldmere* is a grid-based tactical JRPG built with React and TypeScript.
-You lead a small band through seven chapters (and a side chapter you can miss), fight on tile maps, make camp between battles, and
+You lead a small band through eight chapters (and a side chapter you can miss), fight on tile maps, make camp between battles, and
 build bonds that can become romances. This manual covers how to play, the battle rules, saving,
 and the optional screens. For development, see [contributing.md](contributing.md); for fixes
 and workarounds, see [troubleshooting.md](troubleshooting.md) and
@@ -201,6 +201,7 @@ A map only has houses where the story has people living there:
 | 5 The Ashen Throne | the burned capital: ruins | 1 still standing |
 | 6 Saltmere | a fishing port; marines land for the houses | 3, and raiders come for them |
 | 7 Deepforge | a mining town under the mountains | 2 |
+| 8 Solenne | the temple city, under attack from three sides | 2 |
 
 Saltmere has a hidden road. Three of the town's guards fight beside you there, in green. Keep all
 three alive and the harbour pays you 3,000 gold, and a side chapter opens between Saltmere and
@@ -316,8 +317,9 @@ Breath) and **dark**.
 
 In human form each shows small wings, a tail and cheek scales in its element's colours. Sable and
 the bound dragonkin of chapter 5 are fire dragons; Saltmere (chapter 6) has water dragonkin and
-Deepforge (chapter 7) earth dragonkin. Wind, light and dark are drawn and have their breath weapons
-defined but are not placed on a map yet.
+Deepforge (chapter 7) earth dragonkin. Aurelie, who joins in Solenne (chapter 8), is the only light
+dragon. Wind and dark are drawn and have their breath weapons defined but are not placed on a map
+yet.
 
 ### The Dark Dragon
 
@@ -364,7 +366,8 @@ field.
 
 ### Defeat
 
-If Kael falls, the battle is lost and you can retry the chapter. In Classic mode other fallen
+If Kael falls, the battle is lost and you can retry the chapter. A few battles name someone
+else who must also survive (Aurelie in Solenne); the objective says so. In Classic mode other fallen
 allies are gone for good; in Casual they return after the battle.
 
 ## Challenge mode and the map builder

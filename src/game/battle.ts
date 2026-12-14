@@ -108,10 +108,15 @@ export const alliesSaved = (s: BattleState): boolean => {
 
 export type Outcome = 'ongoing' | 'victory' | 'defeat';
 
+/** The id of a unit this chapter says must survive (`protect`) that is no longer on the field. */
+export const fallenWard = (s: BattleState): string | undefined =>
+  (chapterOf(s).protect ?? []).find(id => !s.units.some(u => u.id === id && u.team === 'player'));
+
 export function outcome(s: BattleState): Outcome {
   const players = s.units.filter(u => u.team === 'player');
   const ch = chapterOf(s);
   if (ch.loseRule === 'all' ? players.length === 0 : !players.some(u => u.isLord)) return 'defeat';
+  if (fallenWard(s)) return 'defeat';
   const enemies = s.units.filter(u => u.team === 'enemy');
   const pending = (ch.reinforcements ?? []).some(r => r.turn > s.turn);
   switch (ch.objective.type) {

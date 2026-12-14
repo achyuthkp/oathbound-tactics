@@ -5,7 +5,9 @@ import {
   applyAttack, applyHeal, applyPotion, applySeize, applyBurn, applyOpen, applySteal, applyTransform, applyVisit, canTransform, locksNear, openTools, applyTrade, tradeAllowed, alliesSaved, tradePartners, type TradeItem, houseAt, stealOptions, type StealOption, attackableTargets, bestWeaponFor, createBattle,
   endEnemyPhase, endPlayerPhase, healAmount, healTargets, markDone, outcome, toResult,
   type BattleEvents, type BattleResult,
+  fallenWard,
 } from '../../game/battle';
+import { CHARACTERS } from '../../game/data/characters';
 import { canAttackAt, counterWeapon, forecast } from '../../game/combat';
 import { TERRAIN } from '../../game/data/terrain';
 import {
@@ -247,7 +249,8 @@ export function BattleScreen({ chapterIndex, campaign, custom, resume, registerS
       await showBanner('Victory', 'victory', 2200, reward ? `Every ally survived! +${reward.gold} gold` : chapter.objectiveText);
       if (alive.current) onVictory(toResult(s));
     } else {
-      await showBanner('Defeat', 'defeat', 2200, 'Kael has fallen. The oath is broken.');
+      const ward = fallenWard(s);
+      await showBanner('Defeat', 'defeat', 2200, ward && s.units.some(u => u.isLord) ? (CHARACTERS[ward]?.name ?? 'Your ward') + ' has fallen. The battle is lost.' : 'Kael has fallen. The oath is broken.');
       if (alive.current) onDefeat();
     }
     return true;

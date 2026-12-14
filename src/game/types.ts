@@ -148,6 +148,8 @@ export interface Chapter {
   map: string[];
   objective: Objective;
   objectiveText: string;
+  /** Player units whose fall loses the battle, on top of the Lord (a story character the plot still needs). */
+  protect?: string[];
   playerStarts: Pos[];
   enemies: EnemySpawn[];
   reinforcements?: Reinforcement[];
