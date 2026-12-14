@@ -363,8 +363,8 @@ post. Holders such as bosses never leave their tile.
 
 ### Limits
 
-Each side fields at most 10 units. Reinforcements stop spawning once the enemy has 10 on the
-field.
+Each side fields at most 10 units. Reinforcements wait once the enemy has 10 on the
+field, and arrive as soon as there is room.
 
 ### Defeat
 

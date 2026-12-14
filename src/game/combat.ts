@@ -2,7 +2,7 @@ import { TERRAIN } from './data/terrain';
 import { pairKey } from './data/supports';
 import { manhattan } from './pathfinding';
 import type { BattleState, Pos, Unit, WeaponDef, WeaponType } from './types';
-import { classOf, canWield, isFlying, wdef } from './units';
+import { attackWeapons, classOf, isFlying, wdef } from './units';
 
 export type RNG = () => number;
 
@@ -64,10 +64,10 @@ export function attackSpeed(u: Unit, w?: WeaponDef): number {
 }
 
 export function canAttackAt(u: Unit, idx: number, dist: number): boolean {
-  const w = u.weapons[idx];
-  if (!w || !canWield(u, w)) return false;
-  const d = wdef(w);
-  return d.type !== 'staff' && dist >= d.minRange && dist <= d.maxRange;
+  // attackWeapons holds the rules for what may strike at all (wieldable, not a staff, breath only in dragon form)
+  if (!attackWeapons(u).includes(idx)) return false;
+  const d = wdef(u.weapons[idx]);
+  return dist >= d.minRange && dist <= d.maxRange;
 }
 
 /** The weapon a defender counters with: equipped if it reaches, otherwise any that does. */

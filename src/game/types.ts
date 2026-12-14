@@ -222,6 +222,8 @@ export interface BattleState {
   log: string[];
   seized: boolean;
   enemyCounter: number;
+  /** Reinforcements whose turn has come but who had no room (the 10-unit cap, or no free tile): they arrive as soon as there is. */
+  waiting?: EnemySpawn[];
   /** Houses already visited, as "x,y". */
   visited?: string[];
   /** Chests already opened, as "x,y". */

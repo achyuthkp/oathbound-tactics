@@ -121,11 +121,11 @@ export function PrepScreen({ chapter, roster, onStart }: { chapter: Chapter; ros
   );
 }
 
-export function GameOverScreen({ onRetry, onLoad, onTitle }: { onRetry: () => void; onLoad: () => void; onTitle: () => void }) {
+export function GameOverScreen({ who, onRetry, onLoad, onTitle }: { who?: string; onRetry: () => void; onLoad: () => void; onTitle: () => void }) {
   return (
     <div className="gameover">
       <h1>The oath is broken</h1>
-      <p>Kael has fallen, and with him the last hope of Aldmere.</p>
+      <p>{who ? `${who} has fallen, and the battle is lost.` : 'Kael has fallen, and with him the last hope of Aldmere.'}</p>
       <div className="title-menu">
         <button className="primary" onClick={onRetry}>Retry the chapter</button>
         <button onClick={onLoad}>Load a save</button>
@@ -141,7 +141,7 @@ export function EndingScreen({ campaign, onTitle }: { campaign: Campaign; onTitl
       <div className="ending">
         <h1>To be continued</h1>
         <p>Malrec has taken Aurelie, and the army is marching on Emberhold to bring her back. The rest of the story is still being written.</p>
-        <p className="hint">Your progress is kept in the autosave from the last rest area.</p>
+        <p className="hint">Your progress is saved. Continue from the rest area: you can train, shop and bond there, and march on when the next chapters arrive.</p>
         <button className="primary" onClick={onTitle}>Return to title</button>
       </div>
     );

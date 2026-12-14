@@ -220,7 +220,7 @@ export function CampScreen({ campaign: c, onChange, onMarch, onOpenSaveMenu, onT
       <header className="camp-bar">
         <div className="cb-title">
           <h1>Rest area</h1>
-          <p>Next: Chapter {next.number}, {next.title}</p>
+          <p>{next ? `Next: Chapter ${next.number}, ${next.title}` : 'The road ahead is still being written'}</p>
         </div>
         <div className="camp-res">
           <div className="gold" title="Gold">{c.gold.toLocaleString()} <span>gold</span></div>
@@ -263,12 +263,12 @@ export function CampScreen({ campaign: c, onChange, onMarch, onOpenSaveMenu, onT
 
       {panel === 'war' && (
         <Sheet title="War table" onClose={() => setPanel(null)}>
-          <h3 className="war-title">Chapter {next.number}: {next.title}</h3>
-          <p className="camp-intro">Objective: {next.objectiveText}.{c.ap > 0 ? ` You still have ${apLine.replace(' tonight', '')}.` : ''}{hurt.length > 0 ? ` ${listNames(hurt.map(u => u.name))} ${hurt.length === 1 ? 'is' : 'are'} badly hurt.` : ''}</p>
+          <h3 className="war-title">{next ? `Chapter ${next.number}: ${next.title}` : 'To be continued'}</h3>
+          <p className="camp-intro">{next ? `Objective: ${next.objectiveText}.` : 'The next chapter is not in this version yet. Your army waits here.'}{c.ap > 0 ? ` You still have ${apLine.replace(' tonight', '')}.` : ''}{hurt.length > 0 ? ` ${listNames(hurt.map(u => u.name))} ${hurt.length === 1 ? 'is' : 'are'} badly hurt.` : ''}</p>
           <div className="sheet-actions">
             <button className="ghost" onClick={() => { setPanel(null); onOpenSaveMenu('save'); }}>Save game</button>
             <button className="ghost" onClick={onTitle}>Title screen</button>
-            <button className="march" onClick={onMarch}>March to {next.title}</button>
+            {next && <button className="march" onClick={onMarch}>March to {next.title}</button>}
           </div>
         </Sheet>
       )}

@@ -120,7 +120,7 @@ export function outcome(s: BattleState): Outcome {
   if (ch.loseRule === 'all' ? players.length === 0 : !players.some(u => u.isLord)) return 'defeat';
   if (fallenWard(s)) return 'defeat';
   const enemies = s.units.filter(u => u.team === 'enemy');
-  const pending = (ch.reinforcements ?? []).some(r => r.turn > s.turn);
+  const pending = (ch.reinforcements ?? []).some(r => r.turn > s.turn) || !!s.waiting?.length;
   switch (ch.objective.type) {
     case 'rout': return enemies.length === 0 ? 'victory' : 'ongoing';
     case 'boss': return enemies.some(u => u.isBoss) ? 'ongoing' : 'victory';
@@ -542,17 +542,18 @@ export function endEnemyPhase(state: BattleState): { state: BattleState; heals: 
   const heals = terrainHeal(s, 'player');
   const spawned: string[] = [];
   const ch = chapterOf(s);
-  for (const r of ch.reinforcements ?? []) {
-    if (r.turn !== s.turn) continue;
-    for (const sp of r.units) {
-      if (s.units.filter(u => u.team === 'enemy').length >= MAX_UNITS_PER_SIDE) break;
-      const u = makeEnemy(sp, `e${++s.enemyCounter}`);
-      const tile = spawnTile(s, u);
-      if (!tile) continue;
-      u.x = tile.x; u.y = tile.y;
-      s.units.push(u);
-      spawned.push(u.id);
-    }
+  // this turn's wave joins anyone still waiting from earlier ones; whoever finds no room keeps waiting
+  const due = [...(s.waiting ?? []), ...(ch.reinforcements ?? []).filter(r => r.turn === s.turn).flatMap(r => r.units)];
+  s.waiting = [];
+  for (const sp of due) {
+    const full = s.units.filter(u => u.team === 'enemy').length >= MAX_UNITS_PER_SIDE;
+    const u = makeEnemy(sp, `e${s.enemyCounter + 1}`);
+    const tile = full ? null : spawnTile(s, u);
+    if (!tile) { s.waiting.push(sp); continue; }
+    s.enemyCounter += 1;
+    u.x = tile.x; u.y = tile.y;
+    s.units.push(u);
+    spawned.push(u.id);
   }
   if (spawned.length) log(s, `Enemy reinforcements have arrived! (${spawned.length})`);
   return { state: s, heals, spawned };

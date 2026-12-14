@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { CHAPTERS } from './game/data/chapters';
+import { CHAPTERS, STORY_FINISHED } from './game/data/chapters';
 import type { BattleResult } from './game/battle';
 import { addRecruits, enterCamp, linesFor, mergeBattle, newCampaign, nextChapter } from './game/campaign';
 import { latestSave, readSave, slotLabel, writeSave, type SaveData, type SlotId } from './game/saves';
@@ -22,7 +22,7 @@ type Screen =
   | { kind: 'prep'; chapterIndex: number }
   | { kind: 'battle'; chapterIndex: number; attempt: number; resume?: BattleState }
   | { kind: 'camp' }
-  | { kind: 'gameover'; chapterIndex: number }
+  | { kind: 'gameover'; chapterIndex: number; who?: string }
   | { kind: 'ending' }
   | { kind: 'challenges' }
   | { kind: 'builder'; map: ChallengeMap }
@@ -78,11 +78,12 @@ export default function App() {
   const afterPost = (chapterIndex: number) => {
     if (!campaign) return;
     const next = nextChapter(campaign, chapterIndex);
-    if (next >= CHAPTERS.length) { setScreen({ kind: 'ending' }); return; }
+    if (next >= CHAPTERS.length && STORY_FINISHED) { setScreen({ kind: 'ending' }); return; }
     const c = enterCamp(campaign, next);
     setCampaign(c);
     writeSave('auto', 'camp', c);
-    setScreen({ kind: 'camp' });
+    // no next chapter built yet: the save waits at the rest area, and marches on when a later version adds it
+    setScreen({ kind: next >= CHAPTERS.length ? 'ending' : 'camp' });
   };
 
   const playChallenge = (map: ChallengeMap) => {
@@ -220,7 +221,7 @@ export default function App() {
           registerSave={registerSave}
           onOpenSaveMenu={setMenu}
           onVictory={r => onVictory(screen.chapterIndex, r)}
-          onDefeat={() => setScreen({ kind: 'gameover', chapterIndex: screen.chapterIndex })}
+          onDefeat={who => setScreen({ kind: 'gameover', chapterIndex: screen.chapterIndex, who })}
           onQuit={() => setScreen({ kind: 'title' })}
         />
       ) : null;
@@ -238,7 +239,7 @@ export default function App() {
       ) : null;
       break;
     case 'gameover':
-      body = <GameOverScreen onRetry={() => retry(screen.chapterIndex)} onLoad={() => setMenu('load')} onTitle={() => setScreen({ kind: 'title' })} />;
+      body = <GameOverScreen who={screen.who} onRetry={() => retry(screen.chapterIndex)} onLoad={() => setMenu('load')} onTitle={() => setScreen({ kind: 'title' })} />;
       break;
     case 'ending':
       body = campaign ? <EndingScreen campaign={campaign} onTitle={() => setScreen({ kind: 'title' })} /> : null;

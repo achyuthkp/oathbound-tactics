@@ -12,7 +12,7 @@ import { PROFILES } from '../src/game/data/profiles';
 import { SUPPORTS, SUPPORT_CLASS, SUPPORT_GIFTS, pairKey } from '../src/game/data/supports';
 import { bondBonus } from '../src/game/combat';
 import { planEnemy } from '../src/game/ai';
-import { forecast } from '../src/game/combat';
+import { counterWeapon, forecast } from '../src/game/combat';
 import { manhattan } from '../src/game/pathfinding';
 import { defaultLineup, deploySlots, alliesSaved, applyTrade, attackableTargets, applyAttack, applyBurn, applyHeal, applyOpen, applyTransform, createBattle, endEnemyPhase, endPlayerPhase, applySteal, healTargets, markDone, outcome, parseMap, shutDoors, stealOptions, toResult } from '../src/game/battle';
 import { attackWeapons, makeEnemy, shiftToHuman } from '../src/game/units';
@@ -472,6 +472,25 @@ for (const [k, t] of Object.entries(SUPPORT_CLASS)) {
   if (!CLASSES[t.classId]) fail(`bond class change ${k}: unknown class ${t.classId}`);
   else if (createPlayerUnit(t.unitId).weapons.some(w => !CLASSES[t.classId].weapons.includes(WEAPONS[w.defId].type))) fail(`bond class change ${k}: ${t.unitId} could no longer use what she carries`);
   if (!SUPPORT_GIFTS[k] || !CLASSES[t.classId].weapons.includes(WEAPONS[SUPPORT_GIFTS[k].weaponId].type)) fail(`bond class change ${k}: should come with a weapon the new class can use`);
+}
+
+// ---- playtest fixes: late waves wait for room, and nobody breathes in human form (not even to counter)
+{
+  const ci = CHAPTERS.findIndex(c => c.protect?.includes('aurelie'));
+  const c = addRecruits({ ...newCampaign('casual'), roster: [createPlayerUnit('kael'), createPlayerUnit('lyra')] }, ci);
+  let s = createBattle(ci, c.roster, {});
+  const wave = CHAPTERS[ci].reinforcements![0];
+  const filler = s.units.find(u => u.team === 'enemy')!;
+  // fill the enemy side to the cap, one turn before the first wave
+  s = { ...s, turn: wave.turn - 1, units: [...s.units, ...Array.from({ length: 10 }, (_, i) => ({ ...filler, id: 'pad' + i, x: 0, y: i }))].filter((u, i, all) => u.team !== 'enemy' || all.filter(x => x.team === 'enemy').indexOf(u) < 10) };
+  const held = endEnemyPhase(s);
+  if (held.spawned.length || held.state.waiting?.length !== wave.units.length) fail('reinforcements: a wave with no room should wait, not vanish');
+  if (outcome({ ...held.state, turn: 99 }) === 'victory' && CHAPTERS[ci].objective.type !== 'survive') fail('reinforcements: waiting units should count as pending');
+  const freed = endEnemyPhase({ ...held.state, units: held.state.units.filter(u => u.team !== 'enemy') });
+  if (freed.spawned.length !== wave.units.length || freed.state.waiting?.length) fail('reinforcements: the waiting wave should arrive once there is room');
+  const au = createPlayerUnit('aurelie');
+  if (counterWeapon(au, 1) !== null) fail('dragonkin: no breath counter in human form');
+  if (counterWeapon({ ...au, dragon: 3 } as any, 1) === null) fail('dragonkin: a dragon should counter with breath');
 }
 
 // ---- Vesper: a Mage until chapter 7 finds her a stone; then a Dragon Sage choosing her dragon each time

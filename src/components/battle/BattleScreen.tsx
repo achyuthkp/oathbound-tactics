@@ -57,7 +57,8 @@ interface Props {
   registerSave: (fn: SaveSource | null) => void;
   onOpenSaveMenu: (mode: 'save' | 'load') => void;
   onVictory: (r: BattleResult) => void;
-  onDefeat: () => void;
+  /** `who`: the protected character whose fall lost it, when it was not Kael. */
+  onDefeat: (who?: string) => void;
   onQuit: () => void;
 }
 
@@ -251,7 +252,7 @@ export function BattleScreen({ chapterIndex, campaign, custom, resume, registerS
     } else {
       const ward = fallenWard(s);
       await showBanner('Defeat', 'defeat', 2200, ward && s.units.some(u => u.isLord) ? (CHARACTERS[ward]?.name ?? 'Your ward') + ' has fallen. The battle is lost.' : 'Kael has fallen. The oath is broken.');
-      if (alive.current) onDefeat();
+      if (alive.current) onDefeat(ward && s.units.some(u => u.isLord) ? CHARACTERS[ward]?.name : undefined);
     }
     return true;
   }
@@ -357,7 +358,7 @@ export function BattleScreen({ chapterIndex, campaign, custom, resume, registerS
     if (await checkEnd()) return;
     const obj = chapter.objective;
     const sub = obj.type === 'survive' ? `Turn ${r2.state.turn} of ${obj.turns}` : `Turn ${r2.state.turn}`;
-    if (r2.spawned.length) await showBanner('Reinforcements', 'enemy', 1100, `${r2.spawned.length} enemies arrive`);
+    if (r2.spawned.length) await showBanner('Reinforcements', 'enemy', 1100, r2.spawned.length === 1 ? '1 enemy arrives' : `${r2.spawned.length} enemies arrive`);
     await showBanner('Player phase', 'player', 950, sub);
     for (const h of r2.heals) { const u = find(h.unitId); if (u) addFloat(u, `+${h.amount}`, 'heal'); }
     setBusy(false);

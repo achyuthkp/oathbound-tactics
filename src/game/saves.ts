@@ -38,7 +38,7 @@ export function summarize(where: 'camp' | 'battle', c: Campaign, b?: BattleState
     return `Chapter ${ch.number}, ${ch.title}: turn ${b.turn} of battle`;
   }
   const ch = chapterAt(c.chapterIndex);
-  return `Rest area before chapter ${ch.number}, ${ch.title}`;
+  return `Rest area ${c.chapterIndex >= CHAPTERS.length ? 'after' : 'before'} chapter ${ch.number}, ${ch.title}`;
 }
 
 function migrateLegacy() {
