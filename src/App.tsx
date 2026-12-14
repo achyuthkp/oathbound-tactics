@@ -189,6 +189,7 @@ export default function App() {
           heading={pre ? (ch.requires ? 'Side chapter' : `Chapter ${ch.number}`) : undefined}
           subheading={pre ? ch.title : undefined}
           backdrop={ch.backdrop}
+          roster={campaign?.roster}
           onDone={() => (pre ? toBattle(screen.chapterIndex) : afterPost(screen.chapterIndex))}
         />
       );

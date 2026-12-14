@@ -7,7 +7,7 @@ import { CHAPTERS } from '../src/game/data/chapters';
 import { TERRAIN, type TerrainDef } from '../src/game/data/terrain';
 import { CLASSES } from '../src/game/data/classes';
 import { WEAPONS } from '../src/game/data/weapons';
-import { PLAYER_TEMPLATES, buildFor, createPlayerUnit, elementOf } from '../src/game/data/characters';
+import { PLAYER_TEMPLATES, buildFor, createPlayerUnit, elementOf, lookById, lookFor } from '../src/game/data/characters';
 import { PROFILES } from '../src/game/data/profiles';
 import { SUPPORTS, SUPPORT_CLASS, SUPPORT_GIFTS, pairKey } from '../src/game/data/supports';
 import { bondBonus } from '../src/game/combat';
@@ -459,7 +459,7 @@ if (!SUPPORTS.some(p => p.romance && pairKey(p.a, p.b) === pairKey('kael', 'aure
     const back = addRecruits(after, CHAPTERS.findIndex(c => c.recruits?.includes('aurelie')));
     if (back.roster.find(u => u.id === 'aurelie')?.level !== 15 || back.captive?.length) fail('nightfall: recruiting her again should bring the same Aurelie back');
     // the army moved on while she was held: she comes back at its average level, with the stats to match
-    const ahead = addRecruits({ ...after, roster: [{ ...createPlayerUnit('kael'), level: 18 }, { ...createPlayerUnit('lyra'), level: 20 }] }, CHAPTERS.findIndex(c => c.recruits?.includes('aurelie')));
+    const ahead = addRecruits({ ...after, roster: [{ ...createPlayerUnit('kael'), level: 18 }, { ...createPlayerUnit('lyra'), level: 20 }] }, CHAPTERS.findIndex(c => c.recruits?.includes('aurelie')), () => 0);
     const au2 = ahead.roster.find(u => u.id === 'aurelie')!;
     if (au2.level !== 19 || au2.stats.hp <= au.stats.hp) fail('nightfall: Aurelie should come back levelled up to the army');
   }
@@ -491,6 +491,26 @@ for (const [k, t] of Object.entries(SUPPORT_CLASS)) {
   const au = createPlayerUnit('aurelie');
   if (counterWeapon(au, 1) !== null) fail('dragonkin: no breath counter in human form');
   if (counterWeapon({ ...au, dragon: 3 } as any, 1) === null) fail('dragonkin: a dragon should counter with breath');
+}
+
+// ---- The dead say nothing: a fallen speaker's lines are dropped, but a captive (not fallen, not in the roster) still speaks
+{
+  const ci = CHAPTERS.findIndex(c => c.captures?.includes('aurelie'));
+  const c = { ...newCampaign('classic'), roster: [createPlayerUnit('kael'), createPlayerUnit('tomas')], fallen: ['sable'], captive: [createPlayerUnit('aurelie')] };
+  const said = (who: string) => CHAPTERS[ci].post.some(l => l.speaker === who);
+  const kept = (who: string) => linesFor(c, CHAPTERS[ci].post).some(l => l.speaker === who);
+  if (!said('sable') || !said('tomas') || !said('aurelie')) fail('fallen: the chapter that captures Aurelie should have closing lines for Sable, Tomas and Aurelie');
+  if (kept('sable')) fail('fallen: a fallen character must not speak');
+  if (!kept('tomas')) fail('fallen: a living character must keep his lines');
+  if (!kept('aurelie')) fail('fallen: Aurelie, captive and out of the roster, must still speak in the scene that takes her');
+  if (linesFor(c, CHAPTERS[ci].post).some(l => l.when === 'sable')) fail('fallen: lines that answer a fallen character must go with her');
+  if (linesFor({ roster: [] }, CHAPTERS[ci].post).length === 0) fail('fallen: linesFor must work without a fallen list');
+}
+
+// ---- from the chapter Aurelie joins to the one that captures her, every chapter must keep her alive (or the capture chapter cannot be won)
+{
+  const from = CHAPTERS.findIndex(c => c.recruits?.includes('aurelie')), to = CHAPTERS.findIndex(c => c.captures?.includes('aurelie'));
+  for (let i = from; i <= to; i++) if (!CHAPTERS[i].protect?.includes('aurelie')) fail(`ch${i}: Aurelie can die here, before the chapter that captures her`);
 }
 
 // ---- Vesper: a Mage until chapter 7 finds her a stone; then a Dragon Sage choosing her dragon each time
@@ -581,6 +601,15 @@ for (const [k, t] of Object.entries(SUPPORT_CLASS)) {
   let o = outcome(s);
   while (o === 'ongoing' && s.turn <= 30) { s = playerTurn(s); o = outcome(s); if (o !== 'ongoing') break; s = enemyTurn(s); o = outcome(s); }
   console.log(`challenge auto-play: ${o} on turn ${s.turn}`);
+}
+
+// Mira's hood comes off with her vow (SUPPORT_CLASS makes her a healer); nobody else's look follows their class
+{
+  const mira = createPlayerUnit('mira'), lay = { ...mira, classId: 'healer' }, kael = createPlayerUnit('kael');
+  if (lookFor(mira).style !== 'hood' || lookById('mira').style !== 'hood') fail('look: Mira the cleric should wear her hood');
+  if (lookFor(lay).style === 'hood' || lookById('mira', [lay]).style === 'hood') fail('look: Mira the healer should not wear a hood');
+  if (lookFor(lay).hair !== lookFor(mira).hair || lookFor(lay).art !== 'mira-healer') fail('look: Mira the healer should keep her colours and be named mira-healer for art');
+  if (lookFor({ ...kael, classId: 'healer' }) !== lookFor(kael)) fail('look: a class without an override changed a look');
 }
 
 // World map: one march per chapter, each starting where the road's drawing starts.

@@ -42,6 +42,11 @@ Dragon form: `<id>-dragon-<pose>` for one character's dragon, otherwise
 `dragon-<element>-<pose>` (`fire`, `water`, `earth`, `wind`, `light`, `dark`) for every dragon of
 that element. The missing-pose rule falls back to `-idle` here too.
 
+Class variants: a companion who looks different after changing class has a second set named
+`<id>-<class>`, in `portraits/` and `models/` alike. There is one: `mira-healer`, Mira without her
+hood once she has left her order (`portraits/mira-healer-happy`, `models/mira-healer-idle`).
+Anything missing from that set falls back to the usual `mira` files, then to the drawn art.
+
 ### Ids
 
 - Companions: `kael lyra brann seren mira tomas rei pip sable osric ilse nerys garrow kestrel

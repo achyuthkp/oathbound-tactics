@@ -9,7 +9,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRef } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { CHARACTERS, ELEMENTS, buildFor, lookById, lookFor, type Element } from '../src/game/data/characters';
+import { CHARACTERS, ELEMENTS, LOOK_VARIANTS, buildFor, lookById, lookFor, type Element } from '../src/game/data/characters';
 import { TERRAIN } from '../src/game/data/terrain';
 import { TileArt } from '../src/components/tiles';
 import type { TerrainId } from '../src/game/types';
@@ -48,6 +48,16 @@ for (const id of [...ALLY_IDS, ...LATER_IDS, ...NPC_IDS, ...Object.keys(ARCHETYP
   const poses: Pose[] = ['idle', 'walk', 'talk', attackPose(weapon), 'hit', 'dodge', 'die', ...SCENARIO_POSES];
   for (const pose of poses) {
     write(`art/models/${id}-${pose}.svg`, renderToStaticMarkup(<Figure look={lookFor(u)} build={buildFor(u)} weapon={weapon} pose={pose} size={480} />));
+    count++;
+  }
+}
+// class variants: portraits/<id>-<class>-<mood> and models/<id>-<class>-<pose> (Mira without her hood)
+for (const u of LOOK_VARIANTS) {
+  const look = lookFor(u), name = `${u.id}-${u.classId}`, weapon = CLASSES[u.classId].weapons[0];
+  for (const m of moods) { write(`art/portraits/${name}-${m}.svg`, renderToStaticMarkup(<Portrait look={look} mood={m} size={400} />)); count++; }
+  write(`art/portraits/${name}-talking.svg`, renderToStaticMarkup(<Portrait look={look} talking size={400} />)); count++;
+  for (const pose of ['idle', 'walk', 'talk', attackPose(weapon), 'hit', 'dodge', 'die', ...SCENARIO_POSES] as Pose[]) {
+    write(`art/models/${name}-${pose}.svg`, renderToStaticMarkup(<Figure look={look} build={buildFor(u)} weapon={weapon} pose={pose} size={480} />));
     count++;
   }
 }

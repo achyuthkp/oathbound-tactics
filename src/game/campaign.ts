@@ -47,9 +47,12 @@ export function nextChapter(c: Pick<Campaign, 'flags'>, chapterIndex: number): n
   return n;
 }
 
-/** Dialogue lines this campaign should see: a line with `when` needs that character in the army, or that flag. */
-export const linesFor = <T extends { when?: string }>(c: Pick<Campaign, 'flags' | 'roster'>, lines: T[]): T[] =>
-  lines.filter(l => !l.when || hasFlag(c, l.when) || c.roster.some(u => u.id === l.when));
+/**
+ * Dialogue lines this campaign should see: the dead (Classic mode's `fallen`) say nothing, and a line with `when` needs
+ * that character in the army, or that flag. Not "speaker in the roster": captives and characters yet to join still speak.
+ */
+export const linesFor = <T extends { when?: string; speaker?: string }>(c: Pick<Campaign, 'flags' | 'roster'> & Partial<Pick<Campaign, 'fallen'>>, lines: T[]): T[] =>
+  lines.filter(l => !(l.speaker && c.fallen?.includes(l.speaker)) && (!l.when || hasFlag(c, l.when) || c.roster.some(u => u.id === l.when)));
 
 export function mergeBattle(c: Campaign, r: BattleResult, chapterIndex: number): Campaign {
   const fallenIds = new Set(r.fallen.map(u => u.id));

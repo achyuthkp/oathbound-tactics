@@ -1159,7 +1159,7 @@ export const Figure = memo(function Figure({ look, build, weapon, weaponId, pose
   const el = build.element ?? 'fire';
   const img = build.form === 'dragon'
     ? overrideFor(a && `${a}-dragon-${pose}`, a && `${a}-dragon-idle`, `models/dragon-${el}-${pose}`, `models/dragon-${el}-idle`)
-    : overrideFor(a && `${a}-${pose}`, a && `${a}-idle`);
+    : overrideFor(a && `${a}-${pose}`, a && `${a}-idle`, look.artBase && `models/${look.artBase}-${pose}`, look.artBase && `models/${look.artBase}-idle`);
   if (img) {
     return (
       <svg viewBox="0 0 160 170" width={size} height={(size * 170) / 160} className={`figure pose-${pose} ${facing} ${className ?? ''}`} aria-hidden="true">

@@ -161,19 +161,19 @@ export function EndingScreen({ campaign, onTitle }: { campaign: Campaign; onTitl
       <div className="ending-list">
         {lover && (
           <article className="ending-pair">
-            <div className="bond-faces">{[lover, ...rivals].map(id => <Portrait key={id} look={lookById(id)} size={64} />)}</div>
+            <div className="bond-faces">{[lover, ...rivals].map(id => <Portrait key={id} look={lookById(id, campaign.roster)} size={64} />)}</div>
             <p>{nameById(lover)} never chose between {rivals.map(nameById).join(' and ')}, and the court never stopped whispering about it. The two of them were never seated at the same table, and the royal chroniclers wisely wrote nothing down.</p>
           </article>
         )}
         {pairsShown.map(p => (
           <article key={pairKey(p.a, p.b)} className="ending-pair">
-            <div className="bond-faces"><Portrait look={lookById(p.a)} size={64} /><Portrait look={lookById(p.b)} size={64} /></div>
+            <div className="bond-faces"><Portrait look={lookById(p.a, campaign.roster)} size={64} /><Portrait look={lookById(p.b, campaign.roster)} size={64} /></div>
             <p>{p.ending}</p>
           </article>
         ))}
         {solo.map(id => (
           <article key={id}>
-            <Portrait look={lookById(id)} size={64} />
+            <Portrait look={lookById(id, campaign.roster)} size={64} />
             <p>{CHARACTER_ENDINGS[id]}</p>
           </article>
         ))}

@@ -281,7 +281,8 @@ export function Portrait({ look, size = 120, className, mood = 'neutral', talkin
   look: Look; size?: number; className?: string; mood?: Mood; talking?: boolean; still?: boolean;
 }) {
   const a = look.art && `portraits/${look.art}`;
-  const img = a && overrideFor(talking && a + '-talking', a + '-' + mood, a + '-neutral', a);
+  const b = look.artBase && `portraits/${look.artBase}`;
+  const img = a && overrideFor(talking && a + '-talking', a + '-' + mood, a + '-neutral', a, talking && b && b + '-talking', b && b + '-' + mood, b && b + '-neutral', b);
   if (img) {
     return (
       <svg className={`bust still ${className ?? ''}`} viewBox="0 0 200 240" width={size} height={size * 1.2} aria-hidden="true">

@@ -29,6 +29,8 @@ export type HairStyle = 'short' | 'long' | 'tied' | 'spiky' | 'hood' | 'helm' | 
 export interface Look {
   /** Art name for drop-in replacements (src/overrides.ts): the character id, or the class for generic enemies. */
   art?: string;
+  /** On a class variant: the character's usual art name, used when the variant has no replacement of its own. */
+  artBase?: string;
   skin: string;
   hair: string;
   style: HairStyle;
@@ -120,14 +122,20 @@ export function buildFor(u: { id: string; classId: string; lookId?: string; drag
   return b;
 }
 
-export interface CharacterInfo { name: string; title: string; look: Look; }
+export interface CharacterInfo {
+  name: string; title: string; look: Look;
+  /** What changes while the character is of this class (art name `<id>-<class>`). Read through lookFor, lookById and titleFor. */
+  byClass?: Record<string, { title?: string; look?: Partial<Look> }>;
+}
 
 export const CHARACTERS: Record<string, CharacterInfo> = {
   kael: { name: 'Kael', title: 'Heir of House Valen', look: { skin: '#eec39c', hair: '#3a281c', style: 'spiky', cloth: '#2c4f9c', accent: '#d9b44a', stubble: true, scar: true, eyes: '#3f6a9e', outfit: 'cape', cape: '#1d3570' } },
   lyra: { name: 'Lyra', title: 'Sworn Knight', look: { skin: '#f3d0b0', hair: '#c4462a', style: 'long', cloth: '#8a2d3b', accent: '#e8c46a', eyes: '#4f8a46', lashes: true, freckles: true, outfit: 'light' } },
   brann: { name: 'Brann', title: 'Sellsword', look: { skin: '#d9a47c', hair: '#5a3a22', style: 'rugged', cloth: '#5b4632', accent: '#a8763c', eyes: '#5a3a22', outfit: 'leather' } },
   seren: { name: 'Seren', title: 'Hunter of the Vale', look: { skin: '#e9c09a', hair: '#2f6b4a', style: 'tied', cloth: '#3f6b3f', accent: '#c9a45a', eyes: '#2f7a5a', lashes: true, outfit: 'hunter' } },
-  mira: { name: 'Mira', title: 'Cleric of Saint Edda', look: { skin: '#f6d9c0', hair: '#e8d39a', style: 'hood', cloth: '#ece6da', accent: '#5f86c4', eyes: '#5f86c4', lashes: true, outfit: 'robe' } },
+  mira: { name: 'Mira', title: 'Cleric of Saint Edda', look: { skin: '#f6d9c0', hair: '#e8d39a', style: 'hood', cloth: '#ece6da', accent: '#5f86c4', eyes: '#5f86c4', lashes: true, outfit: 'robe' },
+    // the S bond with Kael ends her vow (SUPPORT_CLASS in supports.ts): the hood comes off
+    byClass: { healer: { title: 'Healer, formerly of Saint Edda', look: { style: 'bun' } } } },
   tomas: { name: 'Tomas', title: 'Knight of Brenmoor', look: { skin: '#e2b591', hair: '#7a7a7a', style: 'helm', cloth: '#5e6a80', accent: '#2c4f9c', stubble: true, eyes: '#56606e', outfit: 'armor' } },
   rei: { name: 'Rei', title: 'Wandering Blade', look: { skin: '#f1d3b6', hair: '#1c1b2b', style: 'tied', cloth: '#3b2a5c', accent: '#c0c6d8', eyes: '#4a3a6a', lashes: true, outfit: 'gi' } },
   pip: { name: 'Pip', title: 'Lockpick of Dunmarch', look: { skin: '#e2b591', hair: '#6a4a2a', style: 'hood', cloth: '#3a4a3a', accent: '#c9a45a', mask: true, eyes: '#5a7a4a', outfit: 'cloak' } },
@@ -169,13 +177,26 @@ export const ENEMY_LOOKS: Record<string, Look> = {
 
 export const GENERIC_LOOK: Look = { skin: '#d8b08c', hair: '#3a2e2a', style: 'helm', cloth: '#5a2a30', accent: '#a33' };
 
-for (const [id, c] of Object.entries(CHARACTERS)) c.look.art = id;
+for (const [id, c] of Object.entries(CHARACTERS)) {
+  c.look.art = id;
+  for (const [cls, v] of Object.entries(c.byClass ?? {})) v.look = { ...c.look, ...v.look, art: `${id}-${cls}`, artBase: id };
+}
+/** Every character-and-class pair that is drawn differently (for the art export and the sprite browser). */
+export const LOOK_VARIANTS = Object.entries(CHARACTERS).flatMap(([id, c]) => Object.keys(c.byClass ?? {}).map(classId => ({ id, classId })));
 for (const [cls, l] of Object.entries(ENEMY_LOOKS)) l.art = cls;
 
 export function lookFor(u: Pick<Unit, 'id' | 'classId' | 'lookId'>): Look {
-  return CHARACTERS[u.lookId ?? u.id]?.look ?? ENEMY_LOOKS[u.classId] ?? GENERIC_LOOK;
+  const c = CHARACTERS[u.lookId ?? u.id];
+  return (c?.byClass?.[u.classId]?.look as Look | undefined) ?? c?.look ?? ENEMY_LOOKS[u.classId] ?? GENERIC_LOOK;
 }
-export function lookById(id: string): Look { return CHARACTERS[id]?.look ?? GENERIC_LOOK; }
+/** A character's look by id. Pass the roster where there is one, so a changed class shows. */
+export function lookById(id: string, roster: Pick<Unit, 'id' | 'classId'>[] = []): Look {
+  return lookFor({ id, lookId: id, classId: roster.find(u => u.id === id)?.classId ?? '' });
+}
+/** The title a character goes by while of this class, if it differs from the usual one. */
+export function titleFor(id: string, classId: string): string | undefined {
+  return CHARACTERS[id]?.byClass?.[classId]?.title;
+}
 export function nameById(id: string): string { return CHARACTERS[id]?.name ?? id; }
 
 interface PlayerTemplate {

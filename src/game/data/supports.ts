@@ -264,7 +264,7 @@ export const SUPPORTS: SupportPair[] = [
       { rank: 'A', lines: [
         L('aurelie', 'Teach me to bind a wound. Properly, I mean. Not as a blessing.'),
         L('mira', 'Roll up your sleeves, hold still, and stop glowing at me.'),
-        L('aurelie', '...Yes, Sister Mira.', 'happy'),
+        L('aurelie', '...Yes, Mira. No glowing.', 'happy'),
       ] },
     ],
   },

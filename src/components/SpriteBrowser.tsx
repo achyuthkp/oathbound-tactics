@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { CHARACTERS, ELEMENTS, buildFor, lookById, lookFor, type Element } from '../game/data/characters';
+import { CHARACTERS, ELEMENTS, LOOK_VARIANTS, buildFor, lookFor, type Element } from '../game/data/characters';
 import { CLASSES } from '../game/data/classes';
 import { ALLY_IDS, ARCHETYPES, LATER_IDS, NPC_IDS, PROFILES } from '../game/data/profiles';
 import { TERRAIN } from '../game/data/terrain';
@@ -41,13 +41,15 @@ const MOODS: (Mood | 'talking')[] = ['neutral', 'happy', 'angry', 'sad', 'surpri
 
 function allEntries(): Entry[] {
   const out: Entry[] = [];
-  const ids: [string, Group][] = [
+  const ids: [string, Group, string?][] = [
     ...[...ALLY_IDS, ...LATER_IDS].map(id => [id, 'Companions'] as [string, Group]),
     ...NPC_IDS.map(id => [id, 'Villains'] as [string, Group]),
     ...Object.keys(ARCHETYPES).map(id => [id, 'Enemy types'] as [string, Group]),
+    // a companion whose look changes with their class, e.g. Mira once she is a Healer
+    ...LOOK_VARIANTS.map(v => [v.id, 'Companions', v.classId] as [string, Group, string]),
   ];
-  for (const [id, group] of ids) {
-    const p = PROFILES[id] ?? ARCHETYPES[id];
+  for (const [id, group, variant] of ids) {
+    const p = variant ? { name: `${PROFILES[id].name} (${CLASSES[variant].name})`, classId: variant } : PROFILES[id] ?? ARCHETYPES[id];
     const base = { id, name: p.name, group, classId: p.classId };
     const mount = buildFor({ id, classId: p.classId }).mount;
     // mounted classes also appear on foot (camp and the world map dismount them)
@@ -58,7 +60,7 @@ function allEntries(): Entry[] {
           out.push({
             ...base, kind: 'Sprites', pose, weapon, dismounted,
             mount: dismounted || !mount ? 'On foot' : mount === 'horse' ? 'Horse' : mount === 'wyvern' ? 'Wyvern' : 'Pegasus',
-            key: `s-${id}-${weapon}-${pose}-${dismounted}`,
+            key: `s-${id}-${p.classId}-${weapon}-${pose}-${dismounted}`,
           });
         }
       }
@@ -66,15 +68,15 @@ function allEntries(): Entry[] {
     // a dragonkin's other shape
     if (CLASSES[p.classId].shifts) {
       for (const pose of ['idle', 'walk', 'breath', 'hit', 'dodge', 'die', 'victory', 'wounded', 'rest'] as Pose[]) {
-        out.push({ ...base, kind: 'Sprites', pose, weapon: 'breath', dragon: true, mount: 'On foot', key: `d-${id}-${pose}` });
+        out.push({ ...base, kind: 'Sprites', pose, weapon: 'breath', dragon: true, mount: 'On foot', key: `d-${id}-${p.classId}-${pose}` });
       }
     }
     // each specific weapon the class can wield, in hand
     for (const w of Object.values(WEAPONS)) {
       if (!CLASSES[p.classId].weapons.includes(w.type)) continue;
-      out.push({ ...base, kind: 'Sprites', pose: 'idle', weapon: w.type, weaponId: w.id, mount: !mount ? 'On foot' : mount === 'horse' ? 'Horse' : mount === 'wyvern' ? 'Wyvern' : 'Pegasus', key: `w-${id}-${w.id}` });
+      out.push({ ...base, kind: 'Sprites', pose: 'idle', weapon: w.type, weaponId: w.id, mount: !mount ? 'On foot' : mount === 'horse' ? 'Horse' : mount === 'wyvern' ? 'Wyvern' : 'Pegasus', key: `w-${id}-${p.classId}-${w.id}` });
     }
-    if (CHARACTERS[id]) for (const mood of MOODS) out.push({ ...base, kind: 'Portraits', pose: mood, mount: 'On foot', key: `p-${id}-${mood}` });
+    if (CHARACTERS[id]) for (const mood of MOODS) out.push({ ...base, kind: 'Portraits', pose: mood, mount: 'On foot', key: `p-${id}-${p.classId}-${mood}` });
   }
   // dragonkin of each element: the person, then the dragon
   for (const el of Object.keys(ELEMENTS) as Element[]) {
@@ -161,7 +163,7 @@ export function SpriteBrowser() {
                 : e.tile
                 ? <div className="sb-tile" style={{ width: size * 0.75, height: size * 0.75 }} title={e.rules}><TileArt t={e.id as TerrainId} x={e.tile.x} y={e.tile.y} mask={e.tile.mask} /></div>
                 : e.kind === 'Portraits'
-                ? <Portrait look={lookById(e.id)} mood={e.pose === 'talking' ? 'neutral' : e.pose as Mood} talking={e.pose === 'talking'} size={size * 0.8} className={left ? 'sb-flip' : ''} />
+                ? <Portrait look={lookFor(u)} mood={e.pose === 'talking' ? 'neutral' : e.pose as Mood} talking={e.pose === 'talking'} size={size * 0.8} className={left ? 'sb-flip' : ''} />
                 : <Figure look={e.element ? { ...lookFor(u), accent: ELEMENTS[e.element].coat, eyes: ELEMENTS[e.element].eye, cloth: e.element === 'light' ? '#e8e2d0' : lookFor(u).cloth } : lookFor(u)} build={buildFor({ ...u, dragon: e.dragon ? 1 : undefined }, { dismount: e.dismounted, element: e.element })} weapon={e.weapon} weaponId={e.weaponId} pose={e.pose as Pose} facing={left ? 'left' : 'right'} size={size} />}
               <figcaption><b>{e.name}</b>{e.pose}{e.weaponId ? ` · ${WEAPONS[e.weaponId].name}` : e.weapon ? ` · ${e.weapon}` : ''}{e.dismounted ? ' · dismounted' : ''}{e.dragon ? ' · dragon form' : ''}{e.rules && <small>{e.rules}</small>}</figcaption>
             </figure>

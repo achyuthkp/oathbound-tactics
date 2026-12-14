@@ -177,6 +177,7 @@ export function CampScreen({ campaign: c, onChange, onMarch, onOpenSaveMenu, onT
         heading={`${nameById(convo.pair.a)} & ${nameById(convo.pair.b)}`}
         subheading={`Bond conversation, rank ${convo.convo.rank}`}
         backdrop="camp"
+        roster={c.roster}
         onDone={finishConvo}
       />
     );
@@ -191,8 +192,8 @@ export function CampScreen({ campaign: c, onChange, onMarch, onOpenSaveMenu, onT
     return (
       <article key={k} className="bond-row">
         <div className="bond-faces">
-          <Portrait look={lookById(p.a)} size={52} />
-          <Portrait look={lookById(p.b)} size={52} />
+          <Portrait look={lookById(p.a, c.roster)} size={52} />
+          <Portrait look={lookById(p.b, c.roster)} size={52} />
         </div>
         <div className="bond-body">
           <h3>{nameById(p.a)} & {nameById(p.b)} {p.romance && <span className="heart" title="Can reach S rank">♥</span>}</h3>
@@ -273,11 +274,11 @@ export function CampScreen({ campaign: c, onChange, onMarch, onOpenSaveMenu, onT
         </Sheet>
       )}
 
-      {panel === 'codex' && <Codex onClose={() => setPanel(null)} />}
+      {panel === 'codex' && <Codex onClose={() => setPanel(null)} roster={c.roster} />}
 
       {profileId && PROFILES[profileId] && (
         <Sheet title="Companion" onClose={() => setPanel(null)} wide>
-          <ProfileView profile={PROFILES[profileId]}>
+          <ProfileView profile={PROFILES[profileId]} classId={c.roster.find(u => u.id === profileId)?.classId}>
             {pairs.filter(p => p.a === profileId || p.b === profileId).length > 0 && (
               <div className="pf-bonds">
                 <h3>Bonds</h3>

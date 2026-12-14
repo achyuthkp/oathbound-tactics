@@ -1,16 +1,17 @@
 import { useState, type ReactNode } from 'react';
-import { CHARACTERS, buildFor, lookFor } from '../game/data/characters';
+import { CHARACTERS, buildFor, lookFor, titleFor } from '../game/data/characters';
 import { CLASSES } from '../game/data/classes';
 import { ALLY_IDS, ARCHETYPES, NPC_IDS, PROFILES, type Profile } from '../game/data/profiles';
 import { Figure, attackPose, type Pose } from './figure';
 
-const unitFor = (p: Profile) => ({ id: p.id, classId: p.classId, lookId: CHARACTERS[p.id] ? p.id : undefined });
+const unitFor = (p: Profile, classId = p.classId) => ({ id: p.id, classId, lookId: CHARACTERS[p.id] ? p.id : undefined });
 
-export function ProfileView({ profile: p, children }: { profile: Profile; children?: ReactNode }) {
+/** `classId`: the unit's class now, where it may differ from the profile's (camp). */
+export function ProfileView({ profile: p, classId = p.classId, children }: { profile: Profile; classId?: string; children?: ReactNode }) {
   const [pose, setPose] = useState<Pose>('idle');
   const [n, setN] = useState(0);
-  const u = unitFor(p);
-  const cls = CLASSES[p.classId];
+  const u = unitFor(p, classId);
+  const cls = CLASSES[classId];
   const weapon = cls.weapons[0];
   const look = lookFor(u);
   const build = buildFor(u);
@@ -37,7 +38,7 @@ export function ProfileView({ profile: p, children }: { profile: Profile; childr
       <div className="pf-text">
         <header>
           <h2>{p.name}</h2>
-          <p>{p.title}</p>
+          <p>{titleFor(p.id, classId) ?? p.title}</p>
         </header>
         <dl className="pf-facts">
           <div><dt>Age</dt><dd>{p.age}</dd></div>
@@ -71,7 +72,7 @@ export function Sheet({ title, onClose, children, wide }: { title: string; onClo
   );
 }
 
-export function Codex({ onClose }: { onClose: () => void }) {
+export function Codex({ onClose, roster = [] }: { onClose: () => void; roster?: { id: string; classId: string }[] }) {
   const [id, setId] = useState('kael');
   const groups: [string, Profile[]][] = [
     ['Companions', ALLY_IDS.map(i => PROFILES[i])],
@@ -92,7 +93,7 @@ export function Codex({ onClose }: { onClose: () => void }) {
             </div>
           ))}
         </nav>
-        <ProfileView key={current.id} profile={current} />
+        <ProfileView key={current.id} profile={current} classId={roster.find(u => u.id === current.id)?.classId} />
       </div>
     </Sheet>
   );

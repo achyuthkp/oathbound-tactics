@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CHARACTERS, lookById } from '../game/data/characters';
-import type { DialogueLine, Mood } from '../game/types';
+import type { DialogueLine, Mood, Unit } from '../game/types';
 import { Portrait } from './art';
 
 interface Props {
@@ -10,11 +10,13 @@ interface Props {
   backdrop?: string;
   onDone: () => void;
   doneLabel?: string;
+  /** The army, so portraits follow a changed class. */
+  roster?: Unit[];
 }
 
 const CHAR_MS = 16;
 
-export function StoryScene({ lines, heading, subheading, backdrop = 'dusk', onDone }: Props) {
+export function StoryScene({ lines, heading, subheading, backdrop = 'dusk', onDone, roster }: Props) {
   const [i, setI] = useState(0);
   const [shown, setShown] = useState(0);
   const finished = useRef(false);
@@ -56,6 +58,9 @@ export function StoryScene({ lines, heading, subheading, backdrop = 'dusk', onDo
     onDone();
   }, [onDone]);
 
+  // every line can be filtered out (a scene whose only speakers have fallen): nothing to show, move on
+  useEffect(() => { if (!lines.length) finish(); }, [lines.length, finish]);
+
   const advance = useCallback(() => {
     if (shown < text.length) { setShown(text.length); return; }
     if (i < lines.length - 1) setI(i + 1);
@@ -90,7 +95,7 @@ export function StoryScene({ lines, heading, subheading, backdrop = 'dusk', onDo
           return (
             <div key={side} className={`story-portrait ${side} ${layout.active === side ? 'active' : 'idle'}`}>
               <Portrait
-                look={lookById(id)}
+                look={lookById(id, roster)}
                 size={250}
                 mood={layout.moods[id] ?? 'neutral'}
                 talking={layout.active === side && shown < text.length}
