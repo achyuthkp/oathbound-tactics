@@ -37,7 +37,7 @@ on his Imperial backers.
 | 12 | The Pens at Ashmark | Freeing the bound dragonkin penned under the capital's walls: Aurelie's light wakes them to your side, steel or Binder Veska's horn wakes them hostile. Ends with Imperial troops fleeing the capital: Malrec has turned on the Empire | |
 | 13 | The Eagle and the Ash | Malrec betrays the Empire. On the King's Mile before the capital's gate the Legion falls on its Imperial allies; General Corvin and his survivors fight in green beside Kael against Marshal Ulmar. Corvin cannot be recruited (owner's ruling). Ends with the Legion called back inside and the King's Gate shut | |
 | 14 | (tbd) | Caer Valen retaken; Malrec beaten as a man | |
-| 15 | (tbd) | The Dark Dragon: Malrec merges with it (the 3x3 boss). Kael is crowned. A hidden villain ending is planned for a Kael who has children with all his romances (owner, 2026-12-14; content not decided) | |
+| 15 | (tbd) | The Dark Dragon: Malrec merges with it (the 3x3 boss). Kael is crowned. A hidden villain ending is planned for a Kael who has a child with each of his three romances: no hint of it anywhere until Kael makes a devastating decision, too late to undo (owner, 2026-12-14; content not written) | |
 
 ## New characters
 

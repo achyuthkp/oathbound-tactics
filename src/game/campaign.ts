@@ -121,9 +121,16 @@ export function activePairs(c: Campaign): SupportPair[] {
 
 /**
  * How many S-rank (romance) bonds a unit may hold; everyone else holds one.
- * HIDDEN EASTER EGG (docs/story.md): Kael can hold two. Never explain this in game text or the manual.
+ * HIDDEN EASTER EGG (docs/story.md): Kael can hold three (Lyra, Mira, Aurelie). Never explain this in game text or the manual.
  */
-export const ROMANCE_LIMIT: Record<string, number> = { kael: 2 };
+export const ROMANCE_LIMIT: Record<string, number> = { kael: 3 };
+
+/**
+ * HIDDEN (docs/story.md): the villain ending opens only for a Kael who has a child with every one of his romances.
+ * Nothing in the game may hint at it before the choice itself.
+ */
+export const villainRoute = (c: Pick<Campaign, 'children'>): boolean =>
+  Object.keys(CHILDREN).filter(k => k.split('|').includes('kael')).every(k => c.children?.includes(k));
 
 /** A unit's S-rank partners, in bond order. */
 export const sPartners = (c: Pick<Campaign, 'ranks'>, id: string): string[] =>

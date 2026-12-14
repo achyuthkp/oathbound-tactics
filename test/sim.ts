@@ -17,7 +17,7 @@ import { computeReach, key, manhattan } from '../src/game/pathfinding';
 import { defaultLineup, deploySlots, alliesSaved, applyTrade, attackableTargets, applyAttack, applyBurn, applyHeal, applyOpen, applyTransform, createBattle, endEnemyPhase, endPlayerPhase, applySteal, healTargets, markDone, outcome, parseMap, shutDoors, stealOptions, toResult } from '../src/game/battle';
 import { attackWeapons, makeEnemy, shiftToHuman } from '../src/game/units';
 import { defaultEnemy, exportChallenge, newChallenge, parseChallenge, playerUnits, problems, resize, setTile, toChapter, type ChallengeMap } from '../src/game/challenge';
-import { addRecruits, enterCamp, linesFor, mergeBattle, newCampaign, nextChapter, romanceFull, visitNight } from '../src/game/campaign';
+import { addRecruits, enterCamp, linesFor, mergeBattle, newCampaign, nextChapter, romanceFull, villainRoute, visitNight } from '../src/game/campaign';
 import { gainExp } from '../src/game/progression';
 import type { BattleState, Campaign } from '../src/game/types';
 import { PLACES, ROUTES } from '../src/components/WorldMap';
@@ -350,11 +350,12 @@ function runCampaign(): string {
   return notes.join(' ') + ' | lv ' + c.roster.map(u => `${u.id}${u.level}`).join(',');
 }
 
-// ---- hidden romance rule (docs/story.md): Kael may hold two S bonds; those two side by side are jealous
+// ---- hidden romance rule (docs/story.md): Kael may hold three S bonds; any two of them side by side are jealous
 {
   const ranks = (r: Record<string, number>) => ({ ranks: r });
-  if (romanceFull(ranks({}), 'kael') || romanceFull(ranks({ 'kael|lyra': 4 }), 'kael')) fail('romance: Kael should be able to hold a second S bond');
-  if (!romanceFull(ranks({ 'kael|lyra': 4, 'kael|mira': 4 }), 'kael')) fail('romance: Kael should be full after two S bonds');
+  if (romanceFull(ranks({}), 'kael') || romanceFull(ranks({ 'kael|lyra': 4, 'kael|mira': 4 }), 'kael')) fail('romance: Kael should be able to hold a third S bond');
+  if (!romanceFull(ranks({ 'kael|lyra': 4, 'kael|mira': 4, 'aurelie|kael': 4 }), 'kael')) fail('romance: Kael should be full after three S bonds');
+  if (villainRoute({ children: ['kael|lyra', 'kael|mira', 'ilse|rei'] }) || !villainRoute({ children: ['kael|lyra', 'kael|mira', 'aurelie|kael'] })) fail('villain route: needs a child with each of Kael\'s three romances');
   if (!romanceFull(ranks({ 'kael|lyra': 4 }), 'lyra')) fail('romance: everyone else holds one S bond');
   const c = addRecruits(addRecruits(newCampaign('casual'), 0), 1);
   const s = createBattle(0, c.roster, { 'kael|lyra': 4, 'kael|mira': 4 });
