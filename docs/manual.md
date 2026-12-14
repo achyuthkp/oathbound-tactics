@@ -204,7 +204,7 @@ A map only has houses where the story has people living there:
 | 8 Solenne | the temple city, under attack from three sides | 2 |
 | 9 Galewatch | a mountain pass split around a rock; fliers cross the peaks | 2 |
 | 10 Nightfall | the army's own camp at a river ford, attacked at night from every side | none |
-| 11 The Emberhold Job | a Legion fortress by night: a sleeping garrison, side doors and five chests | none |
+| 11 The Emberhold Job | a Legion fortress by night: a sleeping garrison, a locked cell whose keys sleep in the guardrooms, and five chests | none |
 | 12 The Pens at Ashmark | stockade pens under the capital wall, full of sleeping dragonkin who wake for whoever reaches them first | none |
 
 Saltmere has a hidden road. Three of the town's guards fight beside you there, in green. Keep all
@@ -260,7 +260,9 @@ takes the key into their own pack (if the pack is full the key is lost), and it 
 unit into later chapters until it is used.
 
 In chapter 4 the two strongrooms are behind doors; in chapter 5 each chest sits in a vault behind
-a gate. Locks only ever guard optional rooms, never the objective. An enemy thief marked
+a gate. Locks guard optional rooms, with one exception: the cell in chapter 11 is behind a door, and
+that fortress always holds more keys than it has other locks, so the cell can still be opened
+however the keys are spent. An enemy thief marked
 *Looting* carries a worn lockpick good for 2 locks, picks a door if the chests are locked in,
 then empties a chest; defeat that thief and everything it took drops as gold.
 

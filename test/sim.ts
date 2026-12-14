@@ -13,7 +13,7 @@ import { NIGHT_SCENES, SUPPORTS, SUPPORT_CLASS, SUPPORT_GIFTS, pairKey } from '.
 import { bondBonus } from '../src/game/combat';
 import { planEnemy } from '../src/game/ai';
 import { counterWeapon, forecast, projectHp } from '../src/game/combat';
-import { manhattan } from '../src/game/pathfinding';
+import { computeReach, key, manhattan } from '../src/game/pathfinding';
 import { defaultLineup, deploySlots, alliesSaved, applyTrade, attackableTargets, applyAttack, applyBurn, applyHeal, applyOpen, applyTransform, createBattle, endEnemyPhase, endPlayerPhase, applySteal, healTargets, markDone, outcome, parseMap, shutDoors, stealOptions, toResult } from '../src/game/battle';
 import { attackWeapons, makeEnemy, shiftToHuman } from '../src/game/units';
 import { defaultEnemy, exportChallenge, newChallenge, parseChallenge, playerUnits, problems, resize, setTile, toChapter, type ChallengeMap } from '../src/game/challenge';
@@ -569,6 +569,26 @@ for (const [k, t] of Object.entries(SUPPORT_CLASS)) {
   if (p.att !== 30 || p.def !== 0 || q.att !== 14 || q.def !== 10) fail('forecast: a foe killed by the first blow deals nothing back');
   const roster = ['kael', 'lyra', 'brann'].map(id => createPlayerUnit(id)); roster[2].reserve = true;
   if (defaultLineup(CHAPTERS[ci], roster).length !== 3) fail('line-up: a gap should be filled from the reserve');
+}
+
+// ---- Emberhold's cell: locked, the keys are a detour away, and they can never run out
+{
+  const ci = CHAPTERS.findIndex(c => c.frees?.includes('aurelie')), ch = CHAPTERS[ci], goal = ch.objective as { x: number; y: number };
+  const s0 = createBattle(ci, [createPlayerUnit('kael')], {});
+  const kael = s0.units.find(u => u.isLord)!;
+  const walk = (s: typeof s0) => computeReach({ ...s, units: [kael] }, kael, 999); // the map alone, nobody in the way
+  const shut = walk(s0);
+  if (shut.has(key(goal.x, goal.y))) fail('emberhold: the cell must be behind a locked door');
+  const cellDoors = shutDoors(s0).filter(d => { const m = s0.map.map(r => [...r]); m[d.y][d.x] = 'doorway'; return walk({ ...s0, map: m }).has(key(goal.x, goal.y)); });
+  if (cellDoors.length !== 1) fail('emberhold: exactly one door should stand between the hall and the cell');
+  const door = cellDoors[0] ?? goal;
+  const carriers = ch.enemies.filter(e => e.key);
+  if (carriers.filter(e => shut.has(key(e.x, e.y))).length < 2) fail('emberhold: key carriers must be reachable without opening any door');
+  if (carriers.some(e => e.isBoss || Math.abs(e.x - door.x) + Math.abs(e.y - door.y) < 12)) fail('emberhold: no key may start near the cell door; the keys are the detour');
+  if ((ch.reinforcements ?? []).some(w => !w.units.some(e => e.key))) fail('emberhold: every wave must bring a key');
+  const keys = carriers.length + (ch.reinforcements ?? []).flatMap(w => w.units).filter(e => e.key).length;
+  const otherLocks = (ch.chests ?? []).length + shutDoors(s0).length - 1;
+  if (keys < otherLocks + 2) fail(`emberhold: ${keys} keys for ${otherLocks} other locks; the cell key could be spent elsewhere`);
 }
 
 // ---- Ashmark: Aurelie's light turns sleeping dragonkin near her into allies as the player's turn begins
