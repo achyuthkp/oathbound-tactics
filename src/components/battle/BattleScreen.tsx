@@ -226,6 +226,9 @@ export function BattleScreen({ chapterIndex, campaign, custom, resume, registerS
     }
     setState(res.state);
     await playEvents(res.events);
+    // the one green unit a chapter's reward depends on: its fall must not pass in the log alone
+    const lost = [att, def].find(u => u.team === 'ally' && u.lookId && u.lookId === chapter.allyReward?.only && res.events.defeated.some(d => d.id === u.id));
+    if (lost) await showBanner(`${lost.name} has fallen`, 'ally', 1500, 'The battle goes on without him');
   }
 
   async function doHeal(healerId: string, targetId: string) {

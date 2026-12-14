@@ -859,7 +859,7 @@ export const CHAPTERS: Chapter[] = [
       { x: 19, y: 9, text: 'A silver lance, racked for a parade that will not happen.', weapon: 'silver_lance' },
     ],
     objective: { type: 'seize', x: 11, y: 1 },
-    objectiveText: 'Reach Aurelie\'s cell with Kael. Its door is locked: the guards asleep in the two guardrooms carry keys. The alarm on turn 5 wakes everyone. Use axes, a hammer or the rapier on Brakk',
+    objectiveText: 'Reach Aurelie\'s cell with Kael. Its door is locked: the guards asleep in the two guardrooms carry keys. The alarm on turn 5 wakes everyone. Wear Brakk down from range, then finish him with an axe, a hammer or the rapier',
     // The cell door at (11,2) is the one lock on the way. Nobody near it holds a key (not Brakk): the four
     // guardroom sleepers and all five reinforcements do, nine keys for the seven other locks, so the
     // cell can always be opened. npm test checks this.

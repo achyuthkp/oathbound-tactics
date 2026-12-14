@@ -1,6 +1,6 @@
 # Handover
 
-Written 2026-11-26, last updated 2026-12-14, for whoever picks this project up next: a person, or
+Written 2026-11-26, last updated 2026-12-15, for whoever picks this project up next: a person, or
 any coding agent (the sessions so far were run with Claude; nothing here depends on that tool).
 It covers what the other docs do not: where the work stands, what was decided and why, what is
 unfinished, and how the owner likes to work. For how the game plays see
@@ -22,12 +22,20 @@ unfinished, and how the owner likes to work. For how the game plays see
   sprite, portrait and tile is pixel art rasterised to SVG paths at runtime, unless an image in
   `art-overrides/` replaces it (see [art-overrides/README.md](art-overrides/README.md)).
 - Built: chapters 1 to 13 and the side chapter. Chapters 14 and 15 are not started.
+- **Not yet played on screen by anyone, covered by rule tests only:** the dragonkin rework
+  (computer-run dragonkin transform and strike in one turn), chapter 12's horn turning unfreed
+  dragonkin aggressive, green units ignoring sleepers, keys surviving a full pack, and the banner
+  when Corvin falls. Play chapters 11, 12 and 13 once before building on them.
+- **Waiting on the owner:** what the villain ending is (the devastating decision and what
+  follows); the Dark Dragon's rules, which block chapter 15; promotion and class conversion; the
+  half-dragon redesign. The owner has said the last three are conversations for later.
 - Work of 2026-12-14, oldest first: chapter 9 Galewatch; chapter 10 Nightfall (Aurelie captured);
   romance S bonds given implied endings and Mira's Cleric to Healer change; fixes from a first
   play-test of chapters 5 to 8; chapter 11 The Emberhold Job; the hidden camp scenes and the
   children from the future; fixes from a second play-test of chapters 9 to 11; chapter 12 The
   Pens at Ashmark; chapter 11's locked cell; the alarm and waking banners and the sleep marker;
-  chapter 13 The Eagle and the Ash. `git log` has one commit per item with a full message.
+  chapter 13 The Eagle and the Ash; fixes from play-tests of chapters 11 to 13; the dragonkin
+  transform rework; Kael's third romance and the villain-route check. `git log` has one commit per item with a full message.
 
 ## How the owner works
 
@@ -160,6 +168,7 @@ Choices I made that the owner has not confirmed or rejected:
    - *(Reworked after this play-test, not played since: a computer-run dragonkin now transforms and acts in the same turn, and only when the dragon has something to attack now or, unless posted as `guard`/`hold`, a foe can reach it where it stands. `planEnemy` in `ai.ts` plans the turn as the dragon; the three places that carry out a plan transform before moving. The player's own dragonkin still spend their action.)*
    - *Dragonkin decide both maps.* In dragon form an enemy dragonkin hits level-14 to 16 units for 18 to 24 and doubles slow ones; in human form it cannot fight at all. Each has one stone lasting four turns and transforms as soon as any foe (a green one too) is in reach, so a player who waits about six turns kills them for free.
    - *Chapter 11:* with a flier the key detour costs nothing (seized on turn 5; the alarm and both waves never mattered). On foot it is about 21 steps each way. The alarm wakes sleepers as guards, who stand still. The hint "use axes, a hammer or the rapier" sends a melee unit into Brakk's 20-damage counter; a bow from two tiles is safer.
+   - *(Done since: a banner now shows when Corvin falls; chapter 11's hint now says to wear Brakk down from range first.)*
    - *Chapter 13:* Corvin's four regulars are dead by turn 5 whatever the player does (the green cavaliers charge the gate). Corvin himself is safe unless the turn-7 earth dragonkin reaches him. Ulmar stands on plain road and dies in one phase. Corvin's death shows only a log line, so the lost bonus is silent.
    - *Small:* the Imperial Regular look and "Hollow Dragonkin" are missing from the sprite browser; at the end of the march to the King's Mile the party sprites cover the "Caer Valen" and "King's Mile" labels; all four regulars share one name in the log; Ulmar's codex text mentions a black charger and ember cape his sprite lacks.
    **Older notes follow.** Chapters 5 to 11 were played by an automated tester in a browser, not by a
@@ -176,10 +185,9 @@ Choices I made that the owner has not confirmed or rejected:
    and seized on turn 5; the alarm and both waves never mattered. Ideas, none built: make the
    cell door need a key kept in a side room; wake sleepers when a unit ends its turn beside them;
    more of the hall inside four tiles of Brakk. The owner has not been asked which.
-   **Transformed dragonkin swing battles.** In human form they cannot counter and die for free;
-   transformed, two of them killed a 39-HP fighter in one phase. Nothing tells the player this.
-8. **Known issues left from the play-tests** (not fixed): the alarm in chapters 11 and 12 is only a log line (the log is in the closed Details drawer), and nothing on a unit shows that it is asleep, so the player cannot tell asleep from guard from awake; a key is lost when the victor's pack is
-   full (documented rule, but there is no warning); reinforcements waiting for room give no
+   **Transformed dragonkin swing battles** (older note; see the rework in item 7, and the unit
+   card now says a human-form dragonkin cannot attack or strike back).
+8. **Known issues left from the play-tests** (not fixed; the alarm banner, the sleep marker and the lost key that used to head this list were fixed on 2026-12-14): reinforcements waiting for room give no
    on-screen hint, and a wave can be delayed forever by leaving ten enemies alive; Esc does not
    close the pause menu; a miss is logged as "dealing 0"; flier and dragon sprites overlap the
    neighbouring tiles; chapter 11's indoor floor is drawn as grass and chapter 10 (night) in
@@ -189,8 +197,8 @@ Choices I made that the owner has not confirmed or rejected:
    converting classes. Nothing is built and no rules have been given; ask before designing it.
    Mira's Cleric to Healer change (`SUPPORT_CLASS`) is the only class change today.
 10. **The title-screen codex** shows Mira hooded as a Cleric always, since it has no save to read.
-11. **The children are thin.** Three of the four have never been seen arriving on screen; none
-    has been used in a battle; their sprites use default class builds; they have no camp chatter
+11. **The children are thin.** All four have been seen arriving in camp and two were deployed as
+    far as Formation, but none has fought and the portal scene's text has not been read on screen; their sprites use default class builds; they have no camp chatter
     and no ending text.
 
 ## Roadmap: every future plan in one place
@@ -203,9 +211,10 @@ Story, in order:
 
 1. *(Built 2026-12-14: chapter 13.)*
 2. **Chapter 14** (owner's outline): Caer Valen retaken; Malrec beaten as a man. A good place for
-   the dark dragonkin that are on no map yet. [2]
+   more dark dragonkin (chapter 13 has the first two). [2]
 3. **Chapter 15** (owner's outline): Malrec merges with the Dark Dragon, the 3x3 boss; Kael is
-   crowned. Needs the multi-tile unit first, and rulings on how it moves and attacks. [1]
+   crowned. Needs the multi-tile unit first, and rulings on how it moves and attacks. The hidden
+   villain ending branches here: see "Villain ending" in the decisions table. [1]
 4. **After chapter 15:** set `STORY_FINISHED = true` in `chapters.ts` so the real ending screen
    shows, and check the endings (`CHARACTER_ENDINGS`, each pair's `ending`). The children and
    the three newest recruits may have no ending text.
