@@ -183,6 +183,57 @@ Choices I made that the owner has not confirmed or rejected:
     has been used in a battle; their sprites use default class builds; they have no camp chatter
     and no ending text.
 
+## Roadmap: every future plan in one place
+
+Details for most of these are in "Unfinished work" above (item numbers in brackets) or in
+[docs/story.md](docs/story.md). **Owner** means the owner asked for it or said it is planned;
+**suggested** means it came from a session and the owner has not agreed to it.
+
+Story, in order:
+
+1. **Chapter 13** (owner's outline): Malrec betrays the Empire; a three-way battle; the Imperial
+   general may come over. Needs rulings: how a third side works, and whether the general is a recruit. [3]
+2. **Chapter 14** (owner's outline): Caer Valen retaken; Malrec beaten as a man. A good place for
+   the dark dragonkin that are on no map yet. [2]
+3. **Chapter 15** (owner's outline): Malrec merges with the Dark Dragon, the 3x3 boss; Kael is
+   crowned. Needs the multi-tile unit first, and rulings on how it moves and attacks. [1]
+4. **After chapter 15:** set `STORY_FINISHED = true` in `chapters.ts` so the real ending screen
+   shows, and check the endings (`CHARACTER_ENDINGS`, each pair's `ending`). The children and
+   the three newest recruits may have no ending text.
+5. **Pip's and Sable's join scenes** (owner): to be written now that there are more chapters.
+
+Systems the owner has said are coming:
+
+6. **Promotion, and perhaps class conversion.** No rules given yet. [9]
+7. **Half dragon redesign** for Aurelie's child. Parked by the owner; do not design it unasked.
+8. **Pirates and a sea movement type** around Saltmere. [4]
+9. **Challenge mode:** a gallery of ready-made maps, and sharing by something other than a file.
+
+Decisions waiting on the owner:
+
+10. **Chapter 11 is too easy.** Three options are listed under item 7 of "Unfinished work".
+11. **Chapter 12's freeing rule** (Aurelie's light turns sleepers into allies in battle) was a
+    session's choice. Confirm or replace it.
+12. **Everything under "Choices I made that the owner has not confirmed"** above.
+
+Suggested by sessions, not agreed:
+
+13. A human play-test of chapters 5 to 12. So far only automated testers have played them, and
+    chapter 12's battle has not been played at all. [7]
+14. Show the alarm on screen and mark sleeping units. [8]
+15. Tell the player that dragonkin in human form cannot counter. [7]
+16. Re-check balance for chapters 9 and 10, which got harder for the bot. Seize chapters (7, 11)
+    have no numbers at all.
+17. Give the children their own sprites, camp chatter, hand-written bond conversations and
+    endings; see three of them arrive on screen; use one in a battle. [11]
+18. More hidden camp scenes or per-chapter `night` scenes for later chapters. The owner wants
+    innuendo after a full bond on every romance; today each couple has one scene, plus Aurelie's
+    rescue night in chapter 11.
+19. Lyra's S bond could change her class the way Mira's does. Best decided with promotion (6).
+20. The title-screen codex could read the latest save so Mira shows as a Healer. [10]
+21. Art overrides for the Dark Dragon and the weapon icons. [5]
+22. The small issues listed under item 8 of "Unfinished work".
+
 ## Where things are
 
 | Need | Look in |
