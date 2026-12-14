@@ -21,12 +21,13 @@ unfinished, and how the owner likes to work. For how the game plays see
   (`dist/index.html`, copied to the committed `Oathbound.html` by `npm run release`). Every
   sprite, portrait and tile is pixel art rasterised to SVG paths at runtime, unless an image in
   `art-overrides/` replaces it (see [art-overrides/README.md](art-overrides/README.md)).
-- Built: chapters 1 to 12 and the side chapter. Chapters 13 to 15 are not started.
+- Built: chapters 1 to 13 and the side chapter. Chapters 14 and 15 are not started.
 - Work of 2026-12-14, oldest first: chapter 9 Galewatch; chapter 10 Nightfall (Aurelie captured);
   romance S bonds given implied endings and Mira's Cleric to Healer change; fixes from a first
   play-test of chapters 5 to 8; chapter 11 The Emberhold Job; the hidden camp scenes and the
   children from the future; fixes from a second play-test of chapters 9 to 11; chapter 12 The
-  Pens at Ashmark. `git log` has one commit per item with a full message.
+  Pens at Ashmark; chapter 11's locked cell; the alarm and waking banners and the sleep marker;
+  chapter 13 The Eagle and the Ash. `git log` has one commit per item with a full message.
 
 ## How the owner works
 
@@ -80,7 +81,8 @@ These came from the owner directly. Do not "fix" them.
 | Green allies | Chapter 6 has three Saltmere guards who fight back. Players keep them alive by healing them or trading them vulneraries. Saving all three gives gold and unlocks the side chapter; losing any one loses Vesper for good |
 | Deployment | Over 10 able units, a Preparations screen picks who marches. A chapter's own recruits are **mandatory** for that battle (Kael always is). Every story battle then has a Formation step on the start tiles |
 | Sleeping enemies | AI mode `asleep`: does nothing at all until a fight within 4 tiles (then aggressive) or the turn a reinforcement wave falls due (then guard), even if that wave has to wait for room. Used in chapters 11 and 12 |
-| Emberhold | Chapter 11 is a night heist: seize Aurelie's cell with Kael past a sleeping garrison. `frees` returns her on victory, levelled to the army. Scene lines can depend on an S bond (`when: 'bond:a|b'`, `!` to negate). A chapter can carry a `night` scene after `post` (chapter 11: Kael and Aurelie's rescue night, S bond only). Boss Brakk was a stat wall in play-test and was cut to Def 15. The bot cannot play seize maps, so there are no balance numbers |
+| Emberhold | Chapter 11 is a night heist: seize Aurelie's cell with Kael past a sleeping garrison. `frees` returns her on victory, levelled to the army. Scene lines can depend on an S bond (`when: 'bond:a|b'`, `!` to negate). A chapter can carry a `night` scene after `post` (chapter 11: Kael and Aurelie's rescue night, S bond only). Boss Brakk was a stat wall in play-test and was cut to Def 15. The bot cannot play seize maps, so there are no balance numbers. **Since `beae05d` the cell has a locked door at (11,2)**: Brakk holds no key, the four guardroom sleepers and all five reinforcements do (nine keys for seven other locks; `npm test` checks the guarantee). The guardrooms open onto the hall only. Pip's lockpick or a key carried in from an earlier chapter skips the detour. The redesigned battle has not been played |
+| King's Mile | Chapter 13: boss Marshal Ulmar in the gate mouth; five green Imperials under General Corvin (knight, `hold`, never moves). `allyReward.only: 'corvin'` pays 4000 gold and sets `corvin_lives` if he alone survives; losing him is not a defeat. First dark dragonkin on a map (two "Hollow Dragonkin"; the scene says Aurelie cannot wake them). The freed dragonkin of chapter 12 are kept off the map by a scene line. All of this except "green, not recruitable" was a session's choice; the list is in docs/story.md |
 | Hidden camp spot | **Secret, like the hidden bond: never in game text or the manual.** An unmarked spot behind the merchant's wagon in the walkable camp (`SECRET` in `CampWorld.tsx`). The prompt appears only when Kael's sole company ("Walk with me") is an S-bond partner, or Ilse and Rei together. It plays that couple's innuendo scene (`NIGHT_SCENES` in `supports.ts`). Once per couple per night; several couples may go the same night. Any chapter's camp |
 | Children | **Secret.** Each couple has a hidden number, 3 to 10, rolled on the first visit. On that visit a portal brings their grown child (Elowen, Rowan, Edda, Wren: `CHILDREN` in `characters.ts`, `visitNight` in `campaign.ts`), at the army's level, with one parent's class and the other's hair colour. One child per couple; Kael gets one per S bond. A child can bond to S with anyone **not related** (not parents, not half-siblings). Their bond conversations are templates (`CHILD_TALK`) |
 | Half dragon | Aurelie's child is a half dragon. **The owner will redesign this later: do not invent mechanics or art for it.** Today it only means Elowen keeps horns in both looks |
@@ -99,7 +101,8 @@ Choices I made that the owner has not confirmed or rejected:
 - The armory can repair weapons, for up to half price in proportion to wear.
 - Stealing the weapon in an enemy's hand needs 4 more Spd.
 - A door or gate may only guard optional rooms, never the objective, so a map cannot become
-  unwinnable by spending keys.
+  unwinnable by spending keys. Chapter 11 is the one exception (owner's ruling), and it is made
+  safe by having more keys than locks.
 - Ten units deploy; the Army panel has a Marching / In reserve toggle, and Preparations
   writes its picks back to it.
 - Formation is skipped for challenge maps and for battles resumed from a save.
@@ -126,18 +129,16 @@ Choices I made that the owner has not confirmed or rejected:
    Gale, Dread Roar). It is not a unit. Making it one needs multi-tile occupancy in pathfinding,
    targeting, the AI and the battle view, plus the story the owner said comes later. The attack
    names and notes in `GREAT_DRAGON_ATTACKS` are placeholders.
-2. **Dark dragonkin are not on any map** (and there are no light enemies: Aurelie is the last
+2. **Dark dragonkin** are on chapter 13 only (there are no light enemies: Aurelie is the last
    light dragon). Fire is in the early chapters, water in chapter 6, earth in chapter 7 and wind
    in chapter 9. A unit's element is read from its breath weapon id
    (`water_breath` gives water); `npm test` checks every breath has one.
 3. **Story.** The 15-chapter plan is in [docs/story.md](docs/story.md); the owner's premise
-   overrides older text. Built: chapters 1-12 and the side chapter "The Drowned Archive" (it
+   overrides older text. Built: chapters 1-13 and the side chapter "The Drowned Archive" (it
    shows only if all three guards lived; `nextChapter()` in `campaign.ts` skips it otherwise).
-   `STORY_FINISHED = false` (in `chapters.ts`) shows "to be continued" after chapter 12 and
-   leaves the save at the rest area. **Next: chapter 13**, Malrec betrays the Empire: a three-way
-   battle, and the Imperial general may come over. Chapter 12's ending sets it up (Imperial
-   troops fleeing the capital). A third hostile side does not exist in the engine yet; the
-   cheapest reading is Imperial units as green allies or as a second enemy wave. Ask the owner.
+   `STORY_FINISHED = false` (in `chapters.ts`) shows "to be continued" after chapter 13 and
+   leaves the save at the rest area. **Next: chapter 14**, Caer Valen retaken; Malrec beaten as a man. Chapter 13 ends at the shut
+   King's Gate with Malrec inviting Aurelie in.
    Then chapter 14 (Caer Valen retaken, Malrec beaten as a man) and 15 (the Dark Dragon, item 1).
    **Adding a chapter:** append to `CHAPTERS`; add its place to `PLACES` and one `ROUTES`
    entry in `src/components/WorldMap.tsx` (`npm test` checks there is one per chapter); a named
@@ -155,7 +156,7 @@ Choices I made that the owner has not confirmed or rejected:
    `uses/max`.
 
 7. **Play-testing.** Chapters 5 to 11 were played by an automated tester in a browser, not by a
-   person; chapter 12 has only been opened as far as the Formation step. The chapter 11 fixes
+   person; chapter 12 is being played by an automated tester as this is written (see the end of this item); chapter 13 was opened as far as one Ally phase, and its dark dragon form, waves, victory banner and closing scenes have not been seen. The chapter 11 fixes
    (sleeping garrison, weaker Brakk) and all of chapter 12 are covered by `npm test` rule checks
    only. A third automated pass confirmed the chapter 11 fixes on screen at `d604e6e` (sleepers
    stay asleep, wake within four tiles, the alarm, Brakk's numbers, the retreat and forecast fixes,
@@ -193,8 +194,7 @@ Details for most of these are in "Unfinished work" above (item numbers in bracke
 
 Story, in order:
 
-1. **Chapter 13** (owner's outline): Malrec betrays the Empire; a three-way battle; the Imperial
-   general may come over. Needs rulings: how a third side works, and whether the general is a recruit. [3]
+1. *(Built 2026-12-14: chapter 13.)*
 2. **Chapter 14** (owner's outline): Caer Valen retaken; Malrec beaten as a man. A good place for
    the dark dragonkin that are on no map yet. [2]
 3. **Chapter 15** (owner's outline): Malrec merges with the Dark Dragon, the 3x3 boss; Kael is
@@ -223,8 +223,8 @@ Suggested by sessions, not agreed:
 
 13. A human play-test of chapters 5 to 12. So far only automated testers have played them, and
     chapter 12's battle has not been played at all. [7]
-14. Show the alarm on screen and mark sleeping units. [8]
-15. Tell the player that dragonkin in human form cannot counter. [7]
+14. *(Done 2026-12-14: alarm and waking banners, "zz" marker. The banners have not been seen on screen.)*
+15. *(Done 2026-12-14: unit card note. Not seen on screen.)*
 16. Re-check balance for chapters 9 and 10, which got harder for the bot. Seize chapters (7, 11)
     have no numbers at all.
 17. Give the children their own sprites, camp chatter, hand-written bond conversations and
@@ -300,7 +300,9 @@ group has the new kinds and the boss) and `#gallery` for the model sheet.
   roster). It plays 30 battles and prints the outcomes. **Re-bundle after every data change**, or it
   runs stale chapters. It cannot seize, so seize chapters (7, 11) never end. Last numbers, wins of
   30: chapter 9 at LV 10: 19; chapter 10 at LV 13: 19; chapter 12 at LV 12 / 14 / 16: 5 / 14 / 18
-  (the bot ignores Aurelie's waking, so a player should do better).
+  (the bot ignores Aurelie's waking, so a player should do better); chapter 13 at LV 13 / 15 / 17:
+  13 / 22 / 27, most non-wins being 20-turn time-outs. The bot also prints `rewarded`, the wins
+  where an ally reward would be paid.
 - **Seeing one-shot animations:** they finish before a screenshot. In the sprite browser, set
   every `.fr` group to `animation: none` and make only the wanted frame visible.
 - **Old saves** from before lockpicks had durability load safely (`picksOf` tolerates the old
