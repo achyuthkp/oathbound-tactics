@@ -421,12 +421,14 @@ export function portalScene(key: string): DialogueLine[] {
   ];
 }
 
-// A child can bond, as far as S, with anyone of this time but their own parents (and not with the other children).
-for (const [key, ch] of Object.entries(CHILDREN)) {
-  const t = CHILD_TALK[ch.id];
-  for (const o of Object.keys(PLAYER_TEMPLATES).filter(id => !key.split('|').includes(id))) {
+// A child can bond, as far as S, with anyone they are not related to: not their parents, not a child who shares one.
+const kin = Object.entries(CHILDREN);
+kin.forEach(([key, ch], i) => {
+  const t = CHILD_TALK[ch.id], parents = key.split('|');
+  const others = [...Object.keys(PLAYER_TEMPLATES).filter(id => !parents.includes(id)), ...kin.slice(i + 1).filter(([k]) => !k.split('|').some(p => parents.includes(p))).map(([, c]) => c.id)];
+  for (const o of others) {
     SUPPORTS.push({ a: ch.id, b: o, romance: true, start: 0, convos: RANKS.map(rank => ({ rank, lines: rank === 'A' || rank === 'S'
       ? [L(ch.id, t[rank][0]), L(o, CHILD_REPLY[rank][0], 'surprised'), L(ch.id, t[rank][1]), L(o, CHILD_REPLY[rank][1], 'happy')]
       : [L(o, CHILD_REPLY[rank][0]), L(ch.id, t[rank][0]), L(o, CHILD_REPLY[rank][1]), L(ch.id, t[rank][1])] })) });
   }
-}
+});

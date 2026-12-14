@@ -255,7 +255,7 @@ export function CampScreen({ campaign: c, onChange, onMarch, onOpenSaveMenu, onT
         </nav>
       </header>
 
-      <CampWorld roster={c.roster} chapterIndex={c.chapterIndex} ranks={c.ranks} disabled={panel !== null || blocked} onInteract={onInteract} />
+      <CampWorld roster={c.roster} chapterIndex={c.chapterIndex} ranks={c.ranks} visited={c.visited ?? []} disabled={panel !== null || blocked} onInteract={onInteract} />
 
       {panel === 'rest' && (
         <Sheet title="Campfire" onClose={() => setPanel(null)}>

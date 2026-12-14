@@ -152,6 +152,8 @@ interface Props {
   roster: Unit[];
   chapterIndex: number;
   ranks: Record<string, number>;
+  /** Couples who have already been to the hidden spot tonight: once a night each. */
+  visited: string[];
   disabled: boolean;
   onInteract: (id: string) => void;
 }
@@ -162,7 +164,7 @@ interface Talk { id: string; lines: [string, string][]; i: number; choice: boole
 const FOLLOW_GAP = 12;     // trail points between party members
 const MAX_FOLLOWERS = 3;
 
-export function CampWorld({ roster, chapterIndex, ranks, disabled, onInteract }: Props) {
+export function CampWorld({ roster, chapterIndex, ranks, visited, disabled, onInteract }: Props) {
   const areaRef = useRef<HTMLDivElement>(null);
   const worldRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
@@ -187,7 +189,7 @@ export function CampWorld({ roster, chapterIndex, ranks, disabled, onInteract }:
   talkRef.current = talk;
   const followersRef = useRef(followers);
   followersRef.current = followers;
-  const tryst = Object.keys(NIGHT_SCENES).find(k => (ranks[k] ?? 0) >= 4 && k.split('|').filter(id => id !== 'kael').sort().join() === [...followers].sort().join()) ?? null;
+  const tryst = Object.keys(NIGHT_SCENES).find(k => (ranks[k] ?? 0) >= 4 && !visited.includes(k) && k.split('|').filter(id => id !== 'kael').sort().join() === [...followers].sort().join()) ?? null;
   const trystRef = useRef(tryst);
   trystRef.current = tryst;
   const nearRef = useRef<string | null>(null);

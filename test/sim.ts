@@ -540,7 +540,9 @@ for (const [k, t] of Object.entries(SUPPORT_CLASS)) {
         const from = [pa, pb].find(id => createPlayerUnit(id).classId === born.classId)!, other = from === pa ? pb : pa;
         if (!from || lookFor(born).hair !== lookFor(createPlayerUnit(other)).hair || born.level !== 12 || born.isLord) fail(`camp: ${kid} should have one parent's class, the other's hair, and the army's level`);
         if (visitNight(enterCamp(cc, 4), key).child || cc.roster.filter((u: any) => u.id === kid).length !== 1) fail('camp: one child per couple');
-        if (SUPPORTS.some(p => (p.a === kid || p.b === kid) && (!p.romance || [pa, pb, ...Object.values(CHILDREN).map(x => x.id)].includes(p.a === kid ? p.b : p.a)))) fail(`camp: ${kid} may bond with anyone but parents and the other children`);
+        if (SUPPORTS.some(p => (p.a === kid || p.b === kid) && (!p.romance || [pa, pb, ...Object.entries(CHILDREN).filter(([k2]) => k2.split('|').some(x => x === pa || x === pb)).map(([, x]) => x.id)].includes(p.a === kid ? p.b : p.a)))) fail(`camp: ${kid} may bond with anyone but relatives`);
+        if (key === 'ilse|rei' && SUPPORTS.filter(p => p.a === kid || p.b === kid).filter(p => Object.values(CHILDREN).some(x => x.id === (p.a === kid ? p.b : p.a))).length !== 3) fail('camp: Wren should be able to bond with the three unrelated children');
+        if (key === 'aurelie|kael' && !lookFor(born).horns) fail('camp: Elowen is a half dragon and keeps her horns');
       }
     }
     if (!unbonded(plain) || bonded(plain) || !bonded(close) || unbonded(close)) fail('emberhold: the reunion should play one version, by the Kael and Aurelie bond');

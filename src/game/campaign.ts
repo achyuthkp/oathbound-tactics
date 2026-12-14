@@ -105,7 +105,8 @@ export function enterCamp(c: Campaign, nextChapter: number): Campaign {
  * (3 to 10) their grown child arrives through a portal, at the army's level. One child per couple, ever.
  */
 export function visitNight(c: Campaign, key: string, rng: () => number = Math.random): { c: Campaign; child?: Unit } {
-  if (!CHILDREN[key] || c.children?.includes(key) || c.visited?.includes(key)) return { c };
+  if (c.visited?.includes(key)) return { c };
+  if (!CHILDREN[key] || c.children?.includes(key)) return { c: { ...c, visited: [...(c.visited ?? []), key] } };
   const goal = c.visitGoal?.[key] ?? 3 + Math.floor(rng() * 8);
   const n = (c.visits?.[key] ?? 0) + 1;
   const next = { ...c, visits: { ...c.visits, [key]: n }, visitGoal: { ...c.visitGoal, [key]: goal }, visited: [...(c.visited ?? []), key] };
