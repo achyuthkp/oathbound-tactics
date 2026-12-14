@@ -1,7 +1,7 @@
 # Player manual
 
 *Oathbound: Ashes of Aldmere* is a grid-based tactical JRPG built with React and TypeScript.
-You lead a small band through twelve chapters (and a side chapter you can miss), fight on tile maps, make camp between battles, and
+You lead a small band through thirteen chapters (and a side chapter you can miss), fight on tile maps, make camp between battles, and
 build bonds that can become romances. This manual covers how to play, the battle rules, saving,
 and the optional screens. For development, see [contributing.md](contributing.md); for fixes
 and workarounds, see [troubleshooting.md](troubleshooting.md) and
@@ -206,6 +206,7 @@ A map only has houses where the story has people living there:
 | 10 Nightfall | the army's own camp at a river ford, attacked at night from every side | none |
 | 11 The Emberhold Job | a Legion fortress by night: a sleeping garrison, a locked cell whose keys sleep in the guardrooms, and five chests | none |
 | 12 The Pens at Ashmark | stockade pens under the capital wall, full of sleeping dragonkin who wake for whoever reaches them first | none |
+| 13 The Eagle and the Ash | the last mile of the capital road, from a ruined toll-house to the King's Gate; Imperial troops fight beside you in green | none |
 
 Saltmere has a hidden road. Three of the town's guards fight beside you there, in green. Keep all
 three alive and the harbour pays you 3,000 gold, and a side chapter opens between Saltmere and
@@ -319,7 +320,7 @@ what it breathes: **fire** (red, embers and a burning tail), **water** (blue, a 
 flukes; Tide Breath is accurate), **earth** (wingless, rock plates and crystals; Stone Breath is
 short and breaks armour), **wind** (pale green, streamers; Gale Breath reaches three tiles and is
 strong against fliers), **light** (ivory and gold, feathered wings, antlers and a halo; Radiant
-Breath) and **dark**.
+Breath) and **dark** (black and violet; Umbral Flame is the strongest breath, first met in chapter 13).
 
 In human form each shows small wings, a tail and cheek scales in its element's colours. Sable and
 the bound dragonkin of chapter 5 are fire dragons; Saltmere (chapter 6) has water dragonkin and
@@ -349,6 +350,11 @@ phase**, after yours and before the enemy's. Enemies attack them; you can walk t
 them with a staff and hand them vulneraries with **Trade** (nothing else). A badly hurt ally
 drinks a vulnerary if it has one.
 
+In chapter 13 the green side is what is left of an Imperial army under General Corvin. He holds the
+toll-house and never leaves it; two of his riders wait until the enemy comes within reach, then go
+after it. Only Corvin has to be alive at the end for the reward (4,000 gold). Losing him does not
+lose the battle, and he does not join your army either way.
+
 ### Who marches
 
 Up to 10 units deploy. When you have more companions than a chapter can field, a **Preparations** screen comes up before the battle: pick who fights. Kael always does, and so does anyone who joins in that chapter. Then, before the first turn of every
@@ -373,7 +379,7 @@ field, and arrive as soon as there is room.
 ### Defeat
 
 If Kael falls, the battle is lost and you can retry the chapter. A few battles name someone
-else who must also survive (Aurelie, from Solenne until Harrow Ford, and at Ashmark); the objective says so. In Classic mode other fallen
+else who must also survive (Aurelie, from Solenne until Harrow Ford, at Ashmark and on the King's Mile); the objective says so. In Classic mode other fallen
 allies are gone for good; in Casual they return after the battle.
 
 ## Challenge mode and the map builder

@@ -105,8 +105,10 @@ export function toResult(s: BattleState): BattleResult {
   };
 }
 
-/** The chapter has green allies and none has fallen. */
+/** The chapter has green allies and none has fallen; or, where the reward names one ally (`only`), that one is alive. */
 export const alliesSaved = (s: BattleState): boolean => {
+  const only = chapterOf(s).allyReward?.only;
+  if (only) return s.units.some(u => u.team === 'ally' && u.lookId === only);
   const n = chapterOf(s).allies?.length ?? 0;
   return n > 0 && s.units.filter(u => u.team === 'ally').length === n;
 };

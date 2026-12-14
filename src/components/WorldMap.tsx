@@ -24,6 +24,7 @@ export const PLACES = {
   harrow: { x: 400, y: 292, name: 'Harrow Ford' },
   emberhold: { x: 860, y: 430, name: 'Emberhold' },
   ashmark: { x: 975, y: 392, name: 'Ashmark' },
+  kingsmile: { x: 1145, y: 296, name: 'The King\'s Mile' },
 } as const;
 type PlaceId = keyof typeof PLACES;
 
@@ -42,6 +43,7 @@ export const ROUTES: { from: PlaceId; to: PlaceId; d: string }[] = [
   { from: 'galewatch', to: 'harrow', d: 'M470 150 C 440 190, 410 240, 400 292' },
   { from: 'harrow', to: 'emberhold', d: 'M400 292 C 480 360, 600 420, 700 425 S 820 430, 860 430' },
   { from: 'emberhold', to: 'ashmark', d: 'M860 430 C 900 425, 940 410, 975 392' },
+  { from: 'ashmark', to: 'kingsmile', d: 'M975 392 C 1020 425, 1110 420, 1145 296' },
 ];
 
 /** Always on the map. The later places appear once the march has reached them. */
@@ -173,6 +175,12 @@ export const MapArt = memo(function MapArt({ cleared, routeD, routeRef, routes =
       {shown.has('ashmark') && <g transform={`translate(${PLACES.ashmark.x} ${PLACES.ashmark.y})`}>
         <path d="M-20 8 V-6 l4 -5 l4 5 l4 -5 l4 5 l4 -5 l4 5 l4 -5 l4 5 l4 -5 l4 5 V8 Z" fill="#4a3a2e" stroke={INK} strokeWidth="1.4" />
         <path d="M-20 0 H20" stroke={INK} strokeWidth="1.2" />
+      </g>}
+      {/* The King's Mile: a ruined toll-house on the capital road, under the Imperial eagle's banner */}
+      {shown.has('kingsmile') && <g transform={`translate(${PLACES.kingsmile.x} ${PLACES.kingsmile.y})`}>
+        <path d="M-16 10 V-6 h6 v-5 h5 v5 h8 v6 h7 v-3 h6 V10 Z" fill="#b8a98a" stroke={INK} strokeWidth="1.4" />
+        <path d="M-4 10 v-7 q4 -5 8 0 v7 Z" fill={INK} />
+        <path d="M-13 -11 v-18 l13 4 l-13 4" fill="#e8e2d0" stroke={INK} strokeWidth="1.2" /><path d="M-10 -25 l5 1.500 l-5 1.500" stroke="#b8943c" strokeWidth="1.6" fill="none" />
       </g>}
       {/* Emberhold: a squat dark keep under an ember banner */}
       {shown.has('emberhold') && <g transform={`translate(${PLACES.emberhold.x} ${PLACES.emberhold.y})`}>

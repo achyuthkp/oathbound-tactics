@@ -148,6 +148,9 @@ export const CHARACTERS: Record<string, CharacterInfo> = {
   vesper: { name: 'Vesper', title: 'Keeper of the Drowned Archive', look: { skin: '#ecd2bc', hair: '#5a3a6a', style: 'tied', cloth: '#3a2a5a', accent: '#c79aff', eyes: '#8fd0c8', lashes: true, freckles: true, outfit: 'robe' } },
   aurelie: { name: 'Aurelie', title: 'Goddess of Solenne', look: { skin: '#f8e6d6', hair: '#f2d68a', style: 'long', cloth: '#f6f0e0', accent: '#e2b23c', horns: true, eyes: '#3f9ae8', lashes: true, outfit: 'robe' } },
   // NPCs and bosses
+  eagle: { name: 'Imperial Regular', title: 'Soldier of the Eagle', look: { skin: '#dcae8a', hair: '#333', style: 'helm', cloth: '#d8d2c0', accent: '#b8943c', stubble: true, eyes: '#4a3a2a', outfit: 'armor' } },
+  corvin: { name: 'Corvin', title: 'General of the Ashen Empire', look: { skin: '#b98a68', hair: '#e4e0d6', style: 'slick', cloth: '#d8d2c0', accent: '#b8943c', stubble: true, scar: true, eyes: '#5a6a7a', outfit: 'armor' } },
+  ulmar: { name: 'Ulmar', title: 'Marshal of the Ashen Legion', look: { skin: '#e0c0a8', hair: '#6a2a1a', style: 'tied', cloth: '#2a2a34', accent: '#c46a2a', scar: true, eyes: '#c46a2a', outfit: 'cape', cape: '#4a1408' } },
   saltguard: { name: 'Saltmere Guard', title: 'Harbour Watch', look: { skin: '#d8ae8a', hair: '#4a3a2a', style: 'helm', cloth: '#2f6a44', accent: '#9ad88a', stubble: true, eyes: '#4a5a3a', outfit: 'armor' } },
   gorran: { name: 'Gorran', title: 'Brigand Chief', look: { skin: '#cf9a74', hair: '#2a2420', style: 'rugged', cloth: '#5a3424', accent: '#8a2a20', eyes: '#3a2a1a', outfit: 'raider' } },
   varn: { name: 'Varn', title: 'Imperial Captain', look: { skin: '#dcae8a', hair: '#333', style: 'helm', cloth: '#4a2228', accent: '#c23b3b', stubble: true, eyes: '#4a3a2a', outfit: 'armor' } },

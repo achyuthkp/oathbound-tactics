@@ -29,7 +29,7 @@ export function TitleScreen({ canContinue, onNew, onContinue, onLoad, onChalleng
         <button className="ghost" onClick={() => setPanel('help')}>How to play</button>
         <button className="ghost" onClick={() => { window.location.hash = '#sprites'; }}>Sprites</button>
       </div>
-      <p className="title-foot">A tactical role-playing game. The first twelve chapters are here; more are coming.</p>
+      <p className="title-foot">A tactical role-playing game. The first thirteen chapters are here; more are coming.</p>
 
       {panel === 'mode' && (
         <div className="modal-back" onClick={() => setPanel('none')}>
@@ -140,7 +140,7 @@ export function EndingScreen({ campaign, onTitle }: { campaign: Campaign; onTitl
     return (
       <div className="ending">
         <h1>To be continued</h1>
-        <p>The bound dragonkin are free and stand with you, the Empire is running from its own ally, and Caer Valen is one battle away. The rest of the story is still being written.</p>
+        <p>The Legion has gone to ground behind the King's Gate, the Empire's eagles are off the field, and Malrec is waiting under Caer Valen. The rest of the story is still being written.</p>
         <p className="hint">Your progress is saved. Continue from the rest area: you can train, shop and bond there, and march on when the next chapters arrive.</p>
         <button className="primary" onClick={onTitle}>Return to title</button>
       </div>

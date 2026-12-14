@@ -1,5 +1,5 @@
 import { planEnemy } from '../../src/game/ai';
-import { applyAttack, applyTransform, createBattle, endEnemyPhase, endPlayerPhase, markDone, outcome } from '../../src/game/battle';
+import { alliesSaved, applyAttack, applyTransform, createBattle, endEnemyPhase, endPlayerPhase, markDone, outcome } from '../../src/game/battle';
 import { addRecruits, newCampaign } from '../../src/game/campaign';
 import { gainExp } from '../../src/game/progression';
 import type { BattleState } from '../../src/game/types';
@@ -33,6 +33,7 @@ for (let run = 0; run < 30; run++) {
   if (o === 'defeat') { const why = !s.units.some(u => u.isLord) ? 'kael' : 'aurelie'; tally[why] = (tally[why] ?? 0) + 1; }
   const k = `allies ${s.units.filter(u=>u.team==='ally').length} ${o} t${s.turn} lost ${10 - s.units.filter(u => u.team === 'player').length}`; if (o==='victory') tally['saved'+s.units.filter(u=>u.team==='ally').length]=(tally['saved'+s.units.filter(u=>u.team==='ally').length]??0)+1;
   tally[o] = (tally[o] ?? 0) + 1;
+  if (o === 'victory' && alliesSaved(s)) tally.rewarded = (tally.rewarded ?? 0) + 1; // the ally reward would be paid
   if (run < 6) console.log(k);
 }
 console.log(tally);

@@ -174,8 +174,8 @@ export interface Chapter {
   loseRule?: 'leader' | 'all';
   /** Green units fighting on the player's side, moved by the game. */
   allies?: EnemySpawn[];
-  /** Paid, and the flag set, if every ally is alive at victory. */
-  allyReward?: { gold: number; flag: string };
+  /** Paid, and the flag set, if every ally is alive at victory; with `only`, if the ally with that `lookId` is. */
+  allyReward?: { gold: number; flag: string; only?: string };
   /** A side chapter: only played when the campaign has this flag, otherwise skipped. */
   requires?: string;
   /** At the start of this chapter, this character changes class and gains dragonstones. */

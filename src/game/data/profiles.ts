@@ -211,6 +211,26 @@ export const PROFILES: Record<string, Profile> = {
     quote: 'Somebody count that pay chest again.',
     design: 'The broadest Legion silhouette, planted like a door. He is the lock on the last room.',
   },
+  corvin: {
+    id: 'corvin', name: 'General Corvin', title: 'General of the Ashen Empire', age: '58', classId: 'knight', height: '181 cm', side: 'ally',
+    origin: 'Forty years a soldier of the Eagle. Sent to Aldmere to hold the usurper\'s crown on, and wrote home in the first month that the chancellor would turn on them. Nobody answered.',
+    personality: 'Blunt, exact and without illusions. Despises Malrec, respects competence wherever he finds it, and thanks nobody.',
+    appearance: 'White hair combed straight back, a sabre scar, and Imperial plate under a bone-white surcoat with the gold eagle.',
+    combat: 'Fights in green in Chapter 13: holds the toll-house with a silver lance and does not leave it. Never joins the army. Stone Breath and hammers break his armour.',
+    likes: 'Good order, short reports, a kept bargain.', dislikes: 'Chancellors. Being proved right too late.',
+    quote: 'If a man in black offers you terms, kill him while he is still talking.',
+    design: 'Bone white and gold where every other Imperial is crimson, so the green side reads at a glance. Brakk\'s frame with a straighter back.',
+  },
+  ulmar: {
+    id: 'ulmar', name: 'Marshal Ulmar', title: 'Marshal of the Ashen Legion', age: '45', classId: 'cavalier', height: '184 cm', side: 'enemy',
+    origin: 'Malrec\'s field commander since the feast. Rode beside the Imperial general for the whole war, and gave the order to cut his army down the hour the king said so.',
+    personality: 'Cheerful, obedient and entirely without loyalty to anyone but the man who pays him. Calls the hollow dragonkin "the hounds".',
+    appearance: 'Dark red hair tied back, a scar, ember eyes, black Legion harness and an ember cape, on a black charger.',
+    combat: 'Holds the mouth of the King\'s Gate in Chapter 13 with a silver sword and a silver lance. A rider: Ridersbane deals double damage to him.',
+    likes: 'A clean ambush, other people\'s banners.', dislikes: 'Allies. Paperwork.',
+    quote: 'Eagles first, then the boy.',
+    design: 'Malrec\'s colours on a horseman: the cape and ember eyes echo the king he answers to.',
+  },
   druss: {
     id: 'druss', name: 'Overseer Druss', title: 'Overseer of Deepforge', age: '51', classId: 'knight', height: '178 cm', side: 'enemy',
     origin: 'A mine foreman who sold his own town to Malrec for a title. He drives Deepforge\'s miners to dig east toward the Dark Dragon\'s seal.',
@@ -335,6 +355,6 @@ for (const [key, ch] of Object.entries(CHILDREN)) {
 }
 
 export const ALLY_IDS = ['kael', 'lyra', 'brann', 'seren', 'mira', 'tomas', 'rei', 'ilse', 'osric', 'pip', 'sable', 'nerys', 'garrow', 'aurelie', 'kestrel'];
-export const NPC_IDS = ['gorran', 'varn', 'morwen', 'malrec', 'hesk', 'druss', 'sarne', 'kyre', 'brakk', 'veska'];
+export const NPC_IDS = ['gorran', 'varn', 'morwen', 'malrec', 'hesk', 'druss', 'sarne', 'kyre', 'brakk', 'veska', 'ulmar', 'corvin'];
 /** Companions drawn and playable (sprite browser, challenge mode) but not yet met in the story; kept out of the title-screen codex to avoid spoilers. */
 export const LATER_IDS = ['vesper'];

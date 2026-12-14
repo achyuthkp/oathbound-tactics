@@ -51,7 +51,8 @@ Anything missing from that set falls back to the usual `mira` files, then to the
 
 - Companions: `kael lyra brann seren mira tomas rei pip sable osric ilse nerys garrow kestrel
   aurelie vesper`
-- Named enemies: `gorran varn morwen malrec hesk druss sarne kyre brakk veska`, plus `saltguard` (the green Saltmere
+- Named enemies: `gorran varn morwen malrec hesk druss sarne kyre brakk veska ulmar`, plus the green allies: `corvin`
+  (the Imperial general, a knight), `eagle` (his Imperial Regulars: soldier, archer and cavalier poses) and `saltguard` (the Saltmere
   guards; use `soldier` as the pose reference)
 - Generic enemies, by class: `soldier knight fighter brigand myrmidon archer cavalier skyknight
   wyvern thief mage manakete`

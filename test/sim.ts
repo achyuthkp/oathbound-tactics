@@ -7,7 +7,7 @@ import { CHAPTERS } from '../src/game/data/chapters';
 import { TERRAIN, type TerrainDef } from '../src/game/data/terrain';
 import { CLASSES } from '../src/game/data/classes';
 import { WEAPONS } from '../src/game/data/weapons';
-import { CHILDREN, PLAYER_TEMPLATES, buildFor, createPlayerUnit, elementOf, lookById, lookFor } from '../src/game/data/characters';
+import { CHARACTERS, CHILDREN, PLAYER_TEMPLATES, buildFor, createPlayerUnit, elementOf, lookById, lookFor } from '../src/game/data/characters';
 import { PROFILES } from '../src/game/data/profiles';
 import { NIGHT_SCENES, SUPPORTS, SUPPORT_CLASS, SUPPORT_GIFTS, pairKey } from '../src/game/data/supports';
 import { bondBonus } from '../src/game/combat';
@@ -604,6 +604,30 @@ for (const [k, t] of Object.entries(SUPPORT_CLASS)) {
     const freed = next.units.filter(u => u.team === 'ally');
     if (bound.length !== 6 || !freed.some(u => u.id === bound[0].id) || freed.some(u => Math.abs(u.x - au.x) + Math.abs(u.y - au.y) > 3)) fail('ashmark: only dragonkin within three tiles of Aurelie should change sides');
     if (planEnemy(next, freed[0]).attack && next.units.find(u => u.id === planEnemy(next, freed[0]).attack!.targetId)?.team !== 'enemy') fail('ashmark: a freed dragonkin must fight the enemy');
+  }
+}
+
+// ---- The King's Mile: the Imperial general is a green ally with his own look; only he has to live for the reward, and he never joins
+{
+  const ci = CHAPTERS.findIndex(c => c.allyReward?.only === 'corvin');
+  if (ci < 0) fail('kingsmile: no chapter rewards keeping Corvin alive');
+  else {
+    const ch = CHAPTERS[ci], c = { ...newCampaign('casual'), roster: ['kael', 'aurelie'].map(id => createPlayerUnit(id)) };
+    const s = createBattle(ci, c.roster, {});
+    const gen = s.units.find(u => u.lookId === 'corvin');
+    if (!gen || gen.team !== 'ally' || gen.isBoss || !CHARACTERS.corvin || !PROFILES.corvin) fail('kingsmile: Corvin should be a green ally with his own look and profile');
+    else {
+      if (planEnemy(s, gen).path.length !== 1) fail('kingsmile: Corvin holds his ground');
+      const fewer = { ...s, units: s.units.filter(u => u.team !== 'ally' || u.id === gen.id) }, without = { ...s, units: s.units.filter(u => u.id !== gen.id) };
+      if (!alliesSaved(s) || !alliesSaved(fewer)) fail('kingsmile: losing his soldiers must not cost the reward');
+      if (alliesSaved(without) || outcome(without) !== 'ongoing') fail('kingsmile: losing Corvin costs the reward, not the battle');
+      const won = mergeBattle(c, toResult(s), ci), lost = mergeBattle(c, toResult(without), ci);
+      if (won.gold - lost.gold !== ch.allyReward!.gold || won.roster.length !== c.roster.length) fail('kingsmile: his survival pays gold and he does not join the army');
+      const said = (cc: typeof won) => linesFor(cc, ch.post).some(l => l.speaker === 'corvin');
+      if (!said(won) || said(lost)) fail('kingsmile: Corvin speaks in the closing scene only if he lived');
+    }
+    if (!s.units.some(u => u.team === 'enemy' && u.weapons.some(w => w.defId === 'dark_breath'))) fail('kingsmile: should have dark dragonkin enemies');
+    if (outcome({ ...s, units: s.units.filter(u => u.id !== 'aurelie') }) !== 'defeat') fail('kingsmile: losing Aurelie should lose the battle');
   }
 }
 
