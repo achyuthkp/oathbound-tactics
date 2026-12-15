@@ -225,7 +225,7 @@ export const PROFILES: Record<string, Profile> = {
     id: 'ulmar', name: 'Marshal Ulmar', title: 'Marshal of the Ashen Legion', age: '45', classId: 'cavalier', height: '184 cm', side: 'enemy',
     origin: 'Malrec\'s field commander since the feast. Rode beside the Imperial general for the whole war, and gave the order to cut his army down the hour the king said so.',
     personality: 'Cheerful, obedient and entirely without loyalty to anyone but the man who pays him. Calls the hollow dragonkin "the hounds".',
-    appearance: 'Dark red hair tied back, a scar, ember eyes, black Legion harness and an ember cape, on a black charger.',
+    appearance: 'Dark red hair tied back, a scar, ember eyes, black Legion harness under a dark red cape.',
     combat: 'Holds the mouth of the King\'s Gate in Chapter 13 with a silver sword and a silver lance. A rider: Ridersbane deals double damage to him.',
     likes: 'A clean ambush, other people\'s banners.', dislikes: 'Allies. Paperwork.',
     quote: 'Eagles first, then the boy.',

@@ -309,6 +309,10 @@ export function WorldMap({ chapterIndex, roster, flags = [], onDone }: Props) {
                 </div>
               );
             })}
+            {/* place names again, over the walkers, so the party never hides where it has arrived */}
+            <svg viewBox={`0 0 ${W} ${H}`} className="wm-svg" style={{ zIndex: 9999, pointerEvents: 'none' }} aria-hidden="true">
+              {[...new Set<PlaceId>([...OLD_REALM, ...walked.flatMap(r => [r.from, r.to])])].map(id => <text key={id} x={PLACES[id].x} y={PLACES[id].y + 36} className="wm-label">{PLACES[id].name}</text>)}
+            </svg>
           </div>
         </div>
       </div>

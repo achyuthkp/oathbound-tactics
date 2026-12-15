@@ -859,7 +859,7 @@ export const CHAPTERS: Chapter[] = [
       { x: 19, y: 9, text: 'A silver lance, racked for a parade that will not happen.', weapon: 'silver_lance' },
     ],
     objective: { type: 'seize', x: 11, y: 1 },
-    objectiveText: 'Reach Aurelie\'s cell with Kael. Its door is locked: the guards asleep in the two guardrooms carry keys. The alarm on turn 5 wakes everyone. Wear Brakk down from range, then finish him with an axe, a hammer or the rapier',
+    objectiveText: 'Reach Aurelie\'s cell with Kael. Its door is locked: the guards asleep in the two guardrooms carry keys. The alarm on turn 4 wakes everyone. Wear Brakk down from range, then finish him with an axe, a hammer or the rapier',
     // The cell door at (11,2) is the one lock on the way. Nobody near it holds a key (not Brakk): the four
     // guardroom sleepers and all five reinforcements do, nine keys for the seven other locks, so the
     // cell can always be opened. npm test checks this.
@@ -867,8 +867,8 @@ export const CHAPTERS: Chapter[] = [
     frees: ['aurelie'],
     playerStarts: [{ x: 10, y: 12 }, { x: 11, y: 12 }, { x: 9, y: 12 }, { x: 12, y: 12 }, { x: 10, y: 13 }, { x: 11, y: 13 }, { x: 8, y: 12 }, { x: 13, y: 12 }, { x: 9, y: 13 }, { x: 12, y: 13 }],
     reinforcements: [
-      { turn: 5, units: [e('cavalier', 14, ['steel_sword', 'steel_lance'], 0, 12, { key: true }), e('cavalier', 14, ['steel_sword', 'steel_lance'], 21, 12, { key: true })] },
-      { turn: 8, units: [e('wyvern', 14, ['steel_axe'], 0, 13, { key: true }), e('wyvern', 14, ['steel_axe'], 21, 13, { key: true }), e('mage', 14, ['thunder_tome'], 10, 13, { key: true, name: 'Legion Mage' })] },
+      { turn: 4, units: [e('cavalier', 14, ['steel_sword', 'steel_lance'], 0, 12, { key: true }), e('cavalier', 14, ['steel_sword', 'steel_lance'], 21, 12, { key: true })] },
+      { turn: 7, units: [e('wyvern', 14, ['steel_axe'], 0, 13, { key: true }), e('wyvern', 14, ['steel_axe'], 21, 13, { key: true }), e('mage', 14, ['thunder_tome'], 10, 13, { key: true, name: 'Legion Mage' })] },
     ],
     enemies: [
       e('knight', 16, ['silver_lance'], 11, 3, { ai: 'hold', isBoss: true, name: 'Brakk', lookId: 'brakk', statBonus: { hp: 10, str: 2, skl: 2, def: -2 } }),
@@ -892,7 +892,7 @@ export const CHAPTERS: Chapter[] = [
       { speaker: 'kestrel', text: 'We rob the Legion and steal their prisoner in one night? I love this army.', mood: 'happy' },
       { speaker: 'brakk', text: 'Two men on the idol\'s cell and wake me at dawn. And somebody count that pay chest again. It was light last month.' },
       { speaker: 'kael', text: 'Quietly, then. Nobody wakes a guard we can walk past. I go to her cell myself.' },
-      { speaker: 'narrator', text: 'Reach the cell at the top of the hall with Kael. Its door is locked, and Brakk, who stands before it, holds no key. The four guards in the two guardrooms off the hall carry one each, and so will the watch; a thief can pick the lock instead. The garrison stays asleep until steel rings within earshot, and five chests are there for the taking, a key apiece. On turn 5 the watch changes, riders come in from the road, and everyone still sleeping wakes.' },
+      { speaker: 'narrator', text: 'Reach the cell at the top of the hall with Kael. Its door is locked, and Brakk, who stands before it, holds no key. The four guards in the two guardrooms off the hall carry one each, and so will the watch; a thief can pick the lock instead. The garrison stays asleep until steel rings within earshot, and five chests are there for the taking, a key apiece. On turn 4 the watch changes, riders come in from the road, and everyone still sleeping wakes.' },
     ],
     post: [
       { speaker: 'narrator', text: 'A bare room, one lamp, and a young woman sitting very straight on a stone bench with her light turned low, like a candle under a cup.' },
@@ -1030,10 +1030,10 @@ export const CHAPTERS: Chapter[] = [
     // Only Corvin has to live for the reward (`only`); the flag picks the closing scene.
     allies: [
       e('knight', 18, ['silver_lance'], 16, 4, { name: 'Corvin', lookId: 'corvin', potions: 1, statBonus: { hp: 10, str: 2, skl: 3, spd: 2 } }),
-      e('soldier', 15, ['steel_lance'], 15, 4, { name: 'Imperial Regular', lookId: 'eagle', statBonus: { hp: 6, def: 2 } }),
-      e('archer', 15, ['steel_bow'], 17, 4, { name: 'Imperial Regular', lookId: 'eagle', statBonus: { hp: 6, def: 2 } }),
-      e('cavalier', 15, ['steel_sword', 'steel_lance'], 14, 6, { ai: 'guard', name: 'Imperial Regular', lookId: 'eagle', statBonus: { hp: 6, def: 2 } }),
-      e('cavalier', 15, ['steel_sword', 'steel_lance'], 18, 6, { ai: 'guard', name: 'Imperial Regular', lookId: 'eagle', statBonus: { hp: 6, def: 2 } }),
+      e('soldier', 15, ['steel_lance'], 15, 4, { name: 'Imperial Spear', lookId: 'eagle', potions: 1, statBonus: { hp: 6, def: 2 } }),
+      e('archer', 15, ['steel_bow'], 17, 4, { name: 'Imperial Bowman', lookId: 'eagle', potions: 1, statBonus: { hp: 6, def: 2 } }),
+      e('cavalier', 15, ['steel_sword', 'steel_lance'], 14, 5, { name: 'Imperial Rider', lookId: 'eagle', potions: 1, statBonus: { hp: 6, def: 2 } }),
+      e('cavalier', 15, ['steel_sword', 'steel_lance'], 18, 5, { name: 'Imperial Outrider', lookId: 'eagle', potions: 1, statBonus: { hp: 6, def: 2 } }),
     ],
     allyReward: { gold: 4000, flag: 'corvin_lives', only: 'corvin' },
     playerStarts: [{ x: 10, y: 12 }, { x: 11, y: 12 }, { x: 9, y: 12 }, { x: 13, y: 12 }, { x: 10, y: 13 }, { x: 11, y: 13 }, { x: 8, y: 12 }, { x: 14, y: 12 }, { x: 9, y: 13 }, { x: 13, y: 13 }],
@@ -1042,7 +1042,7 @@ export const CHAPTERS: Chapter[] = [
       { turn: 7, units: [e('cavalier', 15, ['steel_sword', 'steel_lance'], 0, 6), e('manakete', 15, ['earth_breath'], 21, 7, { name: 'Bound Dragonkin' })] },
     ],
     enemies: [
-      e('cavalier', 18, ['silver_sword', 'silver_lance'], 10, 0, { ai: 'hold', isBoss: true, name: 'Ulmar', lookId: 'ulmar', statBonus: { hp: 12, skl: 3, spd: 1, def: 2 } }),
+      e('cavalier', 18, ['silver_sword', 'silver_lance'], 10, 0, { ai: 'hold', isBoss: true, name: 'Ulmar', lookId: 'ulmar', statBonus: { hp: 16, skl: 3, spd: 2, def: 3 } }),
       e('manakete', 16, ['dark_breath'], 8, 2, { ai: 'guard', name: 'Hollow Dragonkin' }),
       e('manakete', 16, ['dark_breath'], 12, 2, { ai: 'guard', name: 'Hollow Dragonkin' }),
       e('knight', 15, ['steel_lance'], 10, 1, { ai: 'hold' }),

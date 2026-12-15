@@ -564,7 +564,7 @@ for (const [k, t] of Object.entries(SUPPORT_CLASS)) {
   const near = hit.units.filter(u => u.team === 'enemy' && u.hp > 0 && u.id !== z.id && Math.abs(u.x - z.x) + Math.abs(u.y - z.y) <= 4);
   if (hit.units.find(u => u.id === z.id)?.ai === 'asleep' || near.some(u => u.ai === 'asleep')) fail('emberhold: a fight should wake the sleeper and those within four tiles');
   let t = s0; for (let i = 0; i < 5; i++) t = endEnemyPhase(endPlayerPhase(t).state).state;
-  if (t.turn >= 5 && t.units.some(u => u.team === 'enemy' && u.ai === 'asleep')) fail('emberhold: the alarm should wake everyone');
+  if (t.turn >= 4 && t.units.some(u => u.team === 'enemy' && u.ai === 'asleep')) fail('emberhold: the alarm should wake everyone');
   const fc = { att: { attacks: 2, dmg: 15 }, def: { attacks: 1, dmg: 16 } } as any;
   const p = projectHp(fc, 30, 7), q = projectHp(fc, 30, 40);
   if (p.att !== 30 || p.def !== 0 || q.att !== 14 || q.def !== 10) fail('forecast: a foe killed by the first blow deals nothing back');

@@ -45,11 +45,12 @@ function allEntries(): Entry[] {
     ...[...ALLY_IDS, ...LATER_IDS].map(id => [id, 'Companions'] as [string, Group]),
     ...NPC_IDS.map(id => [id, 'Villains'] as [string, Group]),
     ...Object.keys(ARCHETYPES).map(id => [id, 'Enemy types'] as [string, Group]),
+    ['eagle', 'Enemy types'], // Corvin's Imperials (chapter 13): a look, no profile
     // a companion whose look changes with their class, e.g. Mira once she is a Healer
     ...LOOK_VARIANTS.map(v => [v.id, 'Companions', v.classId] as [string, Group, string]),
   ];
   for (const [id, group, variant] of ids) {
-    const p = variant ? { name: `${PROFILES[id].name} (${CLASSES[variant].name})`, classId: variant } : PROFILES[id] ?? ARCHETYPES[id];
+    const p = variant ? { name: `${PROFILES[id].name} (${CLASSES[variant].name})`, classId: variant } : PROFILES[id] ?? ARCHETYPES[id] ?? { name: CHARACTERS[id].name, classId: 'soldier' };
     const base = { id, name: p.name, group, classId: p.classId };
     const mount = buildFor({ id, classId: p.classId }).mount;
     // mounted classes also appear on foot (camp and the world map dismount them)
