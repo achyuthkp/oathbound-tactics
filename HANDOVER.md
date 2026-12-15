@@ -24,8 +24,10 @@ unfinished, and how the owner likes to work. For how the game plays see
 - Built: chapters 1 to 13 and the side chapter. Chapters 14 and 15 are not started.
 - **Not yet played on screen by anyone, covered by rule tests only:** the dragonkin rework
   (computer-run dragonkin transform and strike in one turn), chapter 12's horn turning unfreed
-  dragonkin aggressive, green units ignoring sleepers, keys surviving a full pack, and the banner
-  when Corvin falls. Play chapters 11, 12 and 13 once before building on them.
+  dragonkin aggressive, green units ignoring sleepers, keys surviving a full pack, the banner
+  when Corvin falls, and the last commit's follow-ups (chapter 11's alarm on turn 4, Corvin's
+  line holding, the tougher Ulmar, place names over the march sprites, the Imperial look in the
+  sprite browser). Play chapters 11, 12 and 13 once before building on them.
 - **Waiting on the owner:** what the villain ending is (the devastating decision and what
   follows); the Dark Dragon's rules, which block chapter 15; promotion and class conversion; the
   half-dragon redesign. The owner has said the last three are conversations for later.
